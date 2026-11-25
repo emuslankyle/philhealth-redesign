@@ -1,0 +1,73 @@
+:root {
+  /* Core Brand: Dimmed-Down Calm PhilHealth Forest Green */
+  --color-brand-primary: #1D5B42;
+  --color-brand-primary-hover: #164834;
+  --color-brand-surface: #E2EDE7;
+
+  /* Deliberate Accent: Warm Gold (Strictly paired with #15241D text only) */
+  --color-accent-gold: #D49B2A;
+
+  /* Neutrals */
+  --color-canvas: #F6F8F7;
+  --color-surface: #FFFFFF;
+  --color-ink-primary: #15241D;
+  --color-ink-secondary: #3E5449;
+  --color-border-subtle: #C5D5CC;
+  --color-border-control: #6E8579;
+  --color-border-input: #5E776A;
+
+  /* Semantic Feedback (Always paired with text + icon, never color alone) */
+  --color-error-ink: #B42318;
+  --color-error-surface: #FEF3F2;
+  --color-warning-ink: #7A4F00;
+  --color-warning-surface: #FEF7E6;
+  --color-success-ink: #164834;
+  --color-success-surface: #E2EDE7;
+
+  /* Focus Indicators (WCAG 2.4.7 / 1.4.11) */
+  --focus-ring-color: #1D5B42;
+  --focus-ring-on-dark: #D49B2A;
+  --focus-ring-on-gold: #15241D;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* Radii (Deliberate hierarchy, never all-pill) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Elevation (Selective layer markers only) */
+  --shadow-none: none;
+  --shadow-dropdown: 0 6px 18px rgba(21, 36, 29, 0.10);
+  --shadow-modal: 0 16px 40px rgba(21, 36, 29, 0.16);
+  --shadow-floating-pill: 0 6px 20px rgba(21, 36, 29, 0.14);
+
+  /* Motion (Subtle, calm, interruptible) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 120ms;
+  --duration-hover: 150ms;
+  --duration-modal-enter: 200ms;
+  --duration-modal-exit: 150ms;
+  --duration-drawer-enter: 220ms;
+  --duration-drawer-exit: 160ms;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --measure-prose: 65ch;
+}
+
+/* Senior Font-Size Toggle (A- | A | A+) */
+html[data-font-scale="compact"] {
+  font-size: 16px;
+}
+
+html[data-font-scale="default"] {
+  font-size: 18px;
+}
+
+html[data-font-scale="large"] {
+  font-size: 20px;
+}
