@@ -82,10 +82,9 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
       <label htmlFor={inputId} className="sr-only">
         {t(uiText.searchLabel)}
       </label>
-      <div className="relative flex items-center">
-        <span className="pointer-events-none absolute left-3 text-[var(--color-ink-secondary)]">
-          <SearchIcon className="h-5 w-5" />
-        </span>
+
+      {/* Borderless Emerald Pill Search Housing (Matching Reference Image) */}
+      <div className="relative flex items-center rounded-full bg-[#06995E] p-1 shadow-[0_4px_14px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.22)]">
         <input
           ref={inputRef}
           id={inputId}
@@ -105,8 +104,9 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
           onKeyDown={handleKeyDown}
           placeholder={t(uiText.searchPlaceholder)}
           enterKeyHint="search"
-          className="min-h-[44px] w-full rounded-[10px] border border-[var(--color-border-input)] bg-[var(--color-surface)] py-2 pl-10 pr-11 text-base text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-secondary)]"
+          className="min-h-[38px] min-w-0 flex-1 rounded-full bg-white py-1.5 pl-4 pr-9 text-base font-semibold text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-primary)]/75 focus:outline-none"
         />
+
         {query.length > 0 ? (
           <button
             type="button"
@@ -116,18 +116,30 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
               inputRef.current?.focus();
             }}
             aria-label={t(uiText.searchClear)}
-            className="absolute right-0.5 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]"
+            className="absolute right-12 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
         ) : null}
+
+        <button
+          type="button"
+          onClick={() => {
+            setIsOpen(true);
+            inputRef.current?.focus();
+          }}
+          aria-label={t(uiText.searchLabel)}
+          className="focus-on-dark inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15"
+        >
+          <SearchIcon className="h-5 w-5" />
+        </button>
       </div>
 
       {isOpen ? (
         <div
           id={listboxId}
           role="listbox"
-          className="scroll-contain absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-y-auto rounded-[10px] border border-[var(--color-border-control)] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-dropdown)]"
+          className="scroll-contain absolute left-0 right-0 z-40 mt-2 max-h-80 overflow-y-auto rounded-[18px] bg-[var(--color-surface)] p-2 text-[var(--color-ink-primary)] shadow-[var(--shadow-dropdown)]"
         >
           {!trimmed ? (
             <p className="px-3 py-2.5 text-sm text-[var(--color-ink-secondary)]">
@@ -148,14 +160,14 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
                       role="option"
                       aria-selected={isSelected}
                       onClick={() => selectEntry(entry)}
-                      className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[8px] px-3 py-2 text-left text-sm ${
+                      className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-[12px] px-3 py-2 text-left text-sm ${
                         isSelected
                           ? 'bg-[var(--color-brand-surface)] text-[var(--color-ink-primary)]'
                           : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-canvas)]'
                       }`}
                     >
                       <span className="font-semibold">{entry.title[lang]}</span>
-                      <span className="shrink-0 rounded-[6px] bg-[var(--color-brand-surface)] px-2 py-0.5 text-xs font-bold text-[var(--color-brand-primary-hover)]">
+                      <span className="shrink-0 rounded-full bg-[var(--color-brand-surface)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-brand-pine)]">
                         {entry.category[lang]}
                       </span>
                     </button>

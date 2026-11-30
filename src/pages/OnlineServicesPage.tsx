@@ -1,3 +1,4 @@
+import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import {
   ChevronRightIcon,
   DocumentIcon,
@@ -38,62 +39,62 @@ export function OnlineServicesPage() {
   ];
 
   return (
-    <div className="space-y-10">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-bold text-[var(--color-ink-primary)] sm:text-3xl">
-          {lang === 'fil' ? 'Mga Serbisyong Online ng PhilHealth' : 'PhilHealth Online Services'}
-        </h1>
-        <p className="max-w-[65ch] text-base text-[var(--color-ink-secondary)]">
-          {lang === 'fil'
+    <div>
+      <PageHeroBanner
+        title={lang === 'fil' ? 'Mga Serbisyong Online ng PhilHealth' : 'PhilHealth Online Services'}
+        subtitle={
+          lang === 'fil'
             ? 'Pumili ng portal upang makita ang mga kailangan bago mag-log in at mabuksan ang opisyal na link.'
-            : 'Select any online portal below to preview requirements before opening the official PhilHealth web system.'}
-        </p>
-      </header>
+            : 'Select any online portal below to preview requirements before opening the official PhilHealth web system.'
+        }
+      />
 
-      {groups.map((grp) => {
-        const items = onlineServices.filter((s) => s.group === grp.key);
-        return (
-          <section key={grp.key} aria-labelledby={`svc-${grp.key}`} className="space-y-4">
-            <h2 id={`svc-${grp.key}`} className="text-xl font-bold text-[var(--color-ink-primary)] sm:text-2xl">
-              {t(grp.heading)}
-            </h2>
+      <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+        {groups.map((grp) => {
+          const items = onlineServices.filter((s) => s.group === grp.key);
+          return (
+            <section key={grp.key} aria-labelledby={`svc-${grp.key}`} className="space-y-4">
+              <h2 id={`svc-${grp.key}`} className="text-xl font-extrabold text-[var(--color-ink-primary)] sm:text-2xl">
+                {t(grp.heading)}
+              </h2>
 
-            <div className={`grid gap-6 ${grp.colsClass}`}>
-              {items.map((svc) => (
-                <article
-                  key={svc.id}
-                  className="flex flex-col justify-between rounded-[14px] border border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-6"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] border border-[var(--color-border-subtle)] bg-[var(--color-brand-surface)]">
-                        <ServiceIcon iconKey={svc.iconKey} />
+              <div className={`grid gap-6 ${grp.colsClass}`}>
+                {items.map((svc) => (
+                  <article
+                    key={svc.id}
+                    className="card-elevated card-elevated-interactive flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-4">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] bg-[var(--color-brand-surface)] shadow-xs">
+                          <ServiceIcon iconKey={svc.iconKey} />
+                        </div>
+                        <h3 className="text-lg font-extrabold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
+                          {t(svc.title)}
+                        </h3>
                       </div>
-                      <h3 className="text-lg font-bold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
-                        {t(svc.title)}
-                      </h3>
+                      <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                        {t(svc.summary)}
+                      </p>
                     </div>
-                    <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-                      {t(svc.summary)}
-                    </p>
-                  </div>
 
-                  <div className="mt-5">
-                    <button
-                      type="button"
-                      onClick={() => openQuickView(svc.quickView)}
-                      className="pressable inline-flex min-h-[44px] items-center gap-2 rounded-[10px] bg-[var(--color-brand-primary)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--color-brand-primary-hover)]"
-                    >
-                      <span>{t(uiText.openPortalGuide)}</span>
-                      <ChevronRightIcon className="h-4 w-4" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+                    <div className="mt-6">
+                      <button
+                        type="button"
+                        onClick={() => openQuickView(svc.quickView)}
+                        className="btn-emerald inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold"
+                      >
+                        <span>{t(uiText.openPortalGuide)}</span>
+                        <ChevronRightIcon className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

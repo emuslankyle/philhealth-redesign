@@ -23,8 +23,12 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    color: var(--color-ink-primary);
+    letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -44,7 +48,6 @@
     text-underline-offset: 3px;
   }
 
-  /* Pointer cursor base layer (A11Y-PATTERNS.md / R-39) */
   a[href],
   button,
   summary,
@@ -104,27 +107,115 @@
   top: -100px;
   left: 16px;
   z-index: 100;
-  background-color: var(--color-brand-primary-hover);
-  color: #ffffff;
+  background-color: var(--color-accent-gold);
+  color: var(--color-ink-primary);
   padding: 12px 18px;
   border-radius: var(--radius-md);
   font-weight: 700;
   text-decoration: none;
+  box-shadow: var(--shadow-btn-gold);
 }
 
 .skip-link:focus {
   top: 12px;
 }
 
+/* Tactile Dimensional Buttons (Layered shadows, subtle highlight, zero flat borders) */
+.btn-gold {
+  background: linear-gradient(180deg, #fdf04b 0%, #f2d70b 100%);
+  color: var(--color-ink-primary);
+  box-shadow: var(--shadow-btn-gold);
+  border: none;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-hover) ease,
+    filter var(--duration-hover) ease;
+}
+
+.btn-emerald {
+  background: linear-gradient(180deg, #078352 0%, #055e3b 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-btn-emerald);
+  border: none;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-hover) ease,
+    filter var(--duration-hover) ease;
+}
+
+.btn-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f9f6 100%);
+  color: var(--color-ink-primary);
+  box-shadow: var(--shadow-btn-surface);
+  border: none;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-hover) ease,
+    background-color var(--duration-hover) ease;
+}
+
+.btn-dark-glass {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border: none;
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
+}
+
+.card-elevated {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  border: none;
+  transition:
+    transform var(--duration-hover) var(--ease-out),
+    box-shadow var(--duration-hover) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-btn-gold-hover);
+    filter: brightness(1.02);
+  }
+
+  .btn-emerald:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-btn-emerald-hover);
+    filter: brightness(1.05);
+  }
+
+  .btn-surface:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-btn-surface-hover);
+  }
+
+  .btn-dark-glass:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .card-elevated-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+.btn-gold:active:not(:disabled),
+.btn-emerald:active:not(:disabled),
+.btn-surface:active:not(:disabled),
+.btn-dark-glass:active:not(:disabled),
+.pressable:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
 .pressable {
   transition:
     transform var(--duration-press) var(--ease-out),
     background-color var(--duration-hover) ease,
-    border-color var(--duration-hover) ease;
-}
-
-.pressable:active:not(:disabled) {
-  transform: scale(0.98);
+    box-shadow var(--duration-hover) ease;
 }
 
 @keyframes modalEnter {
@@ -135,6 +226,17 @@
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes chatboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -149,27 +251,17 @@
   }
 }
 
-@keyframes drawerEnterBottom {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .modal-enter {
   animation: modalEnter var(--duration-modal-enter) var(--ease-out) forwards;
 }
 
-.drawer-enter-right {
-  animation: drawerEnterRight var(--duration-drawer-enter) var(--ease-drawer) forwards;
+.chatbox-enter {
+  transform-origin: bottom right;
+  animation: chatboxEnter var(--duration-modal-enter) var(--ease-out) forwards;
 }
 
-.drawer-enter-bottom {
-  animation: drawerEnterBottom var(--duration-drawer-enter) var(--ease-drawer) forwards;
+.drawer-enter-right {
+  animation: drawerEnterRight var(--duration-modal-enter) var(--ease-out) forwards;
 }
 
 .scroll-contain {
@@ -181,17 +273,31 @@
     scroll-behavior: auto;
   }
 
+  .btn-gold,
+  .btn-emerald,
+  .btn-surface,
+  .btn-dark-glass,
+  .card-elevated,
   .pressable {
     transition: none;
   }
 
-  .pressable:active:not(:disabled) {
+  .btn-gold:hover,
+  .btn-emerald:hover,
+  .btn-surface:hover,
+  .btn-dark-glass:hover,
+  .card-elevated-interactive:hover,
+  .btn-gold:active,
+  .btn-emerald:active,
+  .btn-surface:active,
+  .btn-dark-glass:active,
+  .pressable:active {
     transform: none;
   }
 
   .modal-enter,
-  .drawer-enter-right,
-  .drawer-enter-bottom {
+  .chatbox-enter,
+  .drawer-enter-right {
     animation: none;
   }
 }

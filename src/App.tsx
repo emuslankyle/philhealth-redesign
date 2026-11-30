@@ -3,7 +3,6 @@ import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-d
 import { SiteFooter } from './components/layout/SiteFooter';
 import { SiteHeader } from './components/layout/SiteHeader';
 import { SkipLink } from './components/layout/SkipLink';
-import { UtilityBar } from './components/layout/UtilityBar';
 import { AskHenryDrawer } from './components/ui/AskHenryDrawer';
 import { AskHenryWidget } from './components/ui/AskHenryWidget';
 import { QuickViewModal } from './components/ui/QuickViewModal';
@@ -60,14 +59,9 @@ export function App() {
             <RouteMetaManager />
             <div className="flex min-h-dvh flex-col bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
               <SkipLink />
-              <UtilityBar />
               <SiteHeader />
 
-              <main
-                id="main-content"
-                tabIndex={-1}
-                className="mx-auto w-full max-w-[1200px] flex-1 px-4 py-8 sm:px-6 lg:px-8"
-              >
+              <main id="main-content" tabIndex={-1} className="w-full flex-1">
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/about" element={<AboutUsPage />} />

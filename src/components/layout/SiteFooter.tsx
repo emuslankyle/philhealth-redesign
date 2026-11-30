@@ -14,8 +14,8 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)] pb-24 md:pb-8">
-      <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8">
+    <footer className="bg-[var(--color-surface)] shadow-[0_-4px_24px_rgba(0,41,28,0.04)]">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           {/* Untouched Official Logo + Institutional Summary */}
           <div className="space-y-4 md:col-span-5">
@@ -36,7 +36,7 @@ export function SiteFooter() {
             <h2 className="mb-3 text-base font-bold text-[var(--color-ink-primary)]">
               {t(uiText.footerQuickLinks)}
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-1 text-sm">
               {navTabs.map((tab) => (
                 <li key={tab.id}>
                   <Link
@@ -74,14 +74,14 @@ export function SiteFooter() {
               <p className="mb-2 text-sm font-bold text-[var(--color-ink-primary)]">
                 {t(uiText.footerSocialHeading)}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {socialLinks.map((soc) => (
                   <a
                     key={soc.label}
                     href={soc.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center rounded-[10px] border border-[var(--color-border-control)] bg-[var(--color-canvas)] px-3.5 text-sm font-bold text-[var(--color-ink-primary)] hover:bg-[var(--color-brand-surface)]"
+                    className="btn-surface inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-bold"
                   >
                     {soc.label}
                   </a>
@@ -90,9 +90,30 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div className="mt-8 border-t border-[var(--color-border-subtle)] pt-6 text-center text-xs font-semibold text-[var(--color-ink-secondary)]">
-          {t(uiText.footerCopyright)}
+      {/* Sleek Deep Pine Bottom Strip (Zero harsh colored border lines) */}
+      <div className="bg-[var(--color-nav-pine)] pb-20 text-white md:pb-4">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-3 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <div className="inline-flex items-center gap-2 rounded-[10px] bg-white px-2.5 py-1 shadow-sm">
+            <img
+              src="assets/logos/philhealth-official-logo.png"
+              alt="PhilHealth"
+              width={4000}
+              height={1464}
+              className="h-6 w-auto object-contain"
+            />
+            <img
+              src="assets/logos/bagong-pilipinas-logo.png"
+              alt="Bagong Pilipinas"
+              width={90}
+              height={86}
+              className="h-6 w-auto object-contain"
+            />
+          </div>
+          <p className="text-xs font-medium text-[var(--color-on-pine-muted)]">
+            {t(uiText.footerCopyright)}
+          </p>
         </div>
       </div>
     </footer>

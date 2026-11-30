@@ -2,10 +2,9 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useFontScale } from '../../context/FontScaleContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { useSupport } from '../../context/SupportContext';
 import { navTabs, uiText } from '../../data/i18n';
 import type { FontScale } from '../../data/types';
-import { CloseIcon, PhoneIcon } from '../ui/Icons';
+import { CloseIcon } from '../ui/Icons';
 
 interface MobileMenuDrawerProps {
   isOpen: boolean;
@@ -16,7 +15,6 @@ interface MobileMenuDrawerProps {
 export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenuDrawerProps) {
   const { t } = useLanguage();
   const { scale, setScale } = useFontScale();
-  const { openDrawer } = useSupport();
   const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +24,7 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
     if (!drawerEl) return;
 
     const focusableSelector =
-      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
     const focusables = Array.from(drawerEl.querySelectorAll<HTMLElement>(focusableSelector));
     if (focusables.length > 0) {
       focusables[0].focus();
@@ -76,7 +74,7 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#15241D]/55 lg:hidden"
+      className="fixed inset-0 z-50 flex justify-end bg-[#00291C]/70 backdrop-blur-xs xl:hidden"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -87,32 +85,32 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
         role="dialog"
         aria-modal="true"
         aria-label={t(uiText.menuButton)}
-        className="drawer-enter-right scroll-contain flex h-full w-full max-w-xs flex-col overflow-y-auto border-l border-[var(--color-border-subtle)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-modal)]"
+        className="drawer-enter-right scroll-contain flex h-dvh w-full max-w-xs flex-col overflow-y-auto bg-[var(--color-surface)] p-5 pb-24 text-[var(--color-ink-primary)] shadow-[var(--shadow-modal)]"
       >
-        <div className="flex items-center justify-between border-b border-[var(--color-border-subtle)] pb-3">
-          <span className="font-bold text-[var(--color-ink-primary)]">{t(uiText.menuButton)}</span>
+        <div className="flex items-center justify-between pb-3">
+          <span className="text-lg font-extrabold text-[var(--color-brand-pine)]">{t(uiText.menuButton)}</span>
           <button
             type="button"
             onClick={onClose}
             aria-label={t(uiText.closeMenu)}
-            className="pressable inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[10px] border border-[var(--color-border-control)] bg-[var(--color-surface)] text-[var(--color-ink-primary)]"
+            className="btn-surface inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full"
           >
             <CloseIcon />
           </button>
         </div>
 
-        <nav aria-label="Mobile Navigation" className="mt-4 flex-1">
-          <ul className="space-y-1.5">
+        <nav aria-label="Mobile Navigation" className="mt-3 flex-1">
+          <ul className="space-y-2">
             {navTabs.map((tab) => (
               <li key={tab.id}>
                 <NavLink
                   to={tab.path}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `flex min-h-[48px] items-center rounded-[10px] px-4 py-2.5 text-base font-bold ${
+                    `flex min-h-[48px] items-center rounded-[14px] px-4 py-2.5 text-base font-bold transition-all ${
                       isActive
-                        ? 'bg-[var(--color-brand-surface)] text-[var(--color-brand-primary-hover)] underline underline-offset-4'
-                        : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-canvas)]'
+                        ? 'btn-emerald text-white'
+                        : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-brand-surface)]'
                     }`
                   }
                 >
@@ -123,20 +121,18 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
           </ul>
         </nav>
 
-        <div className="mt-6 space-y-4 border-t border-[var(--color-border-subtle)] pt-4">
-          <div className="flex items-center justify-between">
+        <div className="mt-6 pt-4">
+          <div className="flex items-center justify-between rounded-[16px] bg-[var(--color-canvas)] p-3">
             <span className="text-sm font-bold text-[var(--color-ink-primary)]">{t(uiText.fontSizeLabel)}</span>
-            <div className="inline-flex rounded-[10px] border border-[var(--color-border-control)] p-0.5">
+            <div className="inline-flex gap-1">
               {fontOptions.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setScale(opt.id)}
                   aria-pressed={scale === opt.id}
-                  className={`min-h-[44px] min-w-[44px] rounded-[8px] px-2 text-sm font-bold ${
-                    scale === opt.id
-                      ? 'bg-[var(--color-brand-primary)] text-white'
-                      : 'text-[var(--color-ink-primary)]'
+                  className={`min-h-[44px] min-w-[44px] rounded-[10px] px-2 text-sm font-extrabold ${
+                    scale === opt.id ? 'btn-gold focus-on-gold' : 'btn-surface'
                   }`}
                 >
                   {opt.label}
@@ -144,18 +140,6 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
               ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              openDrawer();
-            }}
-            className="pressable flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[10px] bg-[var(--color-accent-gold)] px-4 py-2.5 text-base font-bold text-[var(--color-ink-primary)]"
-          >
-            <PhoneIcon className="h-5 w-5" />
-            <span>{t(uiText.askHenryPillSubtitle)}</span>
-          </button>
         </div>
       </div>
     </div>

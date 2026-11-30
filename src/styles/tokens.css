@@ -1,57 +1,68 @@
 :root {
-  /* Core Brand: Dimmed-Down Calm PhilHealth Forest Green */
-  --color-brand-primary: #1D5B42;
-  --color-brand-primary-hover: #164834;
-  --color-brand-surface: #E2EDE7;
+  /* Core Brand: Navbar Deep Pine + Hero Pine + Accessible Emerald */
+  --color-nav-pine: #00291C;
+  --color-brand-pine: #04442F;
+  --color-brand-pine-dark: #00291C;
+  --color-brand-primary: #066A43;
+  --color-brand-primary-hover: #04442F;
+  --color-brand-emerald-accent: #079A60;
+  --color-brand-surface: #E8F3ED;
+  --color-on-pine-muted: #DDF1E6;
 
-  /* Deliberate Accent: Warm Gold (Strictly paired with #15241D text only) */
-  --color-accent-gold: #D49B2A;
+  /* Deliberate Accent: Refined PhilHealth Gold-Yellow (Strictly paired with #0B1F17 text only) */
+  --color-accent-gold: #F8E21B;
+  --color-accent-gold-hover: #EAD312;
 
   /* Neutrals */
-  --color-canvas: #F6F8F7;
+  --color-canvas: #F3F7F5;
   --color-surface: #FFFFFF;
-  --color-ink-primary: #15241D;
-  --color-ink-secondary: #3E5449;
-  --color-border-subtle: #C5D5CC;
-  --color-border-control: #6E8579;
-  --color-border-input: #5E776A;
+  --color-ink-primary: #0B1F17;
+  --color-ink-secondary: #375247;
+  --color-border-subtle: #E2EBE6;
+  --color-border-control: #5C786C;
+  --color-border-input: #5C786C;
 
   /* Semantic Feedback (Always paired with text + icon, never color alone) */
   --color-error-ink: #B42318;
   --color-error-surface: #FEF3F2;
   --color-warning-ink: #7A4F00;
   --color-warning-surface: #FEF7E6;
-  --color-success-ink: #164834;
-  --color-success-surface: #E2EDE7;
+  --color-success-ink: #04442F;
+  --color-success-surface: #E8F3ED;
 
   /* Focus Indicators (WCAG 2.4.7 / 1.4.11) */
-  --focus-ring-color: #1D5B42;
-  --focus-ring-on-dark: #D49B2A;
-  --focus-ring-on-gold: #15241D;
+  --focus-ring-color: #066A43;
+  --focus-ring-on-dark: #F8E21B;
+  --focus-ring-on-gold: #0B1F17;
   --focus-ring-width: 3px;
   --focus-ring-offset: 2px;
 
-  /* Radii (Deliberate hierarchy, never all-pill) */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
   --radius-pill: 9999px;
 
-  /* Elevation (Selective layer markers only) */
-  --shadow-none: none;
-  --shadow-dropdown: 0 6px 18px rgba(21, 36, 29, 0.10);
-  --shadow-modal: 0 16px 40px rgba(21, 36, 29, 0.16);
-  --shadow-floating-pill: 0 6px 20px rgba(21, 36, 29, 0.14);
+  /* Multi-layered Tactile Elevation (Apple / Stripe / Linear depth without flat borders) */
+  --shadow-card: 0 4px 24px rgba(0, 41, 28, 0.06), 0 1px 3px rgba(0, 41, 28, 0.04);
+  --shadow-card-hover: 0 14px 34px rgba(0, 41, 28, 0.11), 0 3px 8px rgba(0, 41, 28, 0.06);
+  --shadow-dropdown: 0 14px 36px rgba(0, 41, 28, 0.16), 0 4px 10px rgba(0, 41, 28, 0.08);
+  --shadow-modal: 0 28px 64px rgba(0, 41, 28, 0.28), 0 6px 16px rgba(0, 41, 28, 0.12);
+  --shadow-floating-pill: 0 14px 32px rgba(0, 41, 28, 0.30), 0 4px 10px rgba(0, 41, 28, 0.14);
 
-  /* Motion (Subtle, calm, interruptible) */
+  --shadow-btn-gold: 0 8px 20px rgba(0, 41, 28, 0.24), 0 2px 5px rgba(0, 41, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --shadow-btn-gold-hover: 0 12px 26px rgba(0, 41, 28, 0.30), 0 3px 6px rgba(0, 41, 28, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-btn-emerald: 0 6px 18px rgba(4, 68, 47, 0.24), 0 2px 4px rgba(4, 68, 47, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-btn-emerald-hover: 0 10px 24px rgba(4, 68, 47, 0.30), 0 3px 6px rgba(4, 68, 47, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-btn-surface: 0 4px 14px rgba(0, 41, 28, 0.08), 0 1px 3px rgba(0, 41, 28, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-btn-surface-hover: 0 8px 20px rgba(0, 41, 28, 0.12), 0 2px 5px rgba(0, 41, 28, 0.07), inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-press: 120ms;
-  --duration-hover: 150ms;
+  --duration-hover: 160ms;
   --duration-modal-enter: 200ms;
-  --duration-modal-exit: 150ms;
-  --duration-drawer-enter: 220ms;
-  --duration-drawer-exit: 160ms;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;

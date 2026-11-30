@@ -8,16 +8,16 @@ interface StatusNoticeProps {
 
 export function StatusNotice({ variant, title, message }: StatusNoticeProps) {
   const styles = {
-    info: 'border-[var(--color-border-subtle)] bg-[var(--color-brand-surface)] text-[var(--color-ink-primary)]',
-    success: 'border-[var(--color-brand-primary)] bg-[var(--color-success-surface)] text-[var(--color-success-ink)]',
-    warning: 'border-[var(--color-accent-gold)] bg-[var(--color-warning-surface)] text-[var(--color-warning-ink)]',
-    error: 'border-[var(--color-error-ink)] bg-[var(--color-error-surface)] text-[var(--color-error-ink)]',
+    info: 'bg-[var(--color-brand-surface)] text-[var(--color-ink-primary)]',
+    success: 'bg-[var(--color-success-surface)] text-[var(--color-success-ink)]',
+    warning: 'bg-[var(--color-warning-surface)] text-[var(--color-warning-ink)]',
+    error: 'bg-[var(--color-error-surface)] text-[var(--color-error-ink)]',
   }[variant];
 
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
-      className={`flex items-start gap-3 rounded-[10px] border p-4 ${styles}`}
+      className={`flex items-start gap-3 rounded-[16px] p-4 shadow-[var(--shadow-card)] ${styles}`}
     >
       <span className="mt-0.5 shrink-0">
         {variant === 'success' ? <CheckCircleIcon /> : <AlertIcon />}

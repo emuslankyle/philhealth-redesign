@@ -23,70 +23,41 @@
 
 ## 2. Color Tokens (CSS Custom Properties)
 
-Active palette complies with the 2 core colors + 1 accent + neutrals rule (`R-29`):
+Updated modern PhilHealth Deep Pine & Refined Gold palette (derived from approved mockup & swatches, verified via `contrast-check.py`):
 
 ```css
 :root {
-  /* Core Brand: Dimmed-Down Calm PhilHealth Forest Green */
-  --color-brand-primary: #1D5B42;
-  --color-brand-primary-hover: #164834;
-  --color-brand-surface: #E2EDE7;
+  /* Core Brand: Deep Pine + Accessible Emerald */
+  --color-brand-pine: #04442F;
+  --color-brand-pine-dark: #033424;
+  --color-brand-primary: #066A43;
+  --color-brand-primary-hover: #04442F;
+  --color-brand-emerald-accent: #07A667;
+  --color-brand-surface: #E9F5EE;
+  --color-on-pine-muted: #DDF1E6;
 
-  /* Deliberate Accent: Warm Gold (Strictly paired with #15241D text only) */
-  --color-accent-gold: #D49B2A;
+  /* Deliberate Accent: Refined PhilHealth Gold-Yellow (Strictly paired with #0B1F17 / #04442F text only) */
+  --color-accent-gold: #F8E21B;
 
   /* Neutrals */
-  --color-canvas: #F6F8F7;
+  --color-canvas: #F7FAF8;
   --color-surface: #FFFFFF;
-  --color-ink-primary: #15241D;
-  --color-ink-secondary: #3E5449;
-  --color-border-subtle: #C5D5CC;
-  --color-border-control: #6E8579;
-  --color-border-input: #5E776A;
-
-  /* Semantic Feedback (Always paired with text + icon, never color alone) */
-  --color-error-ink: #B42318;
-  --color-error-surface: #FEF3F2;
-  --color-warning-ink: #7A4F00;
-  --color-warning-surface: #FEF7E6;
-  --color-success-ink: #164834;
-  --color-success-surface: #E2EDE7;
-
-  /* Focus Indicators (WCAG 2.4.7 / 1.4.11) */
-  --focus-ring-color: #1D5B42;
-  --focus-ring-on-dark: #D49B2A;
-  --focus-ring-on-gold: #15241D;
-  --focus-ring-width: 3px;
-  --focus-ring-offset: 2px;
-
-  /* Radii (Deliberate hierarchy, never all-pill) */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 9999px;
-
-  /* Elevation (Selective layer markers only) */
-  --shadow-none: none;
-  --shadow-dropdown: 0 6px 18px rgba(21, 36, 29, 0.10);
-  --shadow-modal: 0 16px 40px rgba(21, 36, 29, 0.16);
-  --shadow-floating-pill: 0 6px 20px rgba(21, 36, 29, 0.14);
-
-  /* Motion (Subtle, calm, interruptible) */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --duration-press: 120ms;
-  --duration-hover: 150ms;
-  --duration-modal-enter: 200ms;
-  --duration-modal-exit: 150ms;
-  --duration-drawer-enter: 220ms;
-  --duration-drawer-exit: 160ms;
-
-  /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --measure-prose: 65ch;
+  --color-ink-primary: #0B1F17;
+  --color-ink-secondary: #375247;
+  --color-border-subtle: #D8E6DF;
+  --color-border-control: #5C786C;
+  --color-border-input: #5C786C;
 }
 ```
+
+### Verified Contrast Highlights
+- `#FFFFFF` on `#04442F` Deep Pine Hero/Header: `11.21:1` (AAA Pass)
+- `#DDF1E6` on `#04442F` Deep Pine Hero body: `9.50:1` (AAA Pass)
+- `#0B1F17` on `#F8E21B` Gold-Yellow CTA/Pill: `12.99:1` (AAA Pass)
+- `#F8E21B` on `#04442F` Deep Pine Display Accent: `8.48:1` (AAA Pass)
+- `#0B1F17` on `#F7FAF8` Off-White Canvas: `16.35:1` (AAA Pass)
+- `#FFFFFF` on `#066A43` Accessible Emerald Action: `6.67:1` (AA Normal / AAA Large Pass)
+- `#056840` on `#FFFFFF` Card Link: `6.86:1` (AA Normal / AAA Large Pass)
 
 ### Color Token Usage Rules
 
