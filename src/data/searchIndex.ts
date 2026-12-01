@@ -1,10 +1,10 @@
 import { aboutHistory, agencyInfoPills, enablingLaws, governancePills, publicationCards } from './aboutUs';
 import { benefitPackages } from './benefits';
 import { downloadForms } from './downloads';
-import { homeInfoCards, homeShortcutPills } from './home';
+import { homePartnerCards, homeQuickAccessCards, homeShortcutPills } from './home';
 import { memberCategories } from './members';
 import { onlineServices } from './onlineServices';
-import { collectingBanks, partnerGroups } from './partners';
+import { buildPartnerQuickView, collectingPartners, partnerGroups } from './partners';
 import type { SearchEntry } from './types';
 
 export const searchIndex: SearchEntry[] = [
@@ -12,7 +12,7 @@ export const searchIndex: SearchEntry[] = [
     id: `benefit-${item.id}`,
     title: item.title,
     category: { en: 'Benefits', fil: 'Mga Benepisyo' },
-    keywords: `${item.title.en} ${item.title.fil} ${item.summary.en} ${item.summary.fil} benefits package hospital outpatient inpatient yakap`,
+    keywords: `${item.title.en} ${item.title.fil} ${item.summary.en} ${item.summary.fil} benefits package hospital outpatient inpatient yakap mental health`,
     route: '/benefits',
     quickView: item.quickView,
   })),
@@ -20,31 +20,31 @@ export const searchIndex: SearchEntry[] = [
     id: `member-${item.id}`,
     title: item.title,
     category: { en: 'Members', fil: 'Mga Miyembro' },
-    keywords: `${item.title.en} ${item.title.fil} ${item.summary.en} ${item.summary.fil} senior citizen 60+ osca pbef ofw pwd`,
+    keywords: `${item.title.en} ${item.title.fil} ${item.summary.en} ${item.summary.fil} senior citizen 60+ osca pbef ofw pwd solo parent kasambahay`,
     route: '/members',
     quickView: item.quickView,
   })),
-  ...collectingBanks.map((bank) => ({
-    id: `bank-${bank.id}`,
-    title: { en: bank.name, fil: bank.name },
-    category: { en: 'Collecting Partners', fil: 'Mga Bangko' },
-    keywords: `${bank.name} ${bank.channel} ${bank.shortNote.en} bank pay contribution over-the-counter overseas`,
-    route: '/partners/collecting',
-    quickView: bank.quickView,
+  ...collectingPartners.map((partner) => ({
+    id: `partner-bank-${partner.id}`,
+    title: { en: partner.displayName, fil: partner.displayName },
+    category: { en: 'Collecting Partners', fil: 'Mga Collecting Partner' },
+    keywords: `${partner.name} ${partner.displayName} ${partner.channel} ${partner.note ?? ''} bank pay contribution over-the-counter online`,
+    route: '/partners/collecting/all',
+    quickView: buildPartnerQuickView(partner),
   })),
   ...partnerGroups.map((group) => ({
     id: `partner-${group.id}`,
     title: group.title,
     category: { en: 'Partners', fil: 'Mga Katuwang' },
     keywords: `${group.title.en} ${group.title.fil} ${group.summary.en}`,
-    route: group.routeTo ?? '/partners',
+    route: group.routeTo,
     quickView: group.quickView,
   })),
   ...onlineServices.map((svc) => ({
     id: `svc-${svc.id}`,
     title: svc.title,
     category: { en: 'Online Services', fil: 'Serbisyong Online' },
-    keywords: `${svc.title.en} ${svc.title.fil} ${svc.summary.en} ${svc.group} portal spa eprs`,
+    keywords: `${svc.title.en} ${svc.title.fil} ${svc.summary.en} ${svc.group} portal spa eprs case rates cec accreditation`,
     route: '/online-services',
     quickView: svc.quickView,
   })),
@@ -56,19 +56,19 @@ export const searchIndex: SearchEntry[] = [
     route: '/downloads',
     quickView: form.quickView,
   })),
-  ...homeInfoCards.map((card) => ({
+  ...[...homeQuickAccessCards, ...homePartnerCards].map((card) => ({
     id: `home-${card.id}`,
     title: card.title,
-    category: { en: 'Guides', fil: 'Mga Gabay' },
-    keywords: `${card.title.en} ${card.title.fil} ${card.summary.en} senior osca pbef hospital`,
-    route: '/',
+    category: { en: 'Home', fil: 'Tahanan' },
+    keywords: `${card.title.en} ${card.title.fil} ${card.summary.en} directory portal emr hmo`,
+    route: card.routeTo ?? '/',
     quickView: card.quickView,
   })),
   ...homeShortcutPills.map((pill) => ({
     id: `pill-${pill.id}`,
     title: pill.title,
     category: { en: 'Home Shortcuts', fil: 'Mabilisang Link' },
-    keywords: `${pill.title.en} ${pill.subtitle?.en ?? ''} nhdr ease of doing business unclaimed refunds`,
+    keywords: `${pill.title.en} ${pill.subtitle?.en ?? ''} nhdr ease of doing business unclaimed refunds gad`,
     route: '/',
     quickView: pill.quickView,
   })),
@@ -84,7 +84,7 @@ export const searchIndex: SearchEntry[] = [
     id: `pub-${pub.id}`,
     title: pub.title,
     category: { en: 'Publications', fil: 'Mga Lathalain' },
-    keywords: `${pub.title.en} annual report strategic plan studies`,
+    keywords: `${pub.title.en} annual report rise 30 strategic plan studies`,
     route: '/about',
     quickView: pub.quickView,
   })),
@@ -92,7 +92,7 @@ export const searchIndex: SearchEntry[] = [
     id: `law-${law.id}`,
     title: law.title,
     category: { en: 'Enabling Laws', fil: 'Mga Batas' },
-    keywords: `${law.title.en} ${law.title.fil} ra 7875 9241 10606 11223 11228 uhc`,
+    keywords: `${law.title.en} ${law.title.fil} ra 7875 9241 10606 11223 11228 uhc omnibus irr`,
     route: '/about',
     quickView: law.quickView,
   })),

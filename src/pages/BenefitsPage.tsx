@@ -1,9 +1,36 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { ActionRowButton } from '../components/ui/ActionRowButton';
+import {
+  BrainCareIcon,
+  GlobeHealthIcon,
+  HeartPulseIcon,
+  HospitalIcon,
+  ShieldHeartIcon,
+  StethoscopeIcon,
+} from '../components/ui/Icons';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import { benefitPackages } from '../data/benefits';
 import { uiText } from '../data/i18n';
+import type { BenefitPackage } from '../data/types';
+
+function BenefitIcon({ iconKey }: { iconKey: BenefitPackage['iconKey'] }) {
+  const cls = 'h-8 w-8 text-[var(--color-brand-primary)]';
+  switch (iconKey) {
+    case 'outpatient':
+      return <StethoscopeIcon className={cls} />;
+    case 'inpatient':
+      return <HospitalIcon className={cls} />;
+    case 'z-benefits':
+      return <ShieldHeartIcon className={cls} />;
+    case 'sdg':
+      return <GlobeHealthIcon className={cls} />;
+    case 'mental-health':
+      return <BrainCareIcon className={cls} />;
+    case 'yakap':
+      return <HeartPulseIcon className={cls} />;
+  }
+}
 
 export function BenefitsPage() {
   const { lang, t } = useLanguage();
@@ -12,11 +39,15 @@ export function BenefitsPage() {
   return (
     <div>
       <PageHeroBanner
+        breadcrumbs={[
+          { label: { en: 'Home', fil: 'Tahanan' }, to: '/' },
+          { label: { en: 'Benefits', fil: 'Benepisyo' } },
+        ]}
         title={lang === 'fil' ? 'Mga Pakete ng Benepisyo ng PhilHealth' : 'PhilHealth Benefit Packages'}
         subtitle={
           lang === 'fil'
-            ? 'Pindutin ang "Tingnan ang Detalye" sa anumang pakete upang mabasa ang sakop at hakbang sa mismong pahina nang hindi nagbubukas ng bagong tab.'
-            : 'Select Quick View on any package to inspect coverage, eligibility, and hospital steps right here without leaving the page.'
+            ? 'Pindutin ang "Tingnan ang detalye" sa anumang pakete upang makita ang pagbabayad, sakop, kailangang dokumento, at kung saan ito magagamit.'
+            : 'Select See details on any benefit package to read payment rules, coverage, required documents, and accredited facilities.'
         }
       />
 
@@ -28,10 +59,15 @@ export function BenefitsPage() {
               className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
               <div className="action-card__body space-y-3 p-6 sm:p-7">
-                <h2 className="text-lg font-extrabold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
-                  {t(pkg.title)}
-                </h2>
-                <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-brand-surface)]">
+                    <BenefitIcon iconKey={pkg.iconKey} />
+                  </div>
+                  <h2 className="text-lg font-extrabold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
+                    {t(pkg.title)}
+                  </h2>
+                </div>
+                <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
                   {t(pkg.summary)}
                 </p>
               </div>

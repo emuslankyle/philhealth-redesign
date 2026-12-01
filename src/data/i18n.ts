@@ -65,6 +65,7 @@ export const uiText = {
   langEnglishAccessible: 'English (US)',
   langFilipinoLabel: 'Filipino',
   langFilipinoAccessible: 'Filipino',
+  languageSwitchLabel: { en: 'Select language', fil: 'Pumili ng wika' },
   fontSizeLabel: { en: 'Text Size:', fil: 'Laki ng Teksto:' },
   fontCompactLabel: { en: 'Smaller text', fil: 'Mas maliit na teksto' },
   fontDefaultLabel: { en: 'Standard senior text', fil: 'Karaniwang teksto' },
@@ -72,6 +73,7 @@ export const uiText = {
   homeLogoAria: { en: 'PhilHealth Home Page', fil: 'Pangunahing Pahina ng PhilHealth' },
   searchLabel: { en: 'Search PhilHealth services, benefits, forms, or banks', fil: 'Maghanap ng serbisyo, benepisyo, pormularyo, o bangko' },
   searchPlaceholder: { en: 'Search', fil: 'Hanapin' },
+  searchButtonLabel: { en: 'Search', fil: 'Hanapin' },
   searchClear: { en: 'Clear search', fil: 'Burahin ang paghahanap' },
   searchEmptyPrompt: {
     en: 'Try YAKAP, Senior Citizen, PMRF, or LandBank.',
@@ -83,7 +85,8 @@ export const uiText = {
   },
   menuButton: { en: 'Menu', fil: 'Menu' },
   closeMenu: { en: 'Close menu', fil: 'Isara ang menu' },
-  quickView: { en: 'Quick View', fil: 'Tingnan ang Detalye' },
+  quickView: { en: 'See details', fil: 'Tingnan ang detalye' },
+  seeAll: { en: 'See all', fil: 'Tingnan lahat' },
   selectOption: { en: 'Select Option', fil: 'Piliin Ito' },
   closeModal: { en: 'Close', fil: 'Isara' },
   openOfficialSite: { en: 'Open on philhealth.gov.ph', fil: 'Buksan sa philhealth.gov.ph' },
@@ -142,7 +145,7 @@ export const uiText = {
   footerContactHeading: { en: '24/7 Action Center & Main Office', fil: '24/7 Action Center at Punong Tanggapan' },
   footerSocialHeading: { en: 'Official Social Media', fil: 'Opisyal na Social Media' },
   footerCopyright: {
-    en: '© 2026 Philippine Health Insurance Corporation. All rights reserved. COMP 013 HCI Group 8 Prototype.',
-    fil: '© 2026 Philippine Health Insurance Corporation. Nakalaan ang lahat ng karapatan. COMP 013 HCI Group 8 Prototype.',
+    en: '© 2026 Philippine Health Insurance Corporation. All rights reserved.',
+    fil: '© 2026 Philippine Health Insurance Corporation. All rights reserved.',
   },
 };

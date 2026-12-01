@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRightIcon } from './Icons';
+import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
 
 export type ActionRowTone = 'primary' | 'secondary' | 'accent' | 'on-dark' | 'on-dark-muted';
 
@@ -10,6 +10,7 @@ interface BaseProps {
   className?: string;
   disabled?: boolean;
   ariaLabel?: string;
+  leadingBack?: boolean;
 }
 
 interface ButtonActionProps extends BaseProps {
@@ -51,11 +52,17 @@ export function ActionRowButton(props: ActionRowButtonProps) {
     className = '',
     disabled = false,
     ariaLabel,
+    leadingBack = false,
   } = props;
 
   const classes = `action-row ${toneClassMap[tone]} ${className}`.trim();
 
-  const inner = (
+  const inner = leadingBack ? (
+    <>
+      <ChevronLeftIcon className="action-row__chevron action-row__chevron--back" />
+      <span className="action-row__label">{children}</span>
+    </>
+  ) : (
     <>
       <span className="action-row__label">{children}</span>
       <ChevronRightIcon className="action-row__chevron" />

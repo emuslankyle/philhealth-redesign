@@ -83,8 +83,8 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
         {t(uiText.searchLabel)}
       </label>
 
-      {/* Borderless Emerald Pill Search Housing (Matching Reference Image) */}
-      <div className="relative flex items-center rounded-full bg-[#06995E] p-1 shadow-[0_4px_14px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.22)]">
+      {/* Borderless Emerald Pill Search Housing (Uniform 4px green gap top/bottom/left) */}
+      <div className="relative flex h-[44px] items-center rounded-full bg-[#06995E] p-[4px] shadow-[0_4px_14px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.22)]">
         <input
           ref={inputRef}
           id={inputId}
@@ -104,7 +104,7 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
           onKeyDown={handleKeyDown}
           placeholder={t(uiText.searchPlaceholder)}
           enterKeyHint="search"
-          className={`min-h-[38px] min-w-0 flex-1 rounded-full bg-white py-1.5 pl-4 text-base font-semibold text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-primary)]/75 focus:outline-none ${
+          className={`h-[36px] min-h-0 min-w-0 flex-1 rounded-full bg-white py-0 pl-3.5 text-base font-semibold text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-primary)]/75 focus:outline-none ${
             query.length > 0 ? 'pr-9' : 'pr-3'
           }`}
         />
@@ -118,7 +118,7 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
               inputRef.current?.focus();
             }}
             aria-label={t(uiText.searchClear)}
-            className="absolute right-12 inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]"
+            className="absolute right-10 inline-flex h-[36px] w-[36px] items-center justify-center rounded-full text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]"
           >
             <CloseIcon className="h-4 w-4" />
           </button>
@@ -131,7 +131,7 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
             inputRef.current?.focus();
           }}
           aria-label={t(uiText.searchLabel)}
-          className="focus-on-dark inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15"
+          className="focus-on-dark -my-[4px] -mr-[4px] inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15"
         >
           <SearchIcon className="h-5 w-5" />
         </button>

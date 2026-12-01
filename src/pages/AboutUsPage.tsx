@@ -22,19 +22,26 @@ export function AboutUsPage() {
   const { lang, t } = useLanguage();
   const { openQuickView } = useSupport();
 
+  const leftLaws = enablingLaws.slice(0, 6);
+  const rightLaws = enablingLaws.slice(6);
+
   return (
     <div>
       <PageHeroBanner
+        breadcrumbs={[
+          { label: { en: 'Home', fil: 'Tahanan' }, to: '/' },
+          { label: { en: 'About Us', fil: 'Ukol sa Amin' } },
+        ]}
         title={t(aboutHistory.heading)}
         subtitle={
           lang === 'fil'
-            ? 'Kasaysayan ng MARIA Project, mga opisyal na hotline, pamamahala, at mga batas na nagtatag sa PhilHealth.'
-            : 'History from the 1960s MARIA Project, official 24/7 Action Center hotlines, governance, and enabling laws.'
+            ? 'Kasaysayan mula sa MARIA Project, mga kaanib na samahan, 24/7 hotline, at mga opisyal na batas ng PhilHealth.'
+            : 'History from the 1960s MARIA Project, official affiliations, 24/7 Action Center contact details, publications, and enabling laws.'
         }
       />
 
       <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-10 sm:px-6 lg:px-8">
-        {/* Top Split: Institutional Picture + MARIA Project History + Affiliations */}
+        {/* Top Split: Institutional Logo + MARIA Project History + Affiliations */}
         <section className="card-elevated grid grid-cols-1 items-center gap-6 rounded-[24px] p-6 lg:grid-cols-12">
           <div className="flex items-center justify-center rounded-[18px] bg-[var(--color-canvas)] p-8 lg:col-span-5">
             <img
@@ -47,34 +54,38 @@ export function AboutUsPage() {
           </div>
 
           <div className="space-y-4 lg:col-span-7">
-            <p className="text-base leading-relaxed text-[var(--color-ink-primary)]">
+            <h2 className="text-xl font-extrabold text-[var(--color-ink-primary)]">
+              {lang === 'fil' ? 'Kasaysayan' : 'History'}
+            </h2>
+            <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-primary)]">
               {t(aboutHistory.mariaParagraph)}
             </p>
-            <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+            <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--color-ink-secondary)]">
               {t(aboutHistory.mariaContinuation)}
             </p>
 
-            {/* 3 Official Affiliation Seals (Native 50x50 untouched) */}
+            {/* 3 Official Affiliation Seals (Native untouched) */}
             <div className="pt-2">
-              <h2 className="mb-3 text-sm font-bold text-[var(--color-ink-primary)]">
+              <h3 className="mb-3 text-sm font-bold text-[var(--color-ink-primary)]">
                 {lang === 'fil' ? 'Mga Kaanib na Samahan:' : 'Affiliation:'}
-              </h2>
-              <div className="flex flex-wrap gap-3">
+              </h3>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {affiliationSeals.map((seal) => (
                   <div
                     key={seal.id}
-                    className="flex items-center gap-2.5 rounded-[14px] bg-[var(--color-canvas)] px-3.5 py-2.5 shadow-xs"
+                    className="flex items-center gap-3 rounded-[14px] bg-[var(--color-canvas)] px-3.5 py-2.5 shadow-xs"
                   >
                     <img
                       src={seal.logoPath}
-                      alt={t(seal.fullName)}
-                      width={50}
-                      height={50}
-                      className="h-[50px] w-[50px] shrink-0 rounded-md bg-white object-contain"
+                      alt={`${seal.shortName} - ${t(seal.fullName)}`}
+                      width={seal.width}
+                      height={seal.height}
+                      loading="lazy"
+                      className="h-[50px] w-[50px] shrink-0 rounded-[8px] bg-white object-contain"
                     />
-                    <div>
-                      <p className="text-sm font-bold text-[var(--color-ink-primary)]">{seal.shortName}</p>
-                      <p className="max-w-[18ch] text-xs text-[var(--color-ink-secondary)]">{t(seal.fullName)}</p>
+                    <div className="min-w-0">
+                      <p className="text-sm font-extrabold text-[var(--color-ink-primary)]">{seal.shortName}</p>
+                      <p className="text-xs leading-snug text-[var(--color-ink-secondary)]">{t(seal.fullName)}</p>
                     </div>
                   </div>
                 ))}
@@ -83,46 +94,53 @@ export function AboutUsPage() {
           </div>
         </section>
 
-        {/* 7 Agency Info Sections (Unified Flat Action Rows in Multi-Column Card) */}
-        <section aria-label="Agency Information" className="card-elevated overflow-hidden rounded-[24px]">
-          <div className="px-6 py-4">
-            <h2 className="text-lg font-extrabold text-[var(--color-ink-primary)]">
-              {lang === 'fil' ? 'Impormasyon ng Ahensya' : 'Agency Information'}
+        {/* 7 Agency Info Links (Hairline-divided ActionRow card matching 94875c2) */}
+        <section aria-labelledby="agency-info-heading" className="card-elevated overflow-hidden rounded-[24px]">
+          <div className="px-6 py-5">
+            <h2 id="agency-info-heading" className="text-xl font-extrabold text-[var(--color-ink-primary)]">
+              {lang === 'fil' ? 'Impormasyon ng Ahensya' : 'Agency Profile & Governance'}
             </h2>
           </div>
-          <ActionRowStack>
-            {agencyInfoPills.map((pill) => (
-              <ActionRowButton key={pill.id} onClick={() => openQuickView(pill.quickView)} tone="secondary">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            {agencyInfoPills.map((pill, idx) => (
+              <ActionRowButton
+                key={pill.id}
+                onClick={() => openQuickView(pill.quickView)}
+                tone="primary"
+                className={`${idx % 2 === 1 ? 'sm:border-l sm:border-l-[var(--color-border-subtle)] lg:border-l-0' : ''} ${
+                  idx % 3 !== 0 ? 'lg:border-l lg:border-l-[var(--color-border-subtle)]' : ''
+                }`}
+              >
                 {t(pill.title)}
               </ActionRowButton>
             ))}
-          </ActionRowStack>
+          </div>
         </section>
 
-        {/* Hotlines + Pasig Address + Email/Social */}
+        {/* Hotlines + Connect With Us Block */}
         <section className="card-elevated grid grid-cols-1 overflow-hidden rounded-[24px] lg:grid-cols-12">
           <div className="space-y-4 p-6 lg:col-span-7">
             <div>
               <h2 className="tabular-nums text-xl font-extrabold text-[var(--color-ink-primary)]">
-                {lang === 'fil' ? 'Bagong Hotline:' : 'New Hotline:'}{' '}
+                {lang === 'fil' ? 'Hotline, 24/7 kasama ang Sabado, Linggo, at mga holiday:' : 'Hotline, 24/7 including weekends and holidays:'}{' '}
                 <a href="tel:+63286622588" className="text-[var(--color-brand-primary)] underline">
                   {contactDetails.newHotline}
                 </a>
               </h2>
-              <p className="text-sm font-semibold text-[var(--color-ink-secondary)]">
+              <p className="mt-1 text-sm font-semibold text-[var(--color-ink-secondary)]">
                 {t(contactDetails.hotlineHours)}
               </p>
             </div>
 
-            <div className="space-y-1 text-base text-[var(--color-ink-primary)]">
-              <p className="font-bold">
-                {lang === 'fil' ? 'Mobile Hotlines Tawag at Text (24/7)' : 'Mobile Hotlines Call and text (24/7)'}
-              </p>
+            <div className="space-y-1.5 text-base text-[var(--color-ink-primary)]">
+              <h3 className="font-bold">
+                {lang === 'fil' ? 'Tawag at Text (Call and text)' : 'Call and text'}
+              </h3>
               <p className="tabular-nums">
-                Smart:{' '}
+                <span className="font-bold">Smart: </span>
                 {contactDetails.smartNumbers.map((num, idx) => (
                   <span key={num}>
-                    {idx > 0 ? '; ' : ''}
+                    {idx > 0 ? ', ' : ''}
                     <a href={toTelHref(num)} className="text-[var(--color-brand-primary)] underline">
                       {num}
                     </a>
@@ -130,10 +148,10 @@ export function AboutUsPage() {
                 ))}
               </p>
               <p className="tabular-nums">
-                Globe:{' '}
+                <span className="font-bold">Globe: </span>
                 {contactDetails.globeNumbers.map((num, idx) => (
                   <span key={num}>
-                    {idx > 0 ? '; ' : ''}
+                    {idx > 0 ? ', ' : ''}
                     <a href={toTelHref(num)} className="text-[var(--color-brand-primary)] underline">
                       {num}
                     </a>
@@ -142,15 +160,25 @@ export function AboutUsPage() {
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+            <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--color-ink-secondary)]">
               {t(contactDetails.callbackSchedule)}
             </p>
 
             <p className="text-base font-bold text-[var(--color-ink-primary)]">{contactDetails.address}</p>
           </div>
 
-          <div className="flex flex-col justify-end border-t border-[var(--color-border-subtle)] lg:col-span-5 lg:border-l lg:border-t-0">
-            <ActionRowStack flush>
+          <div className="action-card border-t border-[var(--color-border-subtle)] bg-[var(--color-canvas)] lg:col-span-5 lg:border-l lg:border-t-0">
+            <div className="action-card__body p-6">
+              <h3 className="text-lg font-extrabold text-[var(--color-ink-primary)]">
+                {lang === 'fil' ? 'Makipag-ugnayan sa amin:' : 'Connect with us:'}
+              </h3>
+              <p className="mt-1 text-sm text-[var(--color-ink-secondary)]">
+                {lang === 'fil'
+                  ? 'Direktang email o opisyal na social channels ng PhilHealth.'
+                  : 'Direct support email or verified social media channels.'}
+              </p>
+            </div>
+            <ActionRowStack>
               <ActionRowButton href={`mailto:${contactDetails.email}`} external={false} tone="primary">
                 {contactDetails.email}
               </ActionRowButton>
@@ -158,58 +186,101 @@ export function AboutUsPage() {
                 {`Facebook: ${contactDetails.facebookHandle}`}
               </ActionRowButton>
               <ActionRowButton href="https://x.com/teamphilhealth" external tone="secondary">
-                {`X: ${contactDetails.xHandle}`}
+                {`X: @${contactDetails.xHandle}`}
               </ActionRowButton>
             </ActionRowStack>
           </div>
         </section>
 
-        {/* 3 Publication Cards + 3 Governance Rows */}
-        <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
-            {publicationCards.map((pub) => (
-              <article
-                key={pub.id}
-                className="card-elevated card-elevated-interactive action-card min-h-[160px] rounded-[22px]"
-              >
-                <div className="action-card__body flex items-center p-5">
-                  <h3 className="text-base font-extrabold text-[var(--color-ink-primary)]">{t(pub.title)}</h3>
-                </div>
-                <ActionRowButton onClick={() => openQuickView(pub.quickView)} tone="primary">
-                  {t(uiText.quickView)}
-                </ActionRowButton>
-              </article>
-            ))}
-          </div>
+        {/* Resources: 3 Publication Cards + 3 Flat ActionRow Stack Links */}
+        <section aria-labelledby="resources-heading" className="space-y-5">
+          <h2 id="resources-heading" className="text-2xl font-extrabold text-[var(--color-ink-primary)]">
+            {lang === 'fil' ? 'Mga Publikasyon at Sanggunian' : 'Publications & Institutional Resources'}
+          </h2>
 
-          <div className="card-elevated overflow-hidden rounded-[22px] lg:col-span-4">
-            <ActionRowStack flush className="h-full justify-between">
-              {governancePills.map((pill) => (
-                <ActionRowButton key={pill.id} onClick={() => openQuickView(pill.quickView)} tone="secondary">
-                  {t(pill.title)}
-                </ActionRowButton>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3 lg:col-span-8">
+              {publicationCards.map((pub) => (
+                <article
+                  key={pub.id}
+                  className="card-elevated card-elevated-interactive action-card rounded-[24px]"
+                >
+                  <div className="action-card__body flex flex-col space-y-3 p-5">
+                    <div className="flex h-40 items-center justify-center overflow-hidden rounded-[14px] bg-[var(--color-canvas)] p-2">
+                      <img
+                        src={pub.imageSrc}
+                        alt={t(pub.imageAlt)}
+                        width={pub.imageWidth}
+                        height={pub.imageHeight}
+                        loading="lazy"
+                        className="h-full w-auto rounded-[8px] object-contain"
+                      />
+                    </div>
+                    <h3 className="text-base font-extrabold leading-snug text-[var(--color-ink-primary)]">
+                      {t(pub.title)}
+                    </h3>
+                    {pub.subtitle ? (
+                      <p className="text-xs leading-relaxed text-[var(--color-ink-secondary)]">
+                        {t(pub.subtitle)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <ActionRowButton onClick={() => openQuickView(pub.quickView)} tone="primary">
+                    {t(uiText.quickView)}
+                  </ActionRowButton>
+                </article>
               ))}
-            </ActionRowStack>
+            </div>
+
+            <div className="card-elevated action-card rounded-[24px] lg:col-span-4">
+              <div className="action-card__body p-6">
+                <h3 className="text-base font-extrabold text-[var(--color-ink-primary)]">
+                  {lang === 'fil' ? 'Mga Ulat at Abiso' : 'Reports & Notices'}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
+                  {lang === 'fil'
+                    ? 'I-access ang opisyal na istatistika, plano sa pagbili, at abiso sa privacy.'
+                    : 'Inspect official membership statistics, annual procurement plans, and privacy notices.'}
+                </p>
+              </div>
+              <ActionRowStack>
+                {governancePills.map((pill) => (
+                  <ActionRowButton
+                    key={pill.id}
+                    onClick={() => openQuickView(pill.quickView)}
+                    tone="primary"
+                  >
+                    {t(pill.title)}
+                  </ActionRowButton>
+                ))}
+              </ActionRowStack>
+            </div>
           </div>
         </section>
 
-        {/* Enabling Laws List */}
-        <section className="card-elevated overflow-hidden rounded-[24px]">
-          <div className="px-6 py-5">
-            <h2 className="text-xl font-extrabold text-[var(--color-ink-primary)]">
-              {lang === 'fil' ? 'Mga Batas at Alituntunin sa Pagpapatupad' : 'Enabling Laws & Implementing Rules'}
+        {/* Enabling Laws & Regulations: Two Columns of Clean Left-Aligned Links */}
+        <section aria-labelledby="laws-heading" className="card-elevated overflow-hidden rounded-[24px]">
+          <div className="border-b border-[var(--color-border-subtle)] px-6 py-5 sm:px-8">
+            <h2 id="laws-heading" className="text-xl font-extrabold text-[var(--color-ink-primary)]">
+              {lang === 'fil' ? 'Mga Batas at Alituntunin sa Pagpapatupad' : 'Laws and Regulations'}
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {enablingLaws.map((law, idx) => (
-              <ActionRowButton
-                key={law.id}
-                onClick={() => openQuickView(law.quickView)}
-                tone="primary"
-                className={idx % 2 === 1 ? 'md:border-l md:border-l-[var(--color-border-subtle)]' : ''}
-              >
-                {t(law.title)}
-              </ActionRowButton>
+          <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 md:grid-cols-2">
+            {[leftLaws, rightLaws].map((col, colIdx) => (
+              <ul key={colIdx} className="space-y-2 text-left">
+                {col.map((law) => (
+                  <li key={law.id}>
+                    <a
+                      href={law.officialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-start gap-2 rounded-[10px] px-3 py-2 text-left text-base font-normal leading-relaxed text-[var(--color-brand-primary)] underline underline-offset-4 hover:bg-[var(--color-brand-surface)] hover:text-[var(--color-brand-pine)]"
+                    >
+                      <span>{t(law.title)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             ))}
           </div>
         </section>

@@ -1,7 +1,7 @@
 import type { AboutPillItem, EnablingLawItem, LocalizedText, QuickViewContent } from './types';
 
 export const aboutHistory = {
-  heading: { en: 'About PhilHealth', fil: 'Tungkol sa PhilHealth' },
+  heading: { en: 'About Us', fil: 'Tungkol sa Amin' },
   mariaParagraph: {
     en: 'The call to serve the rural indigents echoed since the early ’60s when the Philippine Medical Association introduced the MARIA Project which prioritized aid to communities in need of medical assistance.',
     fil: 'Nagsimula ang pagtulong sa mga nangangailangan sa kanayunan noong dekada ’60 nang ipakilala ng Philippine Medical Association ang MARIA Project na nagbigay ng prayoridad na tulong-medikal sa mga komunidad.',
@@ -18,18 +18,24 @@ export const affiliationSeals = [
     shortName: 'ISSA',
     fullName: { en: 'International Social Security Association', fil: 'International Social Security Association' },
     logoPath: 'assets/logos/affiliation-issa.jpg',
+    width: 50,
+    height: 50,
   },
   {
     id: 'assa',
     shortName: 'ASSA',
     fullName: { en: 'ASEAN Social Security Association', fil: 'ASEAN Social Security Association' },
     logoPath: 'assets/logos/affiliation-assa.jpg',
+    width: 50,
+    height: 50,
   },
   {
     id: 'philssa',
     shortName: 'PhilSSA',
     fullName: { en: 'Philippine Social Security Association', fil: 'Philippine Social Security Association' },
     logoPath: 'assets/logos/affiliation-philssa.jpg',
+    width: 50,
+    height: 50,
   },
 ];
 
@@ -37,6 +43,7 @@ export const agencyInfoPills: AboutPillItem[] = [
   {
     id: 'mandate',
     title: { en: "Agency's Mandate and Function", fil: 'Mandato at Tungkulin ng Ahensya' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/mandate.php',
     quickView: {
       id: 'qv-mandate',
       title: { en: "Agency's Mandate and Function", fil: 'Mandato at Tungkulin ng Ahensya' },
@@ -54,12 +61,13 @@ export const agencyInfoPills: AboutPillItem[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/mandate.php',
     },
   },
   {
     id: 'vision',
     title: { en: 'Vision, Mission, Core Values', fil: 'Bisyon, Misyon, at Pagpapahalaga' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/vis_mis_core.php',
     quickView: {
       id: 'qv-vision',
       title: { en: 'Vision, Mission, Core Values', fil: 'Bisyon, Misyon, at Mga Pagpapahalaga' },
@@ -76,12 +84,13 @@ export const agencyInfoPills: AboutPillItem[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/vis_mis_core.php',
     },
   },
   {
     id: 'board',
     title: { en: 'Board of Directors', fil: 'Lupon ng mga Direktor' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/bod.php',
     quickView: {
       id: 'qv-board',
       title: { en: 'Board of Directors', fil: 'Lupon ng mga Direktor' },
@@ -97,12 +106,13 @@ export const agencyInfoPills: AboutPillItem[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/bod.php',
     },
   },
   {
     id: 'executives',
     title: { en: 'Executive Officers', fil: 'Mga Opisyal na Tagapagpaganap' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/eos.php',
     quickView: {
       id: 'qv-executives',
       title: { en: 'Executive Officers', fil: 'Mga Opisyal na Tagapagpaganap' },
@@ -118,12 +128,13 @@ export const agencyInfoPills: AboutPillItem[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/eos.php',
     },
   },
   {
     id: 'org-structure',
     title: { en: 'Organizational Structure', fil: 'Istruktura ng Organisasyon' },
+    officialUrl: "https://www.philhealth.gov.ph/about_us/PhilHealth'sOrganizationalStructure.pdf",
     quickView: {
       id: 'qv-org',
       title: { en: 'Organizational Structure', fil: 'Istruktura ng Organisasyon' },
@@ -140,33 +151,13 @@ export const agencyInfoPills: AboutPillItem[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
-    },
-  },
-  {
-    id: 'brand-identity',
-    title: { en: 'Visual Brand Identity Elements', fil: 'Mga Elemento ng Opisyal na Tatak' },
-    quickView: {
-      id: 'qv-brand',
-      title: { en: 'Visual Brand Identity Elements', fil: 'Mga Elemento ng Opisyal na Tatak' },
-      summary: {
-        en: 'Official guidelines governing the PhilHealth logo, "Your Partner in Health" tagline, and Bagong Pilipinas co-branding standards.',
-        fil: 'Opisyal na gabay sa paggamit ng logo ng PhilHealth, "Your Partner in Health", at Bagong Pilipinas.',
-      },
-      sections: [
-        {
-          heading: { en: 'Usage Standards', fil: 'Pamantayan sa Paggamit' },
-          items: [
-            { en: 'All official PhilHealth emblems and partner seals must appear unmodified on clean, high-contrast backgrounds.', fil: 'Lahat ng opisyal na logo ay dapat ipakita nang buo at walang pagbabago sa malinis na background.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: "https://www.philhealth.gov.ph/about_us/PhilHealth'sOrganizationalStructure.pdf",
     },
   },
   {
     id: 'iso-cert',
     title: { en: 'ISO Certification', fil: 'Sertipikasyong ISO' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/transparency/#iso',
     quickView: {
       id: 'qv-iso',
       title: { en: 'ISO 9001 Quality Management Certification', fil: 'Sertipikasyong ISO 9001 Quality Management' },
@@ -182,7 +173,29 @@ export const agencyInfoPills: AboutPillItem[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/transparency/#iso',
+    },
+  },
+  {
+    id: 'brand-identity',
+    title: { en: 'Visual Brand Identity Elements', fil: 'Mga Elemento ng Opisyal na Tatak' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/VisualBrandIdentityElements.pdf',
+    quickView: {
+      id: 'qv-brand',
+      title: { en: 'Visual Brand Identity Elements', fil: 'Mga Elemento ng Opisyal na Tatak' },
+      summary: {
+        en: 'Official guidelines governing the PhilHealth logo, "Your Partner in Health" tagline, and Bagong Pilipinas co-branding standards.',
+        fil: 'Opisyal na gabay sa paggamit ng logo ng PhilHealth, "Your Partner in Health", at Bagong Pilipinas.',
+      },
+      sections: [
+        {
+          heading: { en: 'Usage Standards', fil: 'Pamantayan sa Paggamit' },
+          items: [
+            { en: 'All official PhilHealth emblems and partner seals must appear unmodified on clean, high-contrast backgrounds.', fil: 'Lahat ng opisyal na logo ay dapat ipakita nang buo at walang pagbabago sa malinis na background.' },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/VisualBrandIdentityElements.pdf',
     },
   },
 ];
@@ -205,10 +218,31 @@ export const contactDetails = {
   xHandle: 'teamphilhealth',
 };
 
-export const publicationCards: Array<{ id: string; title: LocalizedText; quickView: QuickViewContent }> = [
+export interface PublicationCardItem {
+  id: string;
+  title: LocalizedText;
+  subtitle?: LocalizedText;
+  imageSrc: string;
+  imageAlt: LocalizedText;
+  imageWidth: number;
+  imageHeight: number;
+  officialUrl: string;
+  quickView: QuickViewContent;
+}
+
+export const publicationCards: PublicationCardItem[] = [
   {
     id: 'pub-studies',
     title: { en: 'PhilHealth STUDIES', fil: 'PhilHealth STUDIES' },
+    subtitle: {
+      en: 'Supporting the Thrust for UHC through Data, Information, and Knowledge Exchange Systems',
+      fil: 'Pananaliksik at Sistema ng Datos para sa Universal Health Care',
+    },
+    imageSrc: 'assets/images/pub-studies.png',
+    imageAlt: { en: 'PhilHealth STUDIES official cover', fil: 'Opisyal na pabalat ng PhilHealth STUDIES' },
+    imageWidth: 770,
+    imageHeight: 1089,
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/studies/',
     quickView: {
       id: 'qv-pub-studies',
       title: { en: 'PhilHealth STUDIES', fil: 'PhilHealth STUDIES' },
@@ -219,37 +253,24 @@ export const publicationCards: Array<{ id: string; title: LocalizedText; quickVi
       sections: [
         {
           heading: { en: 'Access', fil: 'Pag-access' },
-          items: [{ en: 'Browse published research volumes directly on philhealth.gov.ph.', fil: 'Basahin ang mga nailathalang pag-aaral sa philhealth.gov.ph.' }],
+          items: [{ en: 'Browse published research volumes directly on philhealth.gov.ph/about_us/studies/.', fil: 'Basahin ang mga nailathalang pag-aaral sa philhealth.gov.ph/about_us/studies/.' }],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
-    },
-  },
-  {
-    id: 'pub-annual',
-    title: { en: 'Annual Reports', fil: 'Taunang Ulat (Annual Reports)' },
-    quickView: {
-      id: 'qv-pub-annual',
-      title: { en: 'PhilHealth Annual Reports', fil: 'Mga Taunang Ulat ng PhilHealth' },
-      summary: {
-        en: 'Official annual financial statements, membership coverage milestones, and benefit payout summaries.',
-        fil: 'Opisyal na taunang ulat pinansyal, bilang ng miyembro, at kabuuang benepisyong naipamahagi.',
-      },
-      sections: [
-        {
-          heading: { en: 'Archives', fil: 'Mga Arkibo' },
-          items: [{ en: 'Annual Reports 2025 and prior year archives are available on philhealth.gov.ph.', fil: 'Ang Annual Reports 2025 at mga nakaraang ulat ay makikita sa philhealth.gov.ph.' }],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/studies/',
     },
   },
   {
     id: 'pub-strategic',
-    title: { en: 'PhilHealth Strategic Plan for 2021 - 2023', fil: 'PhilHealth Strategic Plan (2021 - 2023)' },
+    title: { en: 'PhilHealth Strategic Plan for 2021-2023', fil: 'PhilHealth Strategic Plan para sa 2021-2023' },
+    subtitle: { en: 'The Compass: Moving PhilHealth on High Speed', fil: 'The Compass: Moving PhilHealth on High Speed' },
+    imageSrc: 'assets/images/pub-strategic-plan.png',
+    imageAlt: { en: 'PhilHealth Strategic Plan 2021-2023 (The Compass) cover', fil: 'Pabalat ng PhilHealth Strategic Plan 2021-2023' },
+    imageWidth: 128,
+    imageHeight: 179,
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/transparency/PhilHealthStratplan2021-23.pdf',
     quickView: {
       id: 'qv-pub-strategic',
-      title: { en: 'PhilHealth Strategic Plan for 2021 - 2023', fil: 'PhilHealth Strategic Plan para sa 2021 - 2023' },
+      title: { en: 'PhilHealth Strategic Plan for 2021-2023 (The Compass)', fil: 'PhilHealth Strategic Plan para sa 2021-2023 (The Compass)' },
       summary: {
         en: 'Strategic roadmap guiding benefit expansion, digital transformation, and Universal Health Care implementation.',
         fil: 'Opisyal na plano para sa pagpapalawak ng benepisyo, digital na serbisyo, at Universal Health Care.',
@@ -260,7 +281,42 @@ export const publicationCards: Array<{ id: string; title: LocalizedText; quickVi
           items: [{ en: 'Read the full strategic plan PDF on philhealth.gov.ph.', fil: 'Basahin ang buong dokumento sa philhealth.gov.ph.' }],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/transparency/PhilHealthStratplan2021-23.pdf',
+    },
+  },
+  {
+    id: 'pub-annual',
+    title: { en: 'Annual Report 2025 ("RISE 30")', fil: 'Annual Report 2025 ("RISE 30")' },
+    subtitle: {
+      en: 'Publication date: September 24, 2026',
+      fil: 'Petsa ng paglalathala: Setyembre 24, 2026',
+    },
+    imageSrc: 'assets/images/pub-annual-report-2025.jpg',
+    imageAlt: { en: 'PhilHealth Annual Report 2025 RISE 30 cover', fil: 'Pabalat ng PhilHealth Annual Report 2025 RISE 30' },
+    imageWidth: 136,
+    imageHeight: 179,
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/annual_report/AR2025_v1.pdf',
+    quickView: {
+      id: 'qv-pub-annual',
+      title: { en: 'Annual Report 2025: RISE 30', fil: 'Annual Report 2025: RISE 30' },
+      subtitle: {
+        en: 'Tungo sa Mabilis, Patas, at Mapagkakatiwalaang Serbisyo | Published September 24, 2026',
+        fil: 'Tungo sa Mabilis, Patas, at Mapagkakatiwalaang Serbisyo | Inilathala Setyembre 24, 2026',
+      },
+      summary: {
+        en: 'Official 2025 annual financial statements, membership coverage milestones, and benefit payout summaries published on September 24, 2026.',
+        fil: 'Opisyal na taunang ulat pinansyal para sa 2025 at kabuuang benepisyong naipamahagi na inilathala noong Setyembre 24, 2026.',
+      },
+      sections: [
+        {
+          heading: { en: 'Archives', fil: 'Mga Arkibo' },
+          items: [
+            { en: 'Direct PDF: philhealth.gov.ph/about_us/annual_report/AR2025_v1.pdf', fil: 'Direktang PDF: philhealth.gov.ph/about_us/annual_report/AR2025_v1.pdf' },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/annual_report/AR2025_v1.pdf',
+      officialLabel: { en: 'Open Annual Report 2025 (PDF)', fil: 'Buksan ang Annual Report 2025 (PDF)' },
     },
   },
 ];
@@ -268,7 +324,8 @@ export const publicationCards: Array<{ id: string; title: LocalizedText; quickVi
 export const governancePills: AboutPillItem[] = [
   {
     id: 'stats-charts',
-    title: { en: 'Stats and Charts', fil: 'Mga Estadistika at Tsart' },
+    title: { en: 'Stats and Chart', fil: 'Mga Estadistika at Tsart' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/statsncharts/',
     quickView: {
       id: 'qv-stats',
       title: { en: 'PhilHealth Stats and Charts', fil: 'Mga Estadistika at Tsart ng PhilHealth' },
@@ -279,15 +336,16 @@ export const governancePills: AboutPillItem[] = [
       sections: [
         {
           heading: { en: 'Official Reports', fil: 'Opisyal na Ulat' },
-          items: [{ en: '2026 and archival statistical summaries are hosted on philhealth.gov.ph.', fil: 'Ang mga ulat sa 2026 at nakaraang taon ay nasa philhealth.gov.ph.' }],
+          items: [{ en: '2026 1st Semester and archival statistical summaries are hosted on philhealth.gov.ph.', fil: 'Ang mga ulat sa 2026 at nakaraang taon ay nasa philhealth.gov.ph.' }],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/statsncharts/',
     },
   },
   {
     id: 'procurement',
     title: { en: 'Annual Procurement Plan', fil: 'Taunang Plano sa Pagbili (APP)' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/app/',
     quickView: {
       id: 'qv-app',
       title: { en: 'Annual Procurement Plan', fil: 'Taunang Plano sa Pagbili (APP)' },
@@ -298,15 +356,16 @@ export const governancePills: AboutPillItem[] = [
       sections: [
         {
           heading: { en: 'Public Disclosures', fil: 'Opisyal na Paglalathala' },
-          items: [{ en: 'View current Annual Procurement Plan documents on philhealth.gov.ph.', fil: 'Tingnan ang mga dokumento ng APP sa philhealth.gov.ph.' }],
+          items: [{ en: 'View current Annual Procurement Plan documents on philhealth.gov.ph/about_us/app/.', fil: 'Tingnan ang mga dokumento ng APP sa philhealth.gov.ph/about_us/app/.' }],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/app/',
     },
   },
   {
     id: 'privacy',
     title: { en: 'Privacy Notices', fil: 'Mga Abiso sa Pagkapribado' },
+    officialUrl: 'https://www.philhealth.gov.ph/privacy/',
     quickView: {
       id: 'qv-privacy',
       title: { en: 'PhilHealth Data Privacy Notices', fil: 'Mga Abiso sa Pagkapribado ng Datos' },
@@ -317,10 +376,10 @@ export const governancePills: AboutPillItem[] = [
       sections: [
         {
           heading: { en: 'Member Rights', fil: 'Karapatan ng Miyembro' },
-          items: [{ en: 'Review data protection policies and Data Protection Officer contact details on philhealth.gov.ph.', fil: 'Basahin ang patakaran sa proteksyon ng datos sa philhealth.gov.ph.' }],
+          items: [{ en: 'Review data protection policies and Data Protection Officer contact details on philhealth.gov.ph/privacy/.', fil: 'Basahin ang patakaran sa proteksyon ng datos sa philhealth.gov.ph/privacy/.' }],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/privacy/',
     },
   },
 ];
@@ -329,6 +388,7 @@ export const enablingLaws: EnablingLawItem[] = [
   {
     id: 'ra-7875',
     title: { en: 'R.A. 7875 and IRR', fil: 'R.A. 7875 at IRR' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/ra7875.pdf',
     quickView: {
       id: 'qv-ra-7875',
       title: { en: 'Republic Act No. 7875 and IRR', fil: 'Republic Act No. 7875 at IRR' },
@@ -337,12 +397,13 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'National Health Insurance Act of 1995 na nagtatag sa PhilHealth at sa National Health Insurance Program.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'Full text and Implementing Rules available on philhealth.gov.ph.', fil: 'Ang buong teksto ay makikita sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/ra7875.pdf',
     },
   },
   {
     id: 'ra-9241',
     title: { en: 'R.A. 9241 and IRR', fil: 'R.A. 9241 at IRR' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/ra9241.pdf',
     quickView: {
       id: 'qv-ra-9241',
       title: { en: 'Republic Act No. 9241 and IRR', fil: 'Republic Act No. 9241 at IRR' },
@@ -351,12 +412,13 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Mga susog sa R.A. 7875 na nagpatibay sa pagbibigay ng benepisyo at sakop sa mga pamilyang nangangailangan.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'Full text and Implementing Rules available on philhealth.gov.ph.', fil: 'Ang buong teksto ay makikita sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/ra9241.pdf',
     },
   },
   {
     id: 'ra-10606',
     title: { en: 'R.A. 10606', fil: 'R.A. 10606' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/ra10606.pdf',
     quickView: {
       id: 'qv-ra-10606',
       title: { en: 'Republic Act No. 10606 (National Health Insurance Act of 2013)', fil: 'Republic Act No. 10606 (National Health Insurance Act of 2013)' },
@@ -365,7 +427,7 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Nagpatibay ng sapilitang sakop ng segurong pangkalusugan at subsidiya ng gobyerno para sa mahihirap na pamilya.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'Full text available on philhealth.gov.ph.', fil: 'Ang buong teksto ay makikita sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/ra10606.pdf',
     },
   },
   {
@@ -374,6 +436,7 @@ export const enablingLaws: EnablingLawItem[] = [
       en: 'Revised IRR of the National Health Insurance Act of 2013 (R.A. 7875 as amended by R.A. 9241 and 10606)',
       fil: 'Binagong IRR ng National Health Insurance Act of 2013 (R.A. 7875 na sinusugan ng R.A. 9241 at 10606)',
     },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/IRR_NHIAct_2013.pdf',
     quickView: {
       id: 'qv-revised-irr',
       title: { en: 'Revised IRR of the National Health Insurance Act of 2013', fil: 'Binagong IRR ng National Health Insurance Act of 2013' },
@@ -382,12 +445,13 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Pinagsamang mga alituntunin sa pagiging miyembro, hulog, at akreditasyon ng ospital bago ang UHC.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'Download the official PDF on philhealth.gov.ph.', fil: 'I-download ang opisyal na PDF sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/IRR_NHIAct_2013.pdf',
     },
   },
   {
     id: 'ra-11223',
     title: { en: 'R.A. 11223 (Universal Health Care Act)', fil: 'R.A. 11223 (Universal Health Care Act)' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/RA11223_UHC.pdf',
     quickView: {
       id: 'qv-ra-11223',
       title: { en: 'Republic Act No. 11223 (Universal Health Care Act)', fil: 'Republic Act No. 11223 (Universal Health Care Act)' },
@@ -396,12 +460,13 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Awtomatikong isinasama ang bawat mamamayang Pilipino sa National Health Insurance Program para sa pantay na serbisyong pangkalusugan.',
       },
       sections: [{ heading: { en: 'Key Guarantee', fil: 'Pangunahing Garantiya' }, items: [{ en: 'Immediate eligibility to PhilHealth benefits for all Filipinos.', fil: 'Agarang karapatan sa benepisyo ng PhilHealth para sa lahat ng Pilipino.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/RA11223_UHC.pdf',
     },
   },
   {
     id: 'uhc-irr',
     title: { en: 'UHC-IRR', fil: 'UHC-IRR' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/UHC-IRR_Signed.pdf',
     quickView: {
       id: 'qv-uhc-irr',
       title: { en: 'Implementing Rules and Regulations of the Universal Health Care Act', fil: 'IRR ng Universal Health Care Act' },
@@ -410,12 +475,13 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Nagpapatupad ng mga kategoryang Direct at Indirect Contributor at Primary Care Provider Networks.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'View the full UHC-IRR on philhealth.gov.ph.', fil: 'Tingnan ang buong UHC-IRR sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/UHC-IRR_Signed.pdf',
     },
   },
   {
     id: 'ra-11228',
     title: { en: 'IRR of R.A. 11228', fil: 'IRR ng R.A. 11228' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/IRR_RA11228.pdf',
     quickView: {
       id: 'qv-ra-11228',
       title: { en: 'IRR of Republic Act No. 11228 (Mandatory PhilHealth Coverage for All PWDs)', fil: 'IRR ng R.A. 11228 (Sapilitang Sakop para sa Lahat ng PWD)' },
@@ -424,7 +490,7 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Nagbibigay ng awtomatikong sakop ng PhilHealth para sa lahat ng Persons with Disability (PWD) na pinopondohan ng pamahalaan.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'Read the full IRR on philhealth.gov.ph.', fil: 'Basahin ang buong IRR sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/IRR_RA11228.pdf',
     },
   },
   {
@@ -433,6 +499,7 @@ export const enablingLaws: EnablingLawItem[] = [
       en: 'PhilHealth Rules On Administrative Cases (PROAC) Involving Health Care Providers, Members And PhilHealth Employees',
       fil: 'PhilHealth Rules On Administrative Cases (PROAC) para sa mga Ospital, Miyembro, at Empleyado',
     },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/AnnexA_PBRNo2571-PROAC.pdf',
     quickView: {
       id: 'qv-proac',
       title: { en: 'PhilHealth Rules On Administrative Cases (PROAC)', fil: 'PhilHealth Rules On Administrative Cases (PROAC)' },
@@ -441,7 +508,7 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Nagtatakda ng tamang proseso sa mga kasong administratibo upang maprotektahan ang pondo at karapatan ng mga miyembro.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'View full PROAC rules on philhealth.gov.ph.', fil: 'Tingnan ang buong alituntunin ng PROAC sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/AnnexA_PBRNo2571-PROAC.pdf',
     },
   },
   {
@@ -450,6 +517,7 @@ export const enablingLaws: EnablingLawItem[] = [
       en: 'The 2026 Omnibus Implementing Rules and Regulations of R.A. No. 7875, as amended by R.A. No. 9241, R.A. No. 10606, and R.A. No. 11223',
       fil: 'Ang 2026 Omnibus IRR ng R.A. No. 7875, na sinusugan ng R.A. 9241, 10606, at 11223',
     },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/2026-Omnibus-IRR.pdf',
     quickView: {
       id: 'qv-omnibus-2026',
       title: { en: 'The 2026 Omnibus Implementing Rules and Regulations', fil: 'Ang 2026 Omnibus Implementing Rules and Regulations' },
@@ -458,7 +526,7 @@ export const enablingLaws: EnablingLawItem[] = [
         fil: 'Pinakabagong pinagsamang alituntunin na nag-uugnay sa lahat ng batas sa National Health Insurance at Universal Health Care.',
       },
       sections: [{ heading: { en: 'Official Reference', fil: 'Opisyal na Sanggunian' }, items: [{ en: 'Access the 2026 Omnibus IRR PDF on philhealth.gov.ph.', fil: 'Basahin ang 2026 Omnibus IRR PDF sa philhealth.gov.ph.' }] }],
-      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/2026-Omnibus-IRR.pdf',
     },
   },
 ];

@@ -2,8 +2,13 @@ import { useEffect, useId, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSupport } from '../../context/SupportContext';
 import { uiText } from '../../data/i18n';
+import type { DefinedListItem, LocalizedText } from '../../data/types';
 import { ActionRowButton, ActionRowGroup } from './ActionRowButton';
 import { CloseIcon } from './Icons';
+
+function isDefinedItem(item: LocalizedText | DefinedListItem): item is DefinedListItem {
+  return 'detail' in item;
+}
 
 export function QuickViewModal() {
   const { activeQuickView, closeQuickView } = useSupport();
@@ -79,7 +84,7 @@ export function QuickViewModal() {
       >
         {/* Header */}
         <div className="flex shrink-0 items-start justify-between gap-4 bg-[var(--color-nav-pine)] px-5 py-4 text-white sm:px-6">
-          <div>
+          <div className="min-w-0">
             {activeQuickView.subtitle ? (
               <p className="mb-1 text-sm font-semibold text-[var(--color-accent-gold)]">
                 {t(activeQuickView.subtitle)}
@@ -99,36 +104,80 @@ export function QuickViewModal() {
           </button>
         </div>
 
-        {/* Scrollable Body */}
-        <div className="scroll-contain action-card__body space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
-          <p className="text-base leading-relaxed text-[var(--color-ink-primary)]">
+        {/* Scrollable Body (never clipped, max ~65ch left-aligned prose) */}
+        <div className="scroll-contain action-card__body space-y-5 overflow-y-auto px-5 py-5 text-left sm:px-6">
+          <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-primary)]">
             {t(activeQuickView.summary)}
           </p>
 
+          {/* Labeled Fields List (for Benefit Packages: Payment, Billing & Coverage, Requirements, Where Available) */}
+          {activeQuickView.labeledFields && activeQuickView.labeledFields.length > 0 ? (
+            <dl className="divide-y divide-[var(--color-border-subtle)] rounded-[16px] bg-[var(--color-canvas)] px-4 sm:px-5">
+              {activeQuickView.labeledFields.map((field, fIdx) => (
+                <div key={fIdx} className="py-3.5 sm:grid sm:grid-cols-12 sm:gap-4">
+                  <dt className="text-sm font-extrabold text-[var(--color-brand-pine)] sm:col-span-4">
+                    {t(field.label)}
+                  </dt>
+                  <dd className="mt-1 max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-primary)] sm:col-span-8 sm:mt-0">
+                    {t(field.value)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
+          {/* Structured Sections (for Members, Partners, Online Services, About Us) */}
           {activeQuickView.sections.map((section, idx) => (
             <section
               key={idx}
-              className="rounded-[18px] bg-[var(--color-canvas)] p-4 sm:p-5"
+              className="rounded-[16px] bg-[var(--color-canvas)] p-4 sm:p-5"
             >
-              <h3 className="mb-2.5 text-lg font-extrabold text-[var(--color-brand-pine)]">
+              <h3 className="mb-3 text-base font-extrabold text-[var(--color-brand-pine)] sm:text-lg">
                 {t(section.heading)}
               </h3>
-              <ul className="space-y-2 text-[var(--color-ink-primary)]">
-                {section.items.map((item, itemIdx) => (
-                  <li key={itemIdx} className="flex items-start gap-2.5 leading-relaxed">
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
-                    />
-                    <span>{t(item)}</span>
-                  </li>
-                ))}
+              <ul className="space-y-2.5 text-base leading-relaxed text-[var(--color-ink-primary)]">
+                {section.items.map((item, itemIdx) => {
+                  if (isDefinedItem(item)) {
+                    return (
+                      <li key={itemIdx} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                        />
+                        <span className="max-w-[65ch]">
+                          {item.term ? (
+                            <strong className="font-bold text-[var(--color-ink-primary)]">
+                              {t(item.term)}:{' '}
+                            </strong>
+                          ) : null}
+                          {t(item.detail)}
+                        </span>
+                      </li>
+                    );
+                  }
+                  return (
+                    <li key={itemIdx} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                      />
+                      <span className="max-w-[65ch]">{t(item)}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ))}
+
+          {/* Footnote / Circular Citation */}
+          {activeQuickView.footnote ? (
+            <p className="max-w-[65ch] rounded-[12px] bg-[var(--color-brand-surface)] px-4 py-3 text-sm leading-relaxed text-[var(--color-ink-primary)]">
+              {t(activeQuickView.footnote)}
+            </p>
+          ) : null}
         </div>
 
-        {/* Flush Bottom Action Row (Full width for 1 action, 50/50 split with vertical hairline for 2 actions) */}
+        {/* Flush Bottom Action Row */}
         {activeQuickView.officialUrl ? (
           <ActionRowGroup>
             <ActionRowButton onClick={closeQuickView} tone="secondary">

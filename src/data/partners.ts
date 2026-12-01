@@ -1,321 +1,341 @@
-import type { CollectingBank, PartnerGroup } from './types';
+import collectingPartnersJson from './collectingPartners.json';
+import type { CollectingPartnerRecord, LocalizedText, PartnerGroup, QuickViewContent } from './types';
+
+export const collectingPartners: CollectingPartnerRecord[] =
+  collectingPartnersJson as CollectingPartnerRecord[];
 
 export const partnerGroups: PartnerGroup[] = [
   {
     id: 'healthcare-providers',
-    title: { en: 'Healthcare Providers', fil: 'Mga Tagapagbigay ng Serbisyong Pangkalusugan' },
+    iconKey: 'hcp',
+    title: { en: 'Healthcare Providers', fil: 'Mga Healthcare Provider' },
     summary: {
-      en: 'Accredited hospitals, infirmaries, birthing homes, YAKAP clinics, dialysis centers, and physicians delivering member benefits.',
-      fil: 'Mga akreditadong ospital, infirmary, birthing home, klinika ng YAKAP, dialysis center, at doktor na naghahatid ng benepisyo.',
+      en: 'We forge partnerships with only the best in the industry to fulfill our mandate of providing all Filipinos with accessible, available, acceptable, and affordable health care services that will lead to better health outcomes and improved quality of life.',
+      fil: 'Nakikipagtulungan kami sa mga akreditadong ospital, klinika, at doktor upang matiyak na ang bawat Pilipino ay may akses sa abot-kaya at de-kalidad na serbisyong pangkalusugan.',
     },
-    actionLabel: { en: 'Quick View', fil: 'Tingnan ang Detalye' },
-    quickView: {
-      id: 'qv-hcp',
-      title: { en: 'Healthcare Providers', fil: 'Mga Healthcare Provider' },
-      summary: {
-        en: 'PhilHealth partners with public and private hospitals, primary care facilities, and health professionals nationwide.',
-        fil: 'Nakikipagtulungan ang PhilHealth sa mga pampubliko at pribadong ospital, klinika, at propesyonal sa buong bansa.',
-      },
-      sections: [
-        {
-          heading: { en: 'Provider Services', fil: 'Mga Serbisyo para sa Provider' },
-          items: [
-            { en: 'Institutional and professional accreditation renewal and eClaims submission.', fil: 'Pag-renew ng akreditasyon at pagsusumite ng eClaims.' },
-            { en: 'YAKAP Primary Care Provider Network onboarding.', fil: 'Paglahok sa YAKAP Primary Care Provider Network.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/providers/',
-    },
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    routeTo: '/partners/healthcare-providers',
   },
   {
     id: 'employers',
+    iconKey: 'employers',
     title: { en: 'Employers', fil: 'Mga Employer' },
     summary: {
-      en: 'Government agencies and private companies registering employees, generating SPAs, and remitting monthly premiums via EPRS.',
-      fil: 'Mga ahensya ng gobyerno at pribadong kumpanya na nagpaparehistro ng empleyado at nagbabayad ng hulog sa EPRS.',
+      en: 'We partner with employers in the government and private sectors to ensure that all their employees are provided with social health insurance coverage as mandated by law.',
+      fil: 'Nakikipagtulungan kami sa mga employer sa gobyerno at pribadong sektor upang matiyak na ang lahat ng empleyado ay may segurong pangkalusugan ayon sa batas.',
     },
-    actionLabel: { en: 'Quick View', fil: 'Tingnan ang Detalye' },
-    quickView: {
-      id: 'qv-employers',
-      title: { en: 'Employers', fil: 'Mga Employer' },
-      summary: {
-        en: 'Employers manage employee registration (ER1/ER2) and monthly contribution remittances through PhilHealth online portals.',
-        fil: 'Pinamamahalaan ng mga employer ang pagpaparehistro (ER1/ER2) at buwanang kontribusyon sa online portal.',
-      },
-      sections: [
-        {
-          heading: { en: 'Employer Tools', fil: 'Mga Gamit ng Employer' },
-          items: [
-            { en: 'Electronic Premium Remittance System (EPRS) for monthly billing and payment posting.', fil: 'Electronic Premium Remittance System (EPRS) para sa buwanang remittance.' },
-            { en: 'ER1 (Employer Data Record) and ER2 (Report of Employee-Members) forms.', fil: 'Mga form na ER1 (Employer Data Record) at ER2 (Report of Employee-Members).' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/employers/',
-    },
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    routeTo: '/partners/employers',
   },
   {
     id: 'service-providers',
+    iconKey: 'service-providers',
     title: { en: 'Service Providers', fil: 'Mga Service Provider' },
     summary: {
-      en: 'Health Information Technology Providers (HITPs) and clearinghouses supporting electronic claims and NHDR data exchange.',
-      fil: 'Mga Health Information Technology Provider (HITP) na sumusuporta sa electronic claims at palitan ng datos sa NHDR.',
+      en: 'We are moving towards electronic transactions and to help us achieve our goal, we have entered into partnerships with Health IT Providers for our e-claims and related processes.',
+      fil: 'Nakikipagtulungan kami sa mga sertipikadong Health IT Provider para sa eClaims, YAKAP integration, at mas mabilis na elektronikong transaksyon.',
     },
-    actionLabel: { en: 'Quick View', fil: 'Tingnan ang Detalye' },
-    quickView: {
-      id: 'qv-service-providers',
-      title: { en: 'Service Providers (HITPs)', fil: 'Mga Service Provider (HITPs)' },
-      summary: {
-        en: 'Accredited IT providers connecting hospital information systems securely to PhilHealth eClaims and primary care modules.',
-        fil: 'Mga akreditadong IT provider na nag-uugnay ng sistema ng ospital sa eClaims ng PhilHealth.',
-      },
-      sections: [
-        {
-          heading: { en: 'Technical Compliance', fil: 'Teknikal na Pagsunod' },
-          items: [
-            { en: 'Certified eClaims and NHDR integration standards.', fil: 'Sertipikadong pamantayan para sa eClaims at NHDR.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/',
-    },
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    routeTo: '/partners/service-providers',
   },
   {
     id: 'collecting-partners',
-    title: { en: 'Collecting Partners', fil: 'Mga Collecting Partner (Bangko)' },
+    iconKey: 'collecting',
+    title: { en: 'Collecting Partners', fil: 'Mga Collecting Partner' },
     summary: {
-      en: 'Accredited local and overseas partner banks where members and employers can pay premiums easily. View official bank logos.',
-      fil: 'Mga akreditadong lokal at overseas na bangko kung saan makakapagbayad ng hulog. Tingnan ang mga opisyal na logo ng bangko.',
+      en: 'We have tapped the services and networks of bank and non-bank institutions to make premium remittance more convenient for our members and employers. View all 28 accredited partners and payment channels.',
+      fil: 'Nakipag-ugnayan kami sa mga bangko at payment partner upang mapadali ang pagbabayad ng kontribusyon ng mga miyembro at employer.',
     },
-    actionLabel: { en: 'View Bank Logos', fil: 'Tingnan ang Mga Bangko' },
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
     routeTo: '/partners/collecting',
   },
 ];
 
-export const collectingBanks: CollectingBank[] = [
-  // Local Collections (4 banks matching Collecting Partners.png)
-  {
-    id: 'landbank',
-    channel: 'local',
-    name: 'LandBank of the Philippines',
-    logoPath: 'assets/logos/bank-landbank.png',
-    logoWidth: 136,
-    logoHeight: 136,
-    shortNote: {
-      en: 'Over-the-counter & Link.BizPortal',
-      fil: 'Over-the-counter at Link.BizPortal',
-    },
-    quickView: {
-      id: 'qv-landbank',
-      title: { en: 'LandBank of the Philippines', fil: 'LandBank of the Philippines' },
-      subtitle: { en: 'Local Collections: Over-the-Counter & Online', fil: 'Lokal na Koleksyon: Over-the-Counter at Online' },
-      summary: {
-        en: 'Pay individual or employer PhilHealth contributions at any LandBank branch nationwide or via LandBank Link.BizPortal.',
-        fil: 'Magbayad ng kontribusyon sa alinmang sangay ng LandBank sa bansa o sa pamamagitan ng LandBank Link.BizPortal.',
-      },
-      sections: [
-        {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Bring your 12-digit PhilHealth Identification Number (PIN) and Statement of Premium Account (SPA) if generated.', fil: '1. Dalhin ang iyong 12-digit PhilHealth PIN at Statement of Premium Account (SPA) kung mayroon.' },
-            { en: '2. Fill out the LandBank Payment Slip indicating PhilHealth as the merchant, your PIN, applicable period, and amount.', fil: '2. Sagutan ang LandBank Payment Slip na nakalagay ang PhilHealth, iyong PIN, buwan ng hulog, at halaga.' },
-            { en: '3. Present payment to the teller and keep your machine-validated receipt.', fil: '3. Ibigay ang bayad sa teller at itabi ang resibong may tatak ng makina.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
-    },
-  },
-  {
-    id: 'bank-one-savings',
-    channel: 'local',
-    name: 'Bank One Savings Corporation',
-    logoPath: 'assets/logos/bank-bank-one-savings.png',
-    logoWidth: 156,
-    logoHeight: 153,
-    shortNote: {
-      en: 'Over-the-counter collection',
-      fil: 'Over-the-counter na pagbabayad',
-    },
-    quickView: {
-      id: 'qv-bank-one',
-      title: { en: 'Bank One Savings Corporation', fil: 'Bank One Savings Corporation' },
-      subtitle: { en: 'Local Collections: Over-the-Counter', fil: 'Lokal na Koleksyon: Over-the-Counter' },
-      summary: {
-        en: 'Accredited local collecting partner accepting over-the-counter PhilHealth premium payments.',
-        fil: 'Akreditadong lokal na bangko na tumatanggap ng over-the-counter na bayad para sa PhilHealth.',
-      },
-      sections: [
-        {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Prepare your 12-digit PhilHealth PIN or Employer PEN and SPA reference number.', fil: '1. Ihanda ang iyong 12-digit PhilHealth PIN o Employer PEN at SPA reference number.' },
-            { en: '2. Complete the over-the-counter PhilHealth payment slip at the branch counter.', fil: '2. Sagutan ang PhilHealth payment slip sa counter ng bangko.' },
-            { en: '3. Verify your PIN on the validated receipt before leaving the counter.', fil: '3. Tiyaking tama ang PIN sa opisyal na resibo bago umalis.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
-    },
-  },
-  {
-    id: 'camalig-bank',
-    channel: 'local',
-    name: 'Camalig Bank Inc',
-    logoPath: 'assets/logos/bank-camalig-bank.png',
-    logoWidth: 156,
-    logoHeight: 153,
-    shortNote: {
-      en: 'Over-the-counter collection',
-      fil: 'Over-the-counter na pagbabayad',
-    },
-    quickView: {
-      id: 'qv-camalig',
-      title: { en: 'Camalig Bank Inc. (A Rural Bank)', fil: 'Camalig Bank Inc. (A Rural Bank)' },
-      subtitle: { en: 'Local Collections: Over-the-Counter', fil: 'Lokal na Koleksyon: Over-the-Counter' },
-      summary: {
-        en: 'Accredited regional collecting bank enabling convenient PhilHealth contribution payments in partner branches.',
-        fil: 'Akreditadong bangko para sa maginhawang pagbabayad ng kontribusyon ng PhilHealth sa mga sangay nito.',
-      },
-      sections: [
-        {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Present your PhilHealth PIN / MDR and applicable contribution period to the branch teller.', fil: '1. Ipakita ang iyong PhilHealth PIN / MDR at buwang babayaran sa teller.' },
-            { en: '2. Pay the exact contribution amount and keep your validated payment receipt.', fil: '2. Bayaran ang eksaktong halaga at itabi ang opisyal na resibo.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
-    },
-  },
-  {
-    id: 'unionbank',
-    channel: 'local',
-    name: 'Union Bank of the Philippines',
-    logoPath: 'assets/logos/bank-unionbank.png',
-    logoWidth: 156,
-    logoHeight: 153,
-    shortNote: {
-      en: 'Over-the-counter & UnionBank Online',
-      fil: 'Over-the-counter at UnionBank Online',
-    },
-    quickView: {
-      id: 'qv-unionbank',
-      title: { en: 'Union Bank of the Philippines', fil: 'Union Bank of the Philippines' },
-      subtitle: { en: 'Local Collections: Branch & Digital Bills Pay', fil: 'Lokal na Koleksyon: Sangay at Online Bills Pay' },
-      summary: {
-        en: 'Pay individual or employer PhilHealth premiums at UnionBank branches or through UnionBank Online Bills Payment.',
-        fil: 'Magbayad ng kontribusyon sa mga sangay ng UnionBank o gamit ang UnionBank Online Bills Payment.',
-      },
-      sections: [
-        {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Select PhilHealth as the biller and enter your 12-digit PIN or SPA number.', fil: '1. Piliin ang PhilHealth bilang biller at ilagay ang iyong 12-digit PIN o SPA number.' },
-            { en: '2. Confirm the payment period and amount before submitting.', fil: '2. Kumpirmahin ang buwan ng hulog at halaga bago magbayad.' },
-            { en: '3. Save a screenshot or printed copy of the confirmation receipt.', fil: '3. Mag-save ng kopya o resibo ng kumpirmasyon ng bayad.' },
-          ],
-        },
-      ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
-    },
-  },
+export interface PartnerSubSection {
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  links: Array<{ label: LocalizedText; href: string; external?: boolean }>;
+}
 
-  // Overseas Collections (3 banks matching Collecting Partners.png)
-  {
-    id: 'bank-of-commerce',
-    channel: 'overseas',
-    name: 'Bank of Commerce',
-    logoPath: 'assets/logos/bank-bank-of-commerce.png',
-    logoWidth: 156,
-    logoHeight: 154,
-    shortNote: {
-      en: 'Overseas remittance & branch payment',
-      fil: 'Overseas remittance at bayad sa sangay',
-    },
-    quickView: {
-      id: 'qv-boc',
-      title: { en: 'Bank of Commerce', fil: 'Bank of Commerce' },
-      subtitle: { en: 'Overseas & Local PhilHealth Collections', fil: 'Overseas at Lokal na Koleksyon ng PhilHealth' },
-      summary: {
-        en: 'Accredited partner accepting OFW and local PhilHealth premium remittances.',
-        fil: 'Akreditadong bangko na tumatanggap ng bayad mula sa mga OFW at lokal na miyembro.',
+export const healthcareProvidersData = {
+  title: { en: 'Healthcare Providers', fil: 'Mga Healthcare Provider' },
+  intro: {
+    en: 'Institutional and professional health care providers are accredited by PhilHealth so members can access covered medical services through qualified facilities and doctors nationwide.',
+    fil: 'Ina-akredita ng PhilHealth ang mga ospital, klinika, at doktor upang makatanggap ng sakop na serbisyong medikal ang mga miyembro sa buong bansa.',
+  },
+  officialUrl: 'https://www.philhealth.gov.ph/partners/providers/',
+  sections: [
+    {
+      id: 'health-facilities',
+      title: { en: 'Health Facilities', fil: 'Mga Pasilidad Pangkalusugan (Health Facilities)' },
+      description: {
+        en: 'Institutional health care providers (hospitals, infirmaries, birthing homes, YAKAP clinics, and dialysis centers) are accredited so members can access covered medical services.',
+        fil: 'Mga akreditadong ospital, klinika ng YAKAP, birthing home, at dialysis center kung saan magagamit ang benepisyo ng PhilHealth.',
       },
-      sections: [
+      links: [
         {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Provide your 12-digit PhilHealth PIN and Overseas Member status.', fil: '1. Ibigay ang iyong 12-digit PhilHealth PIN at impormasyon bilang Overseas Member.' },
-            { en: '2. Specify the coverage period and retain the official remittance receipt.', fil: '2. Tukuyin ang panahon ng sakop at itabi ang opisyal na resibo.' },
-          ],
+          label: { en: 'Process of Accreditation', fil: 'Proseso ng Akreditasyon' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/facilities/process.php',
+          external: true,
+        },
+        {
+          label: { en: 'Status of Accreditation', fil: 'Katayuan ng Akreditasyon' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/facilities/status.php',
+          external: true,
+        },
+        {
+          label: { en: 'Accredited Health Facilities Directory', fil: 'Listahan ng Akreditadong Pasilidad' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/facilities/accredited/',
+          external: true,
+        },
+        {
+          label: { en: 'Contracted Health Facilities (Z Benefits & Specialized Care)', fil: 'Mga Kontratadong Pasilidad' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/facilities/contracted/',
+          external: true,
+        },
+        {
+          label: { en: 'Malasakit Centers List (PDF)', fil: 'Listahan ng Malasakit Centers (PDF)' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/MALASAKIT_122021.pdf',
+          external: true,
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
     },
-  },
-  {
-    id: 'dbp',
-    channel: 'overseas',
-    name: 'Development Bank of the Philippines',
-    logoPath: 'assets/logos/bank-dbp.png',
-    logoWidth: 156,
-    logoHeight: 154,
-    shortNote: {
-      en: 'Overseas & government remittance',
-      fil: 'Overseas at remittance ng gobyerno',
-    },
-    quickView: {
-      id: 'qv-dbp',
-      title: { en: 'Development Bank of the Philippines (DBP)', fil: 'Development Bank of the Philippines (DBP)' },
-      subtitle: { en: 'Overseas & Local PhilHealth Collections', fil: 'Overseas at Lokal na Koleksyon ng PhilHealth' },
-      summary: {
-        en: 'Official government banking partner accepting PhilHealth contributions from OFWs, employers, and local members.',
-        fil: 'Opisyal na bangko ng gobyerno na tumatanggap ng hulog ng mga OFW, employer, at lokal na miyembro.',
+    {
+      id: 'hc-professionals',
+      title: { en: 'Health Care Professionals', fil: 'Mga Propesyonal sa Kalusugan' },
+      description: {
+        en: 'Professional health care providers are accredited to support quality medical treatment and management across fields of practice.',
+        fil: 'Mga akreditadong doktor at propesyonal sa medisina na nagbibigay ng de-kalidad na pangangalaga.',
       },
-      sections: [
+      links: [
         {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Present your PIN or Employer SPA at any DBP branch or accredited remittance tie-up.', fil: '1. Ipakita ang iyong PIN o Employer SPA sa alinmang sangay ng DBP o partner remittance.' },
-            { en: '2. Verify the posted PIN and coverage period on your official receipt.', fil: '2. Suriin ang nakatalang PIN at panahon ng hulog sa iyong resibo.' },
-          ],
+          label: { en: 'Process of Accreditation', fil: 'Proseso ng Akreditasyon' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/professional/process.php',
+          external: true,
+        },
+        {
+          label: { en: 'Documentary Requirements (PC 2023-0024 PDF)', fil: 'Mga Kailangang Dokumento (PDF)' },
+          href: 'https://www.philhealth.gov.ph/downloads/accreditation/AnnexA_DocumentaryRequirements_HCProf_PC2023-0024.pdf',
+          external: true,
+        },
+        {
+          label: { en: 'Accredited Health Care Professionals', fil: 'Listahan ng Akreditadong Doktor' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/professional/accredited/',
+          external: true,
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
     },
-  },
-  {
-    id: 'ventaja',
-    channel: 'overseas',
-    name: 'Ventaja International Corporation',
-    logoPath: 'assets/logos/bank-ventaja.png',
-    logoWidth: 156,
-    logoHeight: 155,
-    shortNote: {
-      en: 'Global OFW digital remittance network',
-      fil: 'Pandaigdigang OFW remittance network',
-    },
-    quickView: {
-      id: 'qv-ventaja',
-      title: { en: 'Ventaja International Corporation', fil: 'Ventaja International Corporation' },
-      subtitle: { en: 'Overseas Collections for OFWs Worldwide', fil: 'Overseas Koleksyon para sa mga OFW sa Buong Mundo' },
-      summary: {
-        en: 'Enables Overseas Filipino Workers to pay PhilHealth contributions through partner remittance centers and PayRemit channels abroad.',
-        fil: 'Nagbibigay-daan sa mga OFW na magbayad ng PhilHealth sa pamamagitan ng mga partner remittance center sa abroad.',
+    {
+      id: 'qa-corner',
+      title: { en: 'Quality Assurance Corner', fil: 'Quality Assurance Corner' },
+      description: {
+        en: 'Reference materials for quality assurance policies, Benchbook standards, and Quality Assurance Committee information.',
+        fil: 'Mga sanggunian para sa kalidad ng serbisyo, Benchbook, at mga polisiya ng Quality Assurance.',
       },
-      sections: [
+      links: [
         {
-          heading: { en: 'Step-by-Step Payment Guide', fil: 'Mga Hakbang sa Pagbabayad' },
-          items: [
-            { en: '1. Select PhilHealth Payment via Ventaja or partner OFW remittance outlets.', fil: '1. Piliin ang PhilHealth Payment sa Ventaja o mga katuwang na OFW remittance center.' },
-            { en: '2. Enter your 12-digit PhilHealth PIN, full name, and contribution months.', fil: '2. Ilagay ang iyong 12-digit PhilHealth PIN, buong pangalan, at mga buwang babayaran.' },
-            { en: '3. Keep your electronic transaction reference for verification in the Member Portal.', fil: '3. Itabi ang reference number upang masuri sa Member Portal.' },
-          ],
+          label: { en: 'Quality Assurance Corner', fil: 'Quality Assurance Corner' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/qac/',
+          external: true,
+        },
+        {
+          label: { en: 'PhilHealth Benchbook', fil: 'PhilHealth Benchbook' },
+          href: 'https://www.philhealth.gov.ph/partners/providers/benchbook/',
+          external: true,
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/collecting/',
     },
+  ] satisfies PartnerSubSection[],
+};
+
+export const employersData = {
+  title: { en: 'Employers', fil: 'Mga Employer' },
+  intro: {
+    en: 'We partner with employers in the government and private sectors to ensure that all employees are registered and remitted monthly as mandated by law.',
+    fil: 'Nakikipagtulungan kami sa mga employer sa gobyerno at pribadong sektor para sa tamang pagpaparehistro at pagbabayad ng hulog ng mga empleyado.',
   },
-];
+  officialUrl: 'https://www.philhealth.gov.ph/partners/employers/',
+  sections: [
+    {
+      id: 'emp-registration',
+      title: { en: 'Employer Registration & Data Amendment', fil: 'Pagpaparehistro at Pag-update ng Datos ng Employer' },
+      description: {
+        en: 'Step-by-step procedures and documentary requirements for registering an employer (ER1 / ER2) and amending employer records.',
+        fil: 'Mga hakbang at dokumentong kailangan sa pagpaparehistro ng kumpanya (ER1 / ER2) at pagbabago ng datos.',
+      },
+      links: [
+        {
+          label: { en: 'Employer Registration Guide', fil: 'Gabay sa Pagpaparehistro ng Employer' },
+          href: 'https://www.philhealth.gov.ph/partners/employers/registration.php',
+          external: true,
+        },
+        {
+          label: { en: 'Amending Employer Data', fil: 'Pagbabago ng Datos ng Employer' },
+          href: 'https://www.philhealth.gov.ph/partners/employers/amendment.php',
+          external: true,
+        },
+      ],
+    },
+    {
+      id: 'emp-remittance',
+      title: { en: 'Premium Remittance & EPRS / ePOAF', fil: 'Pagbabayad ng Kontribusyon at EPRS / ePOAF' },
+      description: {
+        en: 'Remit monthly employee contributions online via the Electronic Premium Remittance System (EPRS) and submit your electronic PhilHealth Online Access Form (ePOAF).',
+        fil: 'Magbayad ng buwanang kontribusyon online gamit ang EPRS at magsumite ng ePOAF.',
+      },
+      links: [
+        {
+          label: { en: 'Login to EPRS (Electronic Premium Remittance System)', fil: 'Mag-login sa EPRS' },
+          href: 'https://eprs01.philhealth.gov.ph/',
+          external: true,
+        },
+        {
+          label: { en: 'Open ePOAF (Online Access Form)', fil: 'Buksan ang ePOAF' },
+          href: 'https://epoaf.philhealth.gov.ph/employer/',
+          external: true,
+        },
+        {
+          label: { en: 'Payment and Reporting Guide', fil: 'Gabay sa Pagbabayad at Pag-uulat' },
+          href: 'https://www.philhealth.gov.ph/partners/employers/report.php',
+          external: true,
+        },
+        {
+          label: { en: 'Premium Contribution Table (PDF)', fil: 'Talaan ng Kontribusyon (PDF)' },
+          href: 'https://www.philhealth.gov.ph/partners/employers/ContributionTable_v2.pdf',
+          external: true,
+        },
+      ],
+    },
+    {
+      id: 'emp-availment',
+      title: { en: 'Facilitating Benefit Availment', fil: 'Pagtulong sa Paggamit ng Benepisyo' },
+      description: {
+        en: 'Resources for employers helping employees prepare Claim Form 1 and remittance proofs for smooth hospital benefit availment.',
+        fil: 'Gabay para sa mga employer sa paghahanda ng Claim Form 1 at patunay ng hulog ng empleyado.',
+      },
+      links: [
+        {
+          label: { en: 'Facilitating Benefit Availment', fil: 'Gabay sa Benefit Availment' },
+          href: 'https://www.philhealth.gov.ph/partners/employers/availment.php',
+          external: true,
+        },
+      ],
+    },
+  ] satisfies PartnerSubSection[],
+};
+
+export const serviceProvidersData = {
+  title: { en: 'Service Providers (EMR & Health IT Partners)', fil: 'Mga Service Provider (EMR at Health IT Partners)' },
+  intro: {
+    en: 'PhilHealth partners with certified Health Information Technology Providers (HITPs) and Electronic Medical Record (EMR) Service Providers for eClaims and YAKAP system integration.',
+    fil: 'Nakikipagtulungan ang PhilHealth sa mga sertipikadong Health IT Provider at EMR Service Provider para sa eClaims at YAKAP system integration.',
+  },
+  officialUrl: 'https://www.philhealth.gov.ph/partners/emr/',
+  categories: [
+    {
+      id: 'emr-both',
+      name: { en: 'eClaims and YAKAP Certified Providers', fil: 'Mga Sertipikadong Provider para sa eClaims at YAKAP' },
+      count: 14,
+      examples: [
+        'Bathala Associates Organization, Inc. (AMAGI)',
+        'BIZBOX INC.',
+        'CEREBRO DIAGNOSTIC SYSTEM',
+        'City Government of Baguio',
+        'Comlogik',
+        'Communitas InfoTech Inc.',
+        'Enov8tive Technology Solutions Inc.',
+        'Medical Mission Group Hospital and Health Services Cooperative of the Philippines Federation',
+        'Microcircuits Corporation',
+        'PROVINCIAL GOVERNMENT OF LEYTE',
+        'SEGWORKS TECHNOLOGIES CORPORATION',
+        'STASH PH PINAS INC.',
+        'Stash PH Pinas Inc. - YAKAP',
+        'WIRELESS ACCESS FOR HEALTH (WAH)',
+      ],
+    },
+    {
+      id: 'emr-eclaims',
+      name: { en: 'eClaims Certified Providers', fil: 'Mga Sertipikadong Provider para sa eClaims' },
+      count: 41,
+      examples: [
+        '1Document Corporation',
+        'B. Braun Avitum Philippines, Inc.',
+        'BAM SOFTWARE SOLUTIONS',
+        'CHONG HUA HOSPITAL MANDAUE',
+        'DOH iClinicSys',
+        'Exist Software Labs, Inc.',
+        'MEDILINK NETWORK, INC.',
+        'MedMatrix eHealth Solutions Inc.',
+        'Philippine Heart Center',
+        'THE MEDICAL CITY',
+      ],
+    },
+    {
+      id: 'emr-yakap',
+      name: { en: 'YAKAP Certified Providers', fil: 'Mga Sertipikadong Provider para sa YAKAP' },
+      count: 35,
+      examples: [
+        '1Life Philippines, Inc.',
+        'Asclepius Solutions Corporation',
+        'Axolute Technology OPC',
+        'CareSpan Asia Inc.',
+        'City Government of Muntinlupa (with Uplink Integrated Solution Inc.)',
+        'Department Of Health - iHOMIS',
+        'DigiHealth Specialist, Inc.',
+        'mWELL HealthSuite',
+        'SeriousMD (LeapFroggr Inc)',
+        'Tantum Quantum Headquarters, Inc.',
+      ],
+    },
+  ],
+};
+
+export function buildPartnerQuickView(partner: CollectingPartnerRecord): QuickViewContent {
+  const channelLabelEn =
+    partner.channel === 'over-the-counter' ? 'Over-the-counter collection' : 'Online / electronic collection';
+  const channelLabelFil =
+    partner.channel === 'over-the-counter' ? 'Pagbabayad over-the-counter' : 'Online / elektronikong pagbabayad';
+
+  return {
+    id: `qv-partner-${partner.id}`,
+    title: { en: partner.displayName, fil: partner.displayName },
+    subtitle: { en: channelLabelEn, fil: channelLabelFil },
+    summary: {
+      en: `${partner.name} is an accredited PhilHealth Collecting Partner (${channelLabelEn.toLowerCase()}).`,
+      fil: `Ang ${partner.name} ay opisyal na PhilHealth Collecting Partner (${channelLabelFil.toLowerCase()}).`,
+    },
+    labeledFields: [
+      {
+        label: { en: 'Channel', fil: 'Paraan ng Pagbabayad' },
+        value: { en: channelLabelEn, fil: channelLabelFil },
+      },
+      {
+        label: { en: 'Pre-Validation (SPA)', fil: 'Pre-Validation (SPA)' },
+        value: partner.preValidation
+          ? {
+              en: 'Yes (*). Uses the pre-validation system. Generate your Statement of Premium Account (SPA) first via the SPA Generator or Member Portal and present its QR code before paying.',
+              fil: 'Oo (*). Gumagamit ng pre-validation system. Gumawa muna ng SPA sa SPA Generator o Member Portal at ipakita ang QR code nito bago magbayad.',
+            }
+          : {
+              en: 'Prepare your 12-digit PhilHealth Identification Number (PIN) or Employer Number (PEN) and Statement of Premium Account (SPA) if applicable.',
+              fil: 'Ihanda ang iyong 12-digit PhilHealth PIN o Employer PEN at Statement of Premium Account (SPA) kung kinakailangan.',
+            },
+      },
+      ...(partner.note
+        ? [
+            {
+              label: { en: 'Note', fil: 'Paalala' },
+              value: { en: partner.note, fil: partner.note },
+            },
+          ]
+        : []),
+    ],
+    sections: [],
+    officialUrl: partner.branchListUrl ?? partner.officialUrl,
+    officialLabel: {
+      en: 'View Official Partner Directory on philhealth.gov.ph',
+      fil: 'Tingnan sa philhealth.gov.ph',
+    },
+  };
+}

@@ -1,19 +1,22 @@
 import { Link } from 'react-router-dom';
-import { ActionRowButton } from '../components/ui/ActionRowButton';
+import { ActionRowButton, ActionRowGroup } from '../components/ui/ActionRowButton';
+import { ExternalLinkIcon } from '../components/ui/Icons';
 import { InfoCarousel } from '../components/ui/InfoCarousel';
 import { StartWizard } from '../components/ui/StartWizard';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
+import {
+  homeHero,
+  homeOfficialSeals,
+  homePartnerCards,
+  homeQuickAccessCards,
+  homeShortcutPills,
+} from '../data/home';
 import { uiText } from '../data/i18n';
-import { homeHero, homeInfoCards, homeShortcutPills } from '../data/home';
 
 export function HomePage() {
   const { lang, t } = useLanguage();
   const { openQuickView } = useSupport();
-
-  function scrollToWizard() {
-    document.getElementById('wizard-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 
   return (
     <div>
@@ -33,10 +36,13 @@ export function HomePage() {
             {/* Standalone Flat Action Row CTA (Hairline divider, full-width of column, zero capsule) */}
             <div className="space-y-3 pt-1">
               <ActionRowButton onClick={() => openQuickView(homeHero.quickView)} tone="on-dark">
-                {lang === 'fil' ? 'Tuklasin ang YAKAP' : 'Explore YAKAP'}
+                {t(homeHero.exploreCta)}
               </ActionRowButton>
 
-              <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/95">
+              <nav
+                aria-label={lang === 'fil' ? 'Mga link ng YAKAP' : 'YAKAP Quick Links'}
+                className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/95"
+              >
                 <Link
                   to="/benefits"
                   className="focus-on-dark inline-flex min-h-[44px] items-center px-2 hover:text-[var(--color-accent-gold)] hover:underline"
@@ -46,23 +52,24 @@ export function HomePage() {
                 <span aria-hidden="true" className="text-white/50">
                   •
                 </span>
-                <Link
-                  to="/members"
-                  className="focus-on-dark inline-flex min-h-[44px] items-center px-2 hover:text-[var(--color-accent-gold)] hover:underline"
+                <button
+                  type="button"
+                  onClick={() => openQuickView(homeHero.processQuickView)}
+                  className="focus-on-dark inline-flex min-h-[44px] items-center bg-transparent px-2 text-sm font-semibold text-white/95 hover:text-[var(--color-accent-gold)] hover:underline"
                 >
-                  {lang === 'fil' ? 'Gabay sa Senior 60+' : 'Senior 60+ Guide'}
-                </Link>
+                  {lang === 'fil' ? 'Proseso' : 'Process'}
+                </button>
                 <span aria-hidden="true" className="text-white/50">
                   •
                 </span>
                 <button
                   type="button"
-                  onClick={scrollToWizard}
+                  onClick={() => openQuickView(homeHero.otherInfoQuickView)}
                   className="focus-on-dark inline-flex min-h-[44px] items-center bg-transparent px-2 text-sm font-semibold text-white/95 hover:text-[var(--color-accent-gold)] hover:underline"
                 >
-                  {lang === 'fil' ? 'Saan Magsisimula' : 'Where to Start'}
+                  {lang === 'fil' ? 'Iba Pang Impormasyon' : 'Other Info'}
                 </button>
-              </div>
+              </nav>
             </div>
           </div>
 
@@ -86,50 +93,204 @@ export function HomePage() {
       <div className="mx-auto max-w-[1200px] space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <InfoCarousel />
 
-        <StartWizard />
-
-        {/* 2 Info Cards */}
-        <section aria-label="Essential Member Guides" className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {homeInfoCards.map((card) => (
-            <article
-              key={card.id}
-              className="card-elevated card-elevated-interactive action-card rounded-[24px]"
-            >
-              <div className="action-card__body space-y-3 p-6 sm:p-7">
-                <h2 className="text-xl font-extrabold leading-snug text-[var(--color-ink-primary)]">
-                  {t(card.title)}
-                </h2>
-                <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
-                  {t(card.summary)}
-                </p>
-              </div>
-              <ActionRowButton onClick={() => openQuickView(card.quickView)} tone="primary">
-                {t(card.actionLabel)}
-              </ActionRowButton>
-            </article>
-          ))}
+        {/* Two Quick-Access Cards: PhilHealth Directory & PhilHealth Member Portal */}
+        <section aria-labelledby="home-quick-access-heading" className="space-y-4">
+          <h2 id="home-quick-access-heading" className="text-2xl font-extrabold text-[var(--color-ink-primary)]">
+            {lang === 'fil' ? 'Mabilisang Serbisyo para sa Miyembro' : 'Quick Access for Members'}
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {homeQuickAccessCards.map((card) => (
+              <article
+                key={card.id}
+                className="card-elevated card-elevated-interactive action-card rounded-[24px]"
+              >
+                <div className="action-card__body space-y-4 p-6 sm:p-7">
+                  {card.imageSrc ? (
+                    <div className="overflow-hidden rounded-[14px] bg-[var(--color-canvas)] p-2">
+                      <img
+                        src={card.imageSrc}
+                        alt={card.imageAlt ? t(card.imageAlt) : t(card.title)}
+                        width={card.imageWidth ?? 640}
+                        height={card.imageHeight ?? 348}
+                        loading="lazy"
+                        className="h-44 w-full rounded-[10px] object-contain"
+                      />
+                    </div>
+                  ) : null}
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-extrabold leading-snug text-[var(--color-ink-primary)]">
+                      {t(card.title)}
+                    </h3>
+                    <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                      {t(card.summary)}
+                    </p>
+                    {card.bullets ? (
+                      <ul className="space-y-1.5 text-sm leading-relaxed text-[var(--color-ink-primary)]">
+                        {card.bullets.map((b, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span
+                              aria-hidden="true"
+                              className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]"
+                            />
+                            <span>{t(b)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+                </div>
+                {card.officialUrl ? (
+                  <ActionRowGroup>
+                    <ActionRowButton onClick={() => openQuickView(card.quickView)} tone="secondary">
+                      {t(uiText.quickView)}
+                    </ActionRowButton>
+                    <ActionRowButton href={card.officialUrl} external tone="primary">
+                      {t(card.actionLabel)}
+                    </ActionRowButton>
+                  </ActionRowGroup>
+                ) : (
+                  <ActionRowButton onClick={() => openQuickView(card.quickView)} tone="primary">
+                    {t(card.actionLabel)}
+                  </ActionRowButton>
+                )}
+              </article>
+            ))}
+          </div>
         </section>
 
-        {/* 3 Direct Program Shortcuts (Cards with unified bottom Quick View action rows) */}
-        <section aria-label="Direct Program Shortcuts" className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {homeShortcutPills.map((item) => (
-            <article
-              key={item.id}
-              className="card-elevated card-elevated-interactive action-card rounded-[22px]"
-            >
-              <div className="action-card__body flex flex-col justify-center space-y-1.5 p-6 text-center">
-                <h2 className="text-lg font-extrabold text-[var(--color-ink-primary)]">{t(item.title)}</h2>
-                {item.subtitle ? (
-                  <p className="text-sm font-semibold text-[var(--color-ink-secondary)]">
-                    {t(item.subtitle)}
-                  </p>
-                ) : null}
-              </div>
-              <ActionRowButton onClick={() => openQuickView(item.quickView)} tone="primary">
-                {t(uiText.quickView)}
-              </ActionRowButton>
-            </article>
-          ))}
+        {/* Two Partner Cards: EMR Service Providers & PhilHealth-HMO/PHI Complementation */}
+        <section aria-labelledby="home-partner-programs-heading" className="space-y-4">
+          <h2 id="home-partner-programs-heading" className="text-2xl font-extrabold text-[var(--color-ink-primary)]">
+            {lang === 'fil' ? 'Mga Programa para sa Katuwang at Serbisyong Pangkalusugan' : 'Health Systems & Benefit Complementation'}
+          </h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {homePartnerCards.map((card) => (
+              <article
+                key={card.id}
+                className="card-elevated card-elevated-interactive action-card rounded-[24px]"
+              >
+                <div className="action-card__body space-y-4 p-6 sm:p-7">
+                  {card.imageSrc ? (
+                    <div className="overflow-hidden rounded-[14px] bg-[var(--color-canvas)] p-2">
+                      <img
+                        src={card.imageSrc}
+                        alt={card.imageAlt ? t(card.imageAlt) : t(card.title)}
+                        width={card.imageWidth ?? 640}
+                        height={card.imageHeight ?? 348}
+                        loading="lazy"
+                        className="h-44 w-full rounded-[10px] object-contain"
+                      />
+                    </div>
+                  ) : null}
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-extrabold leading-snug text-[var(--color-ink-primary)]">
+                      {t(card.title)}
+                    </h3>
+                    <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                      {t(card.summary)}
+                    </p>
+                  </div>
+                </div>
+                {card.routeTo ? (
+                  <ActionRowGroup>
+                    <ActionRowButton onClick={() => openQuickView(card.quickView)} tone="secondary">
+                      {t(uiText.quickView)}
+                    </ActionRowButton>
+                    <ActionRowButton to={card.routeTo} tone="primary">
+                      {t(card.actionLabel)}
+                    </ActionRowButton>
+                  </ActionRowGroup>
+                ) : (
+                  <ActionRowButton onClick={() => openQuickView(card.quickView)} tone="primary">
+                    {t(card.actionLabel)}
+                  </ActionRowButton>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Preserved Interactive Member Guidance Wizard */}
+        <StartWizard />
+
+        {/* Banner Row: NHDR, Ease of Doing Business, Unclaimed Refunds, Gender and Development */}
+        <section aria-labelledby="home-banners-heading" className="space-y-4">
+          <h2 id="home-banners-heading" className="text-2xl font-extrabold text-[var(--color-ink-primary)]">
+            {lang === 'fil' ? 'Mga Espesyal na Programa at Abiso' : 'Special Programs & Public Notices'}
+          </h2>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {homeShortcutPills.map((item) => (
+              <article
+                key={item.id}
+                className="card-elevated card-elevated-interactive action-card rounded-[22px]"
+              >
+                <div className="action-card__body flex flex-col space-y-3 p-5">
+                  {item.imageSrc ? (
+                    <div className="overflow-hidden rounded-[12px] bg-[var(--color-canvas)] p-1.5">
+                      <img
+                        src={item.imageSrc}
+                        alt={item.imageAlt ? t(item.imageAlt) : t(item.title)}
+                        width={item.imageWidth ?? 530}
+                        height={item.imageHeight ?? 200}
+                        loading="lazy"
+                        className="h-24 w-full rounded-[8px] object-contain"
+                      />
+                    </div>
+                  ) : null}
+                  <div className="space-y-1">
+                    <h3 className="text-base font-extrabold leading-snug text-[var(--color-ink-primary)]">
+                      {t(item.title)}
+                    </h3>
+                    {item.subtitle ? (
+                      <p className="text-sm font-medium text-[var(--color-ink-secondary)]">
+                        {t(item.subtitle)}
+                      </p>
+                    ) : null}
+                  </div>
+                </div>
+                <ActionRowButton onClick={() => openQuickView(item.quickView)} tone="primary">
+                  {t(uiText.quickView)}
+                </ActionRowButton>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Official Government Seals Row */}
+        <section
+          aria-labelledby="home-seals-heading"
+          className="card-elevated rounded-[24px] p-6 sm:p-8"
+        >
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="home-seals-heading" className="text-xl font-extrabold text-[var(--color-ink-primary)]">
+              {lang === 'fil' ? 'Mga Opisyal na Selyo ng Pamahalaan at Proteksyon ng Datos' : 'Official Transparency & Governance Seals'}
+            </h2>
+          </div>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {homeOfficialSeals.map((seal) => (
+              <li key={seal.id}>
+                <a
+                  href={seal.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pressable flex h-full min-h-[44px] flex-col items-center justify-between gap-3 rounded-[16px] bg-[var(--color-canvas)] p-4 text-center shadow-xs transition-colors hover:bg-[var(--color-brand-surface)]"
+                >
+                  <img
+                    src={seal.imageSrc}
+                    alt={t(seal.imageAlt)}
+                    width={seal.imageWidth}
+                    height={seal.imageHeight}
+                    loading="lazy"
+                    className="h-24 w-auto object-contain"
+                  />
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--color-brand-primary)]">
+                    <span>{t(seal.title)}</span>
+                    <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </div>

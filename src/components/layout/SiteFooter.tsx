@@ -4,6 +4,11 @@ import { contactDetails } from '../../data/aboutUs';
 import { navTabs, navTranslations, uiText } from '../../data/i18n';
 import { ActionRowButton } from '../ui/ActionRowButton';
 
+function toTelHref(localNumber: string): string {
+  const digits = localNumber.replace(/\D/g, '');
+  return digits.startsWith('0') ? `tel:+63${digits.slice(1)}` : `tel:+63${digits}`;
+}
+
 export function SiteFooter() {
   const { lang, t } = useLanguage();
 
@@ -18,15 +23,26 @@ export function SiteFooter() {
     <footer className="bg-[var(--color-surface)] shadow-[0_-4px_24px_rgba(0,41,28,0.04)]">
       <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
-          {/* Untouched Official Logo + Institutional Summary */}
+          {/* Untouched Official Logos + Institutional Summary */}
           <div className="space-y-4 md:col-span-5">
-            <img
-              src="assets/logos/philhealth-official-logo.png"
-              alt="PhilHealth Your Partner in Health"
-              width={4000}
-              height={1464}
-              className="h-12 w-auto object-contain"
-            />
+            <div className="inline-flex items-center gap-3 rounded-[10px] bg-white p-1">
+              <img
+                src="assets/logos/philhealth-official-logo.png"
+                alt="PhilHealth Your Partner in Health"
+                width={4000}
+                height={1464}
+                loading="lazy"
+                className="h-12 w-auto object-contain"
+              />
+              <img
+                src="assets/logos/bagong-pilipinas-logo.png"
+                alt="Bagong Pilipinas"
+                width={90}
+                height={86}
+                loading="lazy"
+                className="h-12 w-auto object-contain"
+              />
+            </div>
             <p className="max-w-md text-sm leading-relaxed text-[var(--color-ink-secondary)]">
               {t(uiText.footerAbout)}
             </p>
@@ -58,10 +74,32 @@ export function SiteFooter() {
             </h2>
             <div className="space-y-1.5 text-sm text-[var(--color-ink-primary)]">
               <p className="tabular-nums font-bold">
-                Hotline:{' '}
+                Hotline (24/7):{' '}
                 <a href="tel:+63286622588" className="text-[var(--color-brand-primary)] underline">
                   {contactDetails.newHotline}
                 </a>
+              </p>
+              <p className="tabular-nums">
+                <span className="font-bold">Smart: </span>
+                {contactDetails.smartNumbers.map((num, idx) => (
+                  <span key={num}>
+                    {idx > 0 ? ', ' : ''}
+                    <a href={toTelHref(num)} className="text-[var(--color-brand-primary)] underline">
+                      {num}
+                    </a>
+                  </span>
+                ))}
+              </p>
+              <p className="tabular-nums">
+                <span className="font-bold">Globe: </span>
+                {contactDetails.globeNumbers.map((num, idx) => (
+                  <span key={num}>
+                    {idx > 0 ? ', ' : ''}
+                    <a href={toTelHref(num)} className="text-[var(--color-brand-primary)] underline">
+                      {num}
+                    </a>
+                  </span>
+                ))}
               </p>
               <p>{contactDetails.address}</p>
               <p>
@@ -93,26 +131,42 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Sleek Deep Pine Bottom Strip */}
-      <div className="bg-[var(--color-nav-pine)] pb-24 text-white md:pb-5">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-3 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-          <div className="inline-flex items-center gap-2 rounded-[10px] bg-white px-2.5 py-1 shadow-sm">
-            <img
-              src="assets/logos/philhealth-official-logo.png"
-              alt="PhilHealth"
-              width={4000}
-              height={1464}
-              className="h-6 w-auto object-contain"
-            />
+      {/* Full-Width Emerald Copyright Bar with Untouched Marks & Ask Henry Safe Clearance */}
+      <div className="bg-[#066A43] pb-20 text-white sm:pb-3 md:pr-24">
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-3 px-4 py-2.5 sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="block h-9 w-[19.3px] shrink-0 overflow-hidden">
+                <img
+                  src="assets/logos/philhealth-official-logo.png"
+                  alt="PhilHealth"
+                  width={4000}
+                  height={1464}
+                  loading="lazy"
+                  className="h-9 w-auto max-w-none"
+                />
+              </span>
+              <span className="leading-none text-white">
+                <span className="block font-[var(--font-display)] text-base font-extrabold tracking-tight">
+                  PhilHealth
+                </span>
+                <span className="block text-[10px] font-medium italic text-white/95">
+                  Your Partner in Health
+                </span>
+              </span>
+            </div>
+
             <img
               src="assets/logos/bagong-pilipinas-logo.png"
               alt="Bagong Pilipinas"
               width={90}
               height={86}
-              className="h-6 w-auto object-contain"
+              loading="lazy"
+              className="h-9 w-auto shrink-0 object-contain"
             />
           </div>
-          <p className="text-xs font-medium text-[var(--color-on-pine-muted)]">
+
+          <p className="text-center text-xs font-bold text-white sm:text-right sm:text-sm">
             {t(uiText.footerCopyright)}
           </p>
         </div>

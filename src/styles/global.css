@@ -29,6 +29,7 @@
 
   p {
     text-wrap: pretty;
+    letter-spacing: normal;
   }
 
   ::selection {
@@ -241,16 +242,16 @@
 .action-row--on-dark {
   --action-divider: rgba(255, 255, 255, 0.24);
   --action-ink: var(--color-accent-gold);
-  --action-bg: rgba(255, 255, 255, 0.06);
-  --action-hover-bg: rgba(255, 255, 255, 0.15);
+  --action-bg: transparent;
+  --action-hover-bg: transparent;
   --action-focus-color: var(--focus-ring-on-dark);
 }
 
 .action-row--on-dark-muted {
   --action-divider: rgba(255, 255, 255, 0.22);
   --action-ink: #ffffff;
-  --action-bg: rgba(255, 255, 255, 0.03);
-  --action-hover-bg: rgba(255, 255, 255, 0.12);
+  --action-bg: transparent;
+  --action-hover-bg: transparent;
   --action-focus-color: var(--focus-ring-on-dark);
 }
 
@@ -369,8 +370,24 @@
     background-color: var(--action-hover-bg);
   }
 
+  .action-row--on-dark:hover:not(:disabled):not([aria-disabled="true"]),
+  .action-row--on-dark-muted:hover:not(:disabled):not([aria-disabled="true"]) {
+    color: var(--color-accent-gold);
+    border-top-color: rgba(248, 226, 27, 0.75);
+  }
+
+  .action-row--on-dark:hover:not(:disabled):not([aria-disabled="true"]) .action-row__label,
+  .action-row--on-dark-muted:hover:not(:disabled):not([aria-disabled="true"]) .action-row__label {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
   .action-row:hover:not(:disabled):not([aria-disabled="true"]) .action-row__chevron {
     transform: translateX(3px);
+  }
+
+  .action-row:hover:not(:disabled):not([aria-disabled="true"]) .action-row__chevron--back {
+    transform: translateX(-3px);
   }
 }
 

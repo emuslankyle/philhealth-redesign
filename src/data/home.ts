@@ -1,51 +1,54 @@
-import type { CarouselSlide, HomeInfoCard, HomeShortcutPill, LocalizedText, QuickViewContent } from './types';
+import type {
+  CarouselSlide,
+  HomeInfoCard,
+  HomeSealItem,
+  HomeShortcutPill,
+  LocalizedText,
+  QuickViewContent,
+} from './types';
 
 export const homeHero = {
   title: {
-    en: 'PhilHealth YAKAP: Accessible Primary Health Care for Every Filipino',
-    fil: 'PhilHealth YAKAP: Abot-Kayang Pangunahing Pangangalagang Pangkalusugan',
+    en: 'YAKAP: Yaman ng Kalusugan Program',
+    fil: 'YAKAP: Yaman ng Kalusugan Program',
   },
   subtitle: {
-    en: 'Yaman ng Kalusugan Program (YAKAP) connects PhilHealth members, Senior Citizens, and families to free preventive check-ups, essential laboratory tests, and primary care medicines at accredited clinics.',
-    fil: 'Iniuugnay ng Yaman ng Kalusugan Program (YAKAP) ang mga miyembro ng PhilHealth, Senior Citizens, at pamilya sa libreng check-up, mahahalagang laboratory test, at pangunahing gamot sa mga akreditadong klinika.',
+    en: 'PhilHealth YAKAP is a government program designed to help Filipinos care for their health and prevent illness. Accredited YAKAP Clinics monitor members’ health so every Filipino can stay well, detect conditions early, and receive needed medicines before illnesses worsen or require hospitalization.',
+    fil: 'Ang PhilHealth YAKAP ay programa ng gobyerno na naglalayong tulungan ang mga Pilipino na mapangalagaan ang kanilang kalusugan at maiwasan ang sakit. Babantayan ng mga YAKAP Clinics ang kalusugan ng mga miyembro para ang bawat Pilipino ay mapanatili ang mabuting kalusugan, maagang matukoy ang anumang karamdaman, at mabigyan ng kaukulang gamot para hindi na lumala ang sakit at maiwasan ang pagpapa-ospital.',
   },
-  primaryCta: {
-    en: 'View YAKAP Benefits',
-    fil: 'Tingnan ang Benepisyo ng YAKAP',
-  },
-  secondaryCta: {
-    en: 'Senior Citizen 60+ Guide',
-    fil: 'Gabay para sa Senior Citizen 60+',
+  exploreCta: {
+    en: 'Explore YAKAP',
+    fil: 'Tuklasin ang YAKAP',
   },
   quickView: {
     id: 'yakap-hero-qv',
     title: {
-      en: 'Yaman ng Kalusugan Program (YAKAP)',
-      fil: 'Yaman ng Kalusugan Program (YAKAP)',
+      en: 'YAKAP: Yaman ng Kalusugan Program',
+      fil: 'YAKAP: Yaman ng Kalusugan Program',
     },
     subtitle: {
-      en: 'Primary Care Benefit Package for Registered Members',
-      fil: 'Pakete ng Pangunahing Pangangalaga para sa Rehistradong Miyembro',
+      en: 'PhilHealth Circular No. 2025-0017 | Primary Care & Outpatient Medicines',
+      fil: 'PhilHealth Circular No. 2025-0017 | Pangunahing Pangangalaga at Gamot',
     },
     summary: {
-      en: 'YAKAP is PhilHealth’s expanded primary care benefit ensuring members and their dependents receive early detection, outpatient consultations, and essential medicines before illnesses worsen.',
-      fil: 'Ang YAKAP ay ang pinalawak na pakete ng pangunahing pangangalaga ng PhilHealth upang makatanggap ng maagang pagsusuri, konsultasyon, at mahahalagang gamot ang mga miyembro bago lumala ang sakit.',
+      en: 'PhilHealth YAKAP (formerly Konsulta) connects registered members and their qualified dependents across all ages to free primary care consultations, 13 essential laboratory tests, 6 cancer screenings, and up to ₱20,000/year in outpatient medicines (75 essential drug molecules under PhilHealth GAMOT).',
+      fil: 'Ang PhilHealth YAKAP (dating Konsulta) ay nagbibigay sa mga rehistradong miyembro at dependent ng libreng konsultasyon, 13 laboratory test, 6 cancer screening, at hanggang ₱20,000/taon halaga ng gamot (75 gamot sa ilalim ng PhilHealth GAMOT).',
     },
     sections: [
       {
         heading: { en: 'What YAKAP Covers', fil: 'Mga Sakop ng YAKAP' },
         items: [
           {
-            en: 'Preventive health consultations and annual physical screening at your chosen accredited YAKAP clinic.',
-            fil: 'Libreng konsultasyon at taunang pagsusuri sa napiling akreditadong klinika ng YAKAP.',
+            en: 'Free primary care consultations and First Patient Encounter (FPE) health profiling at accredited YAKAP Clinics.',
+            fil: 'Libreng konsultasyon at First Patient Encounter (FPE) sa napiling akreditadong YAKAP Clinic.',
           },
           {
-            en: 'Essential laboratory and diagnostic tests as recommended by your primary care physician.',
-            fil: 'Mahahalagang laboratory at diagnostic test ayon sa rekomendasyon ng iyong doktor.',
+            en: '13 essential laboratory and diagnostic tests (such as CBC, urinalysis, fasting blood sugar, lipid profile, ECG, and chest X-ray) and 6 cancer screening tests.',
+            fil: '13 mahahalagang laboratory test (tulad ng CBC, urinalysis, blood sugar, lipid profile, ECG, at chest X-ray) at 6 cancer screening test.',
           },
           {
-            en: 'Access to covered primary care medicines for common chronic conditions such as hypertension and diabetes.',
-            fil: 'Suporta sa mga pangunahing gamot para sa karaniwang kondisyon tulad ng altapresyon at diabetes.',
+            en: 'Up to ₱20,000/year worth of outpatient medicines across 75 essential drug molecules via partner GAMOT pharmacies.',
+            fil: 'Hanggang ₱20,000 bawat taon na outpatient medicines mula sa 75 mahahalagang gamot sa mga partner na botikang GAMOT.',
           },
         ],
       },
@@ -53,18 +56,94 @@ export const homeHero = {
         heading: { en: 'How to Register', fil: 'Paano Magparehistro' },
         items: [
           {
-            en: 'Prepare your PhilHealth Identification Number (PIN) or Senior Citizen OSCA ID.',
-            fil: 'Ihanda ang iyong PhilHealth Identification Number (PIN) o Senior Citizen OSCA ID.',
+            en: 'Register with a chosen YAKAP Clinic via the PhilHealth Member Portal, eGovPH app, Local Health Insurance Office, or directly at the clinic.',
+            fil: 'Magparehistro sa napiling YAKAP Clinic gamit ang PhilHealth Member Portal, eGovPH app, opisina ng PhilHealth, o direkta sa klinika.',
           },
           {
-            en: 'Select an accredited YAKAP facility through the Member Portal or submit the YAKAP Selection Form at the clinic.',
-            fil: 'Pumili ng akreditadong pasilidad ng YAKAP sa Member Portal o magsumite ng YAKAP Selection Form sa klinika.',
+            en: 'Present a valid government or PhilSys ID, complete your First Patient Encounter (FPE), and sign your YAKAP Empanelment Slip (YES).',
+            fil: 'Magpakita ng valid government o PhilSys ID, tapusin ang First Patient Encounter (FPE), at pirmahan ang YAKAP Empanelment Slip (YES).',
           },
         ],
       },
     ],
-    officialUrl: 'https://www.philhealth.gov.ph/benefits/',
-    officialLabel: { en: 'View Official Benefits on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
+    officialUrl: 'https://www.philhealth.gov.ph/yakap/',
+    officialLabel: { en: 'Open YAKAP on philhealth.gov.ph', fil: 'Buksan ang YAKAP sa philhealth.gov.ph' },
+  } satisfies QuickViewContent,
+  processQuickView: {
+    id: 'yakap-process-qv',
+    title: {
+      en: 'How the PhilHealth YAKAP Process Works',
+      fil: 'Proseso at Paggamit ng PhilHealth YAKAP',
+    },
+    subtitle: {
+      en: 'Step-by-step guide under PhilHealth Circular No. 2025-0017',
+      fil: 'Hakbang-hakbang na gabay sa ilalim ng PhilHealth Circular No. 2025-0017',
+    },
+    summary: {
+      en: 'Follow four simple steps to start receiving preventive care, lab tests, and GAMOT medicines from your chosen YAKAP Clinic.',
+      fil: 'Sundin ang apat na simpleng hakbang upang makatanggap ng libreng check-up, laboratory test, at gamot mula sa iyong YAKAP Clinic.',
+    },
+    sections: [
+      {
+        heading: { en: 'Step-by-Step Procedure', fil: 'Mga Hakbang sa Paggamit' },
+        items: [
+          {
+            en: '1. Select your YAKAP Clinic through the PhilHealth Member Portal, eGovPH app, or walk-in at an accredited clinic.',
+            fil: '1. Piliin ang iyong YAKAP Clinic sa PhilHealth Member Portal, eGovPH app, o direkta sa akreditadong klinika.',
+          },
+          {
+            en: '2. Complete your First Patient Encounter (FPE) health risk assessment and sign the YAKAP Empanelment Slip (YES).',
+            fil: '2. Sumailalim sa First Patient Encounter (FPE) health assessment at pirmahan ang YAKAP Empanelment Slip (YES).',
+          },
+          {
+            en: '3. Consult your YAKAP primary care doctor for referrals to the 13 covered labs or 6 cancer screenings.',
+            fil: '3. Magpakonsulta sa doktor ng YAKAP para sa reseta o referral sa 13 laboratory test o 6 cancer screening.',
+          },
+          {
+            en: '4. Claim prescribed medicines up to ₱20,000/year at partner PhilHealth GAMOT pharmacies.',
+            fil: '4. Kunin ang mga iniresetang gamot hanggang ₱20,000/taon sa partner na botikang PhilHealth GAMOT.',
+          },
+        ],
+      },
+    ],
+    officialUrl: 'https://www.philhealth.gov.ph/yakap/',
+    officialLabel: { en: 'View Official YAKAP Guide', fil: 'Tingnan ang Opisyal na Gabay ng YAKAP' },
+  } satisfies QuickViewContent,
+  otherInfoQuickView: {
+    id: 'yakap-other-info-qv',
+    title: {
+      en: 'Other Information on PhilHealth YAKAP',
+      fil: 'Iba Pang Impormasyon sa PhilHealth YAKAP',
+    },
+    subtitle: {
+      en: 'Official FAQs, Leaflets & Provider Issuances',
+      fil: 'Opisyal na FAQs, Gabay, at Mga Panuntunan',
+    },
+    summary: {
+      en: 'Access official PhilHealth YAKAP FAQ documents, patient guides, and provider accreditation references directly from philhealth.gov.ph.',
+      fil: 'Buksan ang mga opisyal na dokumento, FAQ, at gabay ng PhilHealth YAKAP mula sa philhealth.gov.ph.',
+    },
+    sections: [
+      {
+        heading: { en: 'Official YAKAP Documents & Channels', fil: 'Mga Opisyal na Dokumento at Link' },
+        items: [
+          {
+            en: 'Frequently Asked Questions on PhilHealth YAKAP (July 31, 2025 PDF): philhealth.gov.ph/yakap/yakap-faqs-31-july-2025.pdf',
+            fil: 'Frequently Asked Questions on PhilHealth YAKAP (Hulyo 31, 2025 PDF): philhealth.gov.ph/yakap/yakap-faqs-31-july-2025.pdf',
+          },
+          {
+            en: 'Mga Dapat Mong Malaman sa PhilHealth YAKAP: philhealth.gov.ph/yakap/mga-dapat-malaman-sa-philhealth-yakap.pdf',
+            fil: 'Mga Dapat Mong Malaman sa PhilHealth YAKAP: philhealth.gov.ph/yakap/mga-dapat-malaman-sa-philhealth-yakap.pdf',
+          },
+          {
+            en: 'YAKAP Issuances & Provider Accreditation: philhealth.gov.ph/yakap/issuances/',
+            fil: 'YAKAP Issuances at Akreditasyon ng Klinika: philhealth.gov.ph/yakap/issuances/',
+          },
+        ],
+      },
+    ],
+    officialUrl: 'https://www.philhealth.gov.ph/yakap/yakap-faqs-31-july-2025.pdf',
+    officialLabel: { en: 'Open YAKAP FAQs (PDF)', fil: 'Buksan ang YAKAP FAQs (PDF)' },
   } satisfies QuickViewContent,
 };
 
@@ -197,26 +276,26 @@ export function getWizardRecommendation(personaId: string, goalId: string): Wiza
   if (goalId === 'pay') {
     return {
       title: {
-        en: personaId === 'ofw' ? 'Overseas Bank Payment Channels' : 'Local Accredited Bank Payment Channels',
-        fil: personaId === 'ofw' ? 'Mga Katuwang na Bangko para sa OFW' : 'Mga Lokal na Akreditadong Bangko sa Pagbabayad',
+        en: personaId === 'ofw' ? 'Overseas & Digital Payment Channels' : 'Accredited Collecting Partners',
+        fil: personaId === 'ofw' ? 'Mga Katuwang na Bangko para sa OFW' : 'Mga Akreditadong Collecting Partner',
       },
       steps: [
         {
-          en: '1. Prepare your 12-digit PhilHealth Identification Number (PIN) and Statement of Premium Account (SPA) if generated.',
-          fil: '1. Ihanda ang iyong 12-digit PhilHealth Identification Number (PIN) at Statement of Premium Account (SPA) kung mayroon.',
+          en: '1. Prepare your 12-digit PhilHealth Identification Number (PIN) and generate a Statement of Premium Account (SPA) first.',
+          fil: '1. Ihanda ang iyong 12-digit PhilHealth Identification Number (PIN) at gumawa muna ng Statement of Premium Account (SPA).',
         },
         {
-          en: '2. Choose a recognizable partner bank logo on our Collecting Partners page to view exact payment steps.',
-          fil: '2. Piliin ang logo ng katuwang na bangko sa pahina ng Collecting Partners para makita ang eksaktong hakbang sa pagbabayad.',
+          en: '2. Choose an accredited bank or payment center on our Collecting Partners page to view exact payment channels.',
+          fil: '2. Pumili ng akreditadong bangko o payment center sa pahina ng Collecting Partners para makita ang eksaktong paraan ng pagbabayad.',
         },
         {
           en: '3. Keep your machine-validated deposit slip or electronic receipt for your records.',
           fil: '3. Itabi ang iyong opisyal na resibo o validated deposit slip bilang katibayan ng pagbabayad.',
         },
       ],
-      primaryActionLabel: { en: 'View Bank Logos & Steps', fil: 'Tingnan ang Mga Bangko at Hakbang' },
+      primaryActionLabel: { en: 'View Collecting Partners', fil: 'Tingnan ang Collecting Partners' },
       primaryRoute: '/partners/collecting',
-      secondaryActionLabel: { en: 'Open SPA Generator Guide', fil: 'Buksan ang Gabay sa SPA Generator' },
+      secondaryActionLabel: { en: 'Open SPA Generator', fil: 'Buksan ang SPA Generator' },
       secondaryRoute: '/online-services',
     };
   }
@@ -229,11 +308,11 @@ export function getWizardRecommendation(personaId: string, goalId: string): Wiza
       },
       steps: [
         {
-          en: '1. Open the Downloads page and click "Quick View" on any form (PMRF, CF-1, CF-2, ER1, ER2, or YAKAP Selection Form) before downloading.',
-          fil: '1. Buksan ang pahina ng Mga Dokumento at pindutin ang "Tingnan ang Detalye" sa anumang form (PMRF, CF-1, CF-2, ER1, ER2, o YAKAP) bago mag-download.',
+          en: '1. Open the Downloads page and select "See details" on any form (PMRF, CF-1, CF-2, ER1, ER2) before downloading.',
+          fil: '1. Buksan ang pahina ng Mga Dokumento at pindutin ang "Tingnan ang detalye" sa anumang form (PMRF, CF-1, CF-2, ER1, ER2) bago mag-download.',
         },
         {
-          en: '2. Check the required IDs and signatures listed in the Quick View box so your submission is accepted on the first try.',
+          en: '2. Check the required IDs and signatures listed so your submission is accepted on the first try.',
           fil: '2. Suriin ang mga kailangang ID at pirma sa gabay upang tanggapin agad ang iyong dokumento.',
         },
       ],
@@ -272,8 +351,8 @@ export function getWizardRecommendation(personaId: string, goalId: string): Wiza
     },
     steps: [
       {
-        en: '1. Open the Benefits page to preview all 6 official benefit packages in place using Quick View.',
-        fil: '1. Buksan ang pahina ng Mga Benepisyo upang mabasa ang 6 na opisyal na pakete gamit ang Tingnan ang Detalye.',
+        en: '1. Open the Benefits page to preview all 6 official benefit packages using See details.',
+        fil: '1. Buksan ang pahina ng Mga Benepisyo upang mabasa ang 6 na opisyal na pakete gamit ang Tingnan ang detalye.',
       },
       {
         en: '2. For hospital confinement, inform the hospital PhilHealth desk upon admission so they can verify your PBEF and deduct benefits from your bill.',
@@ -289,138 +368,348 @@ export function getWizardRecommendation(personaId: string, goalId: string): Wiza
 
 export const carouselSlides: CarouselSlide[] = [
   {
-    id: 'slide-senior',
-    badge: { en: 'Senior Citizens 60+', fil: 'Senior Citizens 60+' },
+    id: 'slide-24-oras',
+    badge: { en: 'Circular No. 2026-0013', fil: 'Circular No. 2026-0013' },
     title: {
-      en: 'Automatic Lifetime Coverage Under Republic Act 10645',
-      fil: 'Awtomatikong Sakop Habambuhay sa Ilalim ng R.A. 10645',
+      en: 'Inpatient Admissions of Less Than 24 Hours Now Covered',
+      fil: 'Hindi Na Kailangang Umabot ng 24 Oras Para Magamit ang Iyong PhilHealth Benefits',
     },
     summary: {
-      en: 'All Filipino citizens aged 60 years old and above are covered by PhilHealth without paying monthly contributions. Present your OSCA ID at any accredited hospital.',
-      fil: 'Ang lahat ng mamamayang Pilipino na 60 taong gulang pataas ay sakop ng PhilHealth nang walang buwanang hulog. Ipakita lamang ang OSCA ID sa akreditadong ospital.',
+      en: 'Covers inpatient admissions lasting under 24 hours when the patient required transfer to another hospital or passed away during confinement (PhilHealth Circular No. 2026-0013).',
+      fil: 'Sakop nito ang mga inpatient admissions na kinailangang ilipat sa ibang ospital o nauwi sa pagpanaw ng pasyente kahit hindi umabot ng 24 oras (PhilHealth Circular No. 2026-0013).',
     },
-    actionLabel: { en: 'View Senior Guide', fil: 'Tingnan ang Gabay sa Senior' },
-    routeTo: '/members',
+    imageSrc: 'assets/images/banner-24-oras.png',
+    imageAlt: {
+      en: 'Hindi na kailangang umabot ng 24 oras para magamit ang iyong PhilHealth Benefits banner',
+      fil: 'Hindi na kailangang umabot ng 24 oras para magamit ang iyong PhilHealth Benefits banner',
+    },
+    imageWidth: 821,
+    imageHeight: 449,
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    quickView: {
+      id: 'qv-slide-24-oras',
+      title: {
+        en: 'Inpatient Admissions of Less Than 24 Hours',
+        fil: 'Inpatient Admissions na Wala Pang 24 Oras',
+      },
+      subtitle: {
+        en: 'PhilHealth Circular No. 2026-0013',
+        fil: 'PhilHealth Circular No. 2026-0013',
+      },
+      summary: {
+        en: 'Under PhilHealth Circular No. 2026-0013, inpatient claims are admissible even when hospital confinement lasts less than 24 hours in qualifying clinical situations.',
+        fil: 'Sa ilalim ng PhilHealth Circular No. 2026-0013, sakop na ng PhilHealth ang inpatient admissions na wala pang 24 oras sa mga kwalipikadong sitwasyon.',
+      },
+      sections: [
+        {
+          heading: { en: 'Covered Situations', fil: 'Mga Sakop na Sitwasyon' },
+          items: [
+            {
+              en: 'Patients who were formally admitted and subsequently required transfer to another hospital.',
+              fil: 'Mga pasyenteng na-admit na kinailangang ilipat sa ibang ospital.',
+            },
+            {
+              en: 'Patients who passed away prior to completing 24 hours of confinement.',
+              fil: 'Mga pasyenteng pumanaw bago umabot ng 24 oras ang pagkaka-admit.',
+            },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/circulars/2026/PC-2026-0013.pdf',
+      officialLabel: { en: 'Read Circular 2026-0013 (PDF)', fil: 'Basahin ang Circular 2026-0013 (PDF)' },
+    },
   },
   {
-    id: 'slide-yakap',
-    badge: { en: 'Primary Care', fil: 'Pangunahing Pangangalaga' },
+    id: 'slide-31st-anniversary',
+    badge: { en: 'PhilHealth @ 31 (2026)', fil: 'PhilHealth @ 31 (2026)' },
     title: {
-      en: 'Free Preventive Check-ups & Essential Labs with PhilHealth YAKAP',
-      fil: 'Libreng Check-up at Laboratory Tests sa PhilHealth YAKAP',
+      en: 'Ika-31 Anibersaryo ng PhilHealth: Ka-YAKAP ang Pilipino sa Kalusugang Segurado',
+      fil: 'Ngayong 2026 ay Ika-31 Anibersaryo ng PhilHealth',
     },
     summary: {
-      en: 'Register with an accredited YAKAP clinic near you for routine consultations, screening tests, and primary care medicine support.',
-      fil: 'Magparehistro sa akreditadong klinika ng YAKAP malapit sa inyo para sa regular na konsultasyon, laboratory test, at tulong sa gamot.',
+      en: 'Celebrating 31 years of Universal Health Care service in 2026, expanding YAKAP primary care clinics, GAMOT medicines, and catastrophic benefit packages for every Filipino family.',
+      fil: 'Sa ika-31 anibersaryo ngayong 2026: Ka-YAKAP ang Pilipino sa Kalusugang Segurado, patuloy na pinapalawak ang YAKAP clinics, GAMOT, at mas mataas na benepisyo.',
     },
-    actionLabel: { en: 'Explore Benefits', fil: 'Tingnan ang Mga Benepisyo' },
-    routeTo: '/benefits',
+    imageSrc: 'assets/images/banner-31st-anniversary.png',
+    imageAlt: {
+      en: 'Ngayong 2026 ay Ika-31 Anibersaryo ng PhilHealth, Ka-YAKAP ang Pilipino sa Kalusugang Segurado',
+      fil: 'Ngayong 2026 ay Ika-31 Anibersaryo ng PhilHealth, Ka-YAKAP ang Pilipino sa Kalusugang Segurado',
+    },
+    imageWidth: 821,
+    imageHeight: 449,
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    quickView: {
+      id: 'qv-slide-31st',
+      title: {
+        en: '31st Anniversary of PhilHealth (2026)',
+        fil: 'Ika-31 Anibersaryo ng PhilHealth (2026)',
+      },
+      subtitle: {
+        en: 'Ka-YAKAP ang Pilipino sa Kalusugang Segurado',
+        fil: 'Ka-YAKAP ang Pilipino sa Kalusugang Segurado',
+      },
+      summary: {
+        en: 'In 2026, PhilHealth marks 31 years since the enactment of R.A. 7875 in 1995, advancing primary care via YAKAP and enhanced inpatient case rates.',
+        fil: 'Ipinagdiriwang ng PhilHealth ngayong 2026 ang ika-31 taon mula nang maitatag sa ilalim ng R.A. 7875 noong 1995, na may pinalawak na serbisyong YAKAP.',
+      },
+      sections: [
+        {
+          heading: { en: '2026 Priority Programs', fil: 'Mga Pangunahing Programa sa 2026' },
+          items: [
+            {
+              en: 'PhilHealth YAKAP primary care and GAMOT outpatient drug access.',
+              fil: 'PhilHealth YAKAP primary care at GAMOT para sa libreng gamot sa outpatient.',
+            },
+            {
+              en: 'Higher financial risk protection for severe illnesses including Leptospirosis and Z Benefits.',
+              fil: 'Mas mataas na proteksyong pinansyal para sa malulubhang sakit gaya ng Leptospirosis at Z Benefits.',
+            },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/',
+    },
   },
   {
-    id: 'slide-zbenefits',
-    badge: { en: 'Catastrophic Care', fil: 'Malulubhang Karamdaman' },
+    id: 'slide-leptospirosis',
+    badge: { en: 'Circular No. 2026-0008', fil: 'Circular No. 2026-0008' },
     title: {
-      en: 'Z Benefits Packages for Serious & Long-Term Conditions',
-      fil: 'Z Benefits Packages para sa Malulubha at Matagalang Sakit',
+      en: 'Higher Benefit Package for Moderate to Severe Leptospirosis: ₱63,000 (from ₱14,300)',
+      fil: 'Mas Mataas na Benepisyo Laban sa Moderate to Severe Leptospirosis: ₱63,000 (dating ₱14,300)',
     },
     summary: {
-      en: 'Financial protection for catastrophic illnesses such as kidney transplantation, breast cancer, heart valve repair, and peritoneal dialysis at contracted hospitals.',
-      fil: 'Pinansyal na tulong para sa malulubhang karamdaman tulad ng kidney transplant, breast cancer, heart valve repair, at peritoneal dialysis sa mga akreditadong ospital.',
+      en: 'Starting at ₱63,000 (upgraded from the previous ₱14,300 case rate, and ₱21,450 after the 2024 50% adjustment), covering room and board, medicines, lab tests, diagnostic imaging, and oxygen, with higher tiers up to ₱411,000 for dialysis or ventilator support under Circular No. 2026-0008.',
+      fil: 'Mula ₱63,000 (dating ₱14,300), sakop ang kwarto at admission, mga gamot, laboratory tests, diagnostic imaging, at oxygen, at umaabot hanggang ₱411,000 kung nangangailangan ng dialysis o ventilator sa ilalim ng Circular No. 2026-0008.',
     },
-    actionLabel: { en: 'See Z Benefits', fil: 'Tingnan ang Z Benefits' },
-    routeTo: '/benefits',
-  },
-  {
-    id: 'slide-hotline',
-    badge: { en: '24/7 Support', fil: '24/7 Tulong' },
-    title: {
-      en: 'Need Help Without Visiting a Branch? Call (02) 866-225-88',
-      fil: 'Kailangan ng Tulong Nang Hindi Lumalabas? Tumawag sa (02) 866-225-88',
+    imageSrc: 'assets/images/banner-leptospirosis.png',
+    imageAlt: {
+      en: 'Mas mataas na benepisyo laban sa Moderate to Severe Leptospirosis: ₱63,000 (dating ₱14,300)',
+      fil: 'Mas mataas na benepisyo laban sa Moderate to Severe Leptospirosis: ₱63,000 (dating ₱14,300)',
     },
-    summary: {
-      en: 'PhilHealth Action Center agents are available 24/7 including weekends and holidays, with Smart and Globe mobile call/text support.',
-      fil: 'Handang tumulong ang PhilHealth Action Center 24/7 pati tuwing Sabado, Linggo, at holiday, kasama ang Smart at Globe mobile call/text.',
+    imageWidth: 821,
+    imageHeight: 449,
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    quickView: {
+      id: 'qv-slide-lepto',
+      title: {
+        en: 'Moderate to Severe Leptospirosis Package',
+        fil: 'Benepisyo Laban sa Moderate to Severe Leptospirosis',
+      },
+      subtitle: {
+        en: 'PhilHealth Circular No. 2026-0008 (Effective July 15, 2026)',
+        fil: 'PhilHealth Circular No. 2026-0008 (Epektibo Hulyo 15, 2026)',
+      },
+      summary: {
+        en: 'Verified against official PhilHealth issuances: LEPT1 provides ₱63,000 for moderate to severe hospital care (replacing the historic ₱14,300 / ₱21,450 rate), with four higher tiers when renal replacement or ventilator care is required.',
+        fil: 'Opisyal na pakete sa ilalim ng Circular No. 2026-0008: ₱63,000 para sa LEPT1 (dating ₱14,300 bago ang 2024 adjustment), at may mas mataas na antas kung kailangan ng dialysis o ventilator.',
+      },
+      labeledFields: [
+        {
+          label: { en: 'LEPT1 (Hospital Care)', fil: 'LEPT1 (Hospital Care)' },
+          value: {
+            en: '₱63,000 (dating ₱14,300): covers room and board, medicines, lab tests, diagnostic imaging, and oxygen.',
+            fil: '₱63,000 (dating ₱14,300): sakop ang kwarto at admission, gamot, laboratory tests, diagnostic imaging, at oxygen.',
+          },
+        },
+        {
+          label: { en: 'LEPT2 (with Hemodialysis)', fil: 'LEPT2 (may Hemodialysis)' },
+          value: { en: '₱170,000 (with hemodialysis and vascular access).', fil: '₱170,000 (may hemodialysis at vascular access).' },
+        },
+        {
+          label: { en: 'LEPT3 (with Peritoneal Dialysis)', fil: 'LEPT3 (may Peritoneal Dialysis)' },
+          value: { en: '₱230,000 (with peritoneal dialysis and PD solutions).', fil: '₱230,000 (may peritoneal dialysis at PD solutions).' },
+        },
+        {
+          label: { en: 'LEPT4 / LEPT5 (Critical Care)', fil: 'LEPT4 / LEPT5 (Critical Care)' },
+          value: {
+            en: '₱325,000 (HD + hemoperfusion) and ₱411,000 (HD + ventilatory support and pulmonary rehabilitation).',
+            fil: '₱325,000 (HD + hemoperfusion) at ₱411,000 (HD + ventilatory support at pulmonary rehabilitation).',
+          },
+        },
+      ],
+      sections: [
+        {
+          heading: { en: 'Prevention via YAKAP', fil: 'Pag-iwas Gamit ang YAKAP' },
+          items: [
+            {
+              en: 'Under PhilHealth YAKAP, free doxycycline and preventive consultations are available for early prophylaxis.',
+              fil: 'Sa ilalim ng PhilHealth YAKAP, may libreng doxycycline at konsultasyon para sa maagang pag-iwas at paggamot ng leptospirosis.',
+            },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/circulars/2026/PC2026-0008.pdf',
+      officialLabel: { en: 'Read Circular 2026-0008 (PDF)', fil: 'Basahin ang Circular 2026-0008 (PDF)' },
     },
-    actionLabel: { en: 'Open Contact Details', fil: 'Tingnan ang Mga Numero' },
-    routeTo: '/about',
   },
 ];
 
-export const homeInfoCards: HomeInfoCard[] = [
+export const homeQuickAccessCards: HomeInfoCard[] = [
   {
-    id: 'info-senior-steps',
+    id: 'qa-directory',
     title: {
-      en: 'Senior Citizen Hospital Admission Checklist (OSCA & PBEF)',
-      fil: 'Checklist sa Pagpapaospital ng Senior Citizen (OSCA at PBEF)',
+      en: 'PhilHealth Directory',
+      fil: 'Direktoryo ng PhilHealth',
     },
     summary: {
-      en: 'Know exactly what IDs and documents to hand the hospital billing counter so your PhilHealth deduction and No Balance Billing rights are applied immediately.',
-      fil: 'Alamin ang eksaktong ID at dokumentong ibibigay sa billing counter ng ospital upang maibawas agad ang benepisyo at magamit ang No Balance Billing.',
+      en: 'Find the nearest PhilHealth Regional Offices, Local Health Insurance Offices (LHIOs), and official contact touchpoints nationwide.',
+      fil: 'Hanapin ang pinakamalapit na tanggapan ng PhilHealth (PRO at LHIO) at mga opisyal na numero ng komunikasyon.',
     },
-    actionLabel: { en: 'Read Senior Checklist', fil: 'Basahin ang Checklist' },
+    imageSrc: 'assets/images/card-directory.png',
+    imageAlt: {
+      en: 'PhilHealth Directory illustration showing a Local Health Insurance Office and location pin',
+      fil: 'Ilustrasyon ng PhilHealth Directory at tanggapan ng PhilHealth',
+    },
+    imageWidth: 640,
+    imageHeight: 348,
+    actionLabel: { en: 'Open Directory', fil: 'Buksan ang Direktoryo' },
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/directory/',
     quickView: {
-      id: 'qv-senior-checklist',
-      title: { en: 'Senior Citizen Hospital Admission Checklist', fil: 'Checklist sa Pagpapaospital ng Senior Citizen' },
+      id: 'qv-home-directory',
+      title: { en: 'PhilHealth Office Directory', fil: 'Direktoryo ng mga Tanggapan ng PhilHealth' },
       summary: {
-        en: 'Under Republic Act 10645, Filipino Senior Citizens aged 60+ are automatically covered by PhilHealth.',
-        fil: 'Sa ilalim ng Republic Act 10645, ang mga Senior Citizen na 60+ ay awtomatikong miyembro ng PhilHealth.',
+        en: 'Locate Regional Offices, Local Health Insurance Offices (LHIOs), and PhilHealth Express counters across the Philippines.',
+        fil: 'Hanapin ang mga Regional Office, LHIO, at PhilHealth Express sa buong Pilipinas.',
       },
       sections: [
         {
-          heading: { en: 'Documents to Prepare', fil: 'Mga Dokumentong Ihahanda' },
+          heading: { en: '24/7 Action Center', fil: '24/7 Action Center' },
           items: [
-            { en: 'OSCA Senior Citizen ID (or any valid government ID showing date of birth).', fil: 'OSCA Senior Citizen ID (o anumang valid ID na may petsa ng kapanganakan).' },
-            { en: 'PhilHealth Member Data Record (MDR) or PIN, if already issued.', fil: 'PhilHealth Member Data Record (MDR) o PIN, kung mayroon na.' },
-            { en: 'Signed PhilHealth Claim Form 1 (CF-1) at the hospital billing desk.', fil: 'Pirmadong PhilHealth Claim Form 1 (CF-1) sa billing desk ng ospital.' },
-          ],
-        },
-        {
-          heading: { en: 'At the Hospital Desk', fil: 'Sa Desk ng Ospital' },
-          items: [
-            {
-              en: 'Request the PhilHealth Benefit Eligibility Form (PBEF) before discharge.',
-              fil: 'Humingi ng PhilHealth Benefit Eligibility Form (PBEF) bago ma-discharge.',
-            },
-            {
-              en: 'If confined in a government hospital ward, ask about the No Balance Billing (NBB) policy for zero out-of-pocket hospital charges.',
-              fil: 'Kung naka-admit sa ward ng pampublikong ospital, itanong ang No Balance Billing (NBB) upang walang dagdag na bayarin.',
-            },
+            { en: 'Hotline: (02) 866-225-88 (available 24/7 including weekends and holidays).', fil: 'Hotline: (02) 866-225-88 (bukas 24/7 kasama ang Sabado, Linggo, at holiday).' },
+            { en: 'Head Office: Citystate Centre, 709 Shaw Boulevard, Pasig City.', fil: 'Punong Tanggapan: Citystate Centre, 709 Shaw Boulevard, Pasig City.' },
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/members/',
-      officialLabel: { en: 'View Members Guide on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
+      officialUrl: 'https://www.philhealth.gov.ph/about_us/directory/',
+      officialLabel: { en: 'Open Directory on philhealth.gov.ph', fil: 'Buksan sa philhealth.gov.ph' },
     },
   },
   {
-    id: 'info-accredited-check',
+    id: 'qa-member-portal',
     title: {
-      en: 'Before You Visit a Clinic or Hospital: Check Accreditation',
-      fil: 'Bago Pumunta sa Klinika o Ospital: Tiyakin ang Akreditasyon',
+      en: 'PhilHealth Member Portal',
+      fil: 'PhilHealth Member Portal',
     },
     summary: {
-      en: 'PhilHealth benefits apply at accredited hospitals, infirmaries, birthing homes, and YAKAP primary care clinics nationwide. Verify facility accreditation before admission.',
-      fil: 'Gumagana ang benepisyo ng PhilHealth sa mga akreditadong ospital, infirmary, birthing home, at YAKAP clinic sa buong bansa. Tiyakin muna ang akreditasyon bago magpa-admit.',
+      en: 'Manage your PhilHealth membership online anytime.',
+      fil: 'Pamahalaan ang iyong pagiging miyembro ng PhilHealth online.',
     },
-    actionLabel: { en: 'See Verification Steps', fil: 'Tingnan ang Mga Hakbang' },
+    bullets: [
+      { en: 'View or print Member Data Record (MDR)', fil: 'Tingnan o i-print ang iyong MDR' },
+      { en: 'Select your YAKAP Clinic and check contributions', fil: 'Piliin ang iyong YAKAP Clinic at tingnan ang hulog' },
+    ],
+    imageSrc: 'assets/images/card-member-portal.png',
+    imageAlt: {
+      en: 'PhilHealth Member Portal displayed on laptop and smartphone screens',
+      fil: 'PhilHealth Member Portal sa laptop at cellphone',
+    },
+    imageWidth: 640,
+    imageHeight: 348,
+    actionLabel: { en: 'Open Member Portal', fil: 'Buksan ang Member Portal' },
+    officialUrl: 'https://memberinquiry.philhealth.gov.ph/member',
     quickView: {
-      id: 'qv-accreditation',
-      title: { en: 'How to Verify Accredited Health Facilities', fil: 'Paano Tiyakin ang Akreditadong Pasilidad' },
+      id: 'qv-home-portal',
+      title: { en: 'PhilHealth Member Portal', fil: 'PhilHealth Member Portal' },
       summary: {
-        en: 'Confirming a facility’s active PhilHealth accreditation ensures automatic case-rate deductions.',
-        fil: 'Ang pagtiyak na akreditado ang ospital o klinika ay nagsisigurong maibabawas agad ang benepisyo.',
+        en: 'Official self-service portal for members to print MDR, check posted contributions, pay online, and choose a YAKAP Clinic.',
+        fil: 'Opisyal na online portal para mag-print ng MDR, suriin ang hulog, magbayad online, at pumili ng YAKAP Clinic.',
       },
       sections: [
         {
-          heading: { en: 'Ways to Verify', fil: 'Mga Paraan ng Pagtiyak' },
+          heading: { en: 'Available Services', fil: 'Mga Serbisyo' },
           items: [
-            { en: 'Look for the official PhilHealth Accredited signage at the hospital admitting section.', fil: 'Hanapin ang opisyal na karatula ng PhilHealth Accredited sa admitting section.' },
-            { en: 'Call the 24/7 PhilHealth Action Center at (02) 866-225-88 to confirm a hospital or YAKAP clinic.', fil: 'Tumawag sa 24/7 PhilHealth Action Center sa (02) 866-225-88 upang tiyakin ang ospital o klinika.' },
+            { en: 'Access PhilHealth records, contributions, and MDR online.', fil: 'Tingnan ang rekord, kontribusyon, at MDR online.' },
+            { en: 'Online payment of premium contribution and YAKAP Clinic selection.', fil: 'Online na pagbabayad ng kontribusyon at pagpili ng YAKAP Clinic.' },
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/partners/providers/',
-      officialLabel: { en: 'View Official Directory on philhealth.gov.ph', fil: 'Tingnan ang Direktoryo sa philhealth.gov.ph' },
+      officialUrl: 'https://memberinquiry.philhealth.gov.ph/member',
+      officialLabel: { en: 'Register / Login on Member Portal', fil: 'Magrehistro / Mag-login sa Member Portal' },
+    },
+  },
+];
+
+export const homePartnerCards: HomeInfoCard[] = [
+  {
+    id: 'partner-emr',
+    title: {
+      en: 'EMR Service Providers',
+      fil: 'Mga EMR Service Provider',
+    },
+    summary: {
+      en: 'Explore PhilHealth Certified Service Providers for eClaims and YAKAP system integration.',
+      fil: 'Suriin ang mga PhilHealth Certified Service Provider para sa integrasyon ng eClaims at YAKAP.',
+    },
+    imageSrc: 'assets/images/card-emr.png',
+    imageAlt: {
+      en: 'EMR Electronic Medical Record Service Providers graphic',
+      fil: 'EMR Electronic Medical Record Service Providers',
+    },
+    imageWidth: 640,
+    imageHeight: 348,
+    actionLabel: { en: 'Explore Service Providers', fil: 'Tingnan ang Service Providers' },
+    routeTo: '/partners/service-providers',
+    officialUrl: 'https://www.philhealth.gov.ph/partners/emr/',
+    quickView: {
+      id: 'qv-home-emr',
+      title: { en: 'EMR Service Providers', fil: 'Mga EMR Service Provider' },
+      summary: {
+        en: 'Certified Health IT providers supporting eClaims and YAKAP integration for hospitals and clinics.',
+        fil: 'Mga sertipikadong Health IT provider para sa eClaims at YAKAP ng mga ospital at klinika.',
+      },
+      sections: [
+        {
+          heading: { en: 'Certified Categories', fil: 'Mga Sertipikadong Kategorya' },
+          items: [
+            { en: 'eClaims and YAKAP integrated providers (14), eClaims (41), and YAKAP (35) listed on philhealth.gov.ph.', fil: 'Mga provider para sa eClaims at YAKAP (14), eClaims (41), at YAKAP (35).' },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/partners/emr/',
+    },
+  },
+  {
+    id: 'partner-hmo-phi',
+    title: {
+      en: 'PhilHealth - HMO/PHI Benefit Complementation Program',
+      fil: 'PhilHealth - HMO/PHI Benefit Complementation Program',
+    },
+    summary: {
+      en: 'Know more about how Health Maintenance Organizations (HMOs) and Private Health Insurers (PHIs) coordinate benefits with PhilHealth.',
+      fil: 'Alamin kung paano nakikipagtulungan ang mga HMO at Private Health Insurer (PHI) sa mga benepisyo ng PhilHealth.',
+    },
+    imageSrc: 'assets/images/card-hmo-phi.png',
+    imageAlt: {
+      en: 'Filipino family smiling outdoors representing PhilHealth HMO/PHI Benefit Complementation Program',
+      fil: 'Pamilyang Pilipino para sa PhilHealth HMO/PHI Benefit Complementation Program',
+    },
+    imageWidth: 640,
+    imageHeight: 348,
+    actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
+    officialUrl: 'https://www.philhealth.gov.ph/partners/hmo/',
+    quickView: {
+      id: 'qv-home-hmo',
+      title: {
+        en: 'PhilHealth - HMO/PHI Benefit Complementation Program',
+        fil: 'PhilHealth - HMO/PHI Benefit Complementation Program',
+      },
+      summary: {
+        en: 'Coordinates PhilHealth social health insurance coverage with HMO and Private Health Insurance (PHI) plans to reduce out-of-pocket medical costs.',
+        fil: 'Pinagsasama ang benepisyo ng PhilHealth at mga plano ng HMO o Private Health Insurance (PHI) upang mabawasan ang gastos ng pasyente.',
+      },
+      sections: [
+        {
+          heading: { en: 'Program Purpose', fil: 'Layunin ng Programa' },
+          items: [
+            {
+              en: 'Under Universal Health Care (R.A. 11223), PhilHealth works with HMOs and PHIs to complement primary and hospital benefit packages.',
+              fil: 'Sa ilalim ng Universal Health Care (R.A. 11223), nakikipag-ugnayan ang PhilHealth sa mga HMO at PHI para sa dagdag na proteksyong medikal.',
+            },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/partners/hmo/',
+      officialLabel: { en: 'Open HMO/PHI Program Page', fil: 'Buksan ang Pahina ng HMO/PHI' },
     },
   },
 ];
@@ -430,6 +719,11 @@ export const homeShortcutPills: HomeShortcutPill[] = [
     id: 'pill-nhdr',
     title: { en: 'NHDR', fil: 'NHDR' },
     subtitle: { en: 'National Health Data Repository', fil: 'National Health Data Repository' },
+    imageSrc: 'assets/images/banner-nhdr.png',
+    imageAlt: { en: 'National Health Data Repository (NHDR) banner', fil: 'Banner ng National Health Data Repository (NHDR)' },
+    imageWidth: 530,
+    imageHeight: 200,
+    officialUrl: 'https://www.philhealth.gov.ph/nhdr/',
     quickView: {
       id: 'qv-nhdr',
       title: { en: 'National Health Data Repository (NHDR)', fil: 'National Health Data Repository (NHDR)' },
@@ -445,14 +739,19 @@ export const homeShortcutPills: HomeShortcutPill[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/',
-      officialLabel: { en: 'Visit philhealth.gov.ph', fil: 'Bisitahin ang philhealth.gov.ph' },
+      officialUrl: 'https://www.philhealth.gov.ph/nhdr/',
+      officialLabel: { en: 'Open NHDR on philhealth.gov.ph', fil: 'Buksan ang NHDR sa philhealth.gov.ph' },
     },
   },
   {
     id: 'pill-eodb',
     title: { en: 'PhilHealth Steps', fil: 'PhilHealth Steps' },
     subtitle: { en: 'Ease of Doing Business', fil: 'Ease of Doing Business' },
+    imageSrc: 'assets/images/banner-eodb.png',
+    imageAlt: { en: 'PhilHealth Steps Up for the Ease of Doing Business and Efficient Government Service Delivery', fil: 'Banner ng PhilHealth Ease of Doing Business' },
+    imageWidth: 530,
+    imageHeight: 200,
+    officialUrl: 'https://www.philhealth.gov.ph/arta/',
     quickView: {
       id: 'qv-eodb',
       title: { en: 'PhilHealth Steps: Ease of Doing Business (Citizen’s Charter)', fil: 'PhilHealth Steps: Ease of Doing Business (Citizen’s Charter)' },
@@ -470,14 +769,19 @@ export const homeShortcutPills: HomeShortcutPill[] = [
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/',
-      officialLabel: { en: 'Read Citizen’s Charter on philhealth.gov.ph', fil: 'Basahin sa philhealth.gov.ph' },
+      officialUrl: 'https://www.philhealth.gov.ph/arta/',
+      officialLabel: { en: 'Open Ease of Doing Business Page', fil: 'Buksan ang Pahina ng Ease of Doing Business' },
     },
   },
   {
     id: 'pill-refunds',
-    title: { en: 'Unclaimed Refunds?', fil: 'May Hindi Pa Nakukuhang Refund?' },
+    title: { en: 'Unclaimed Refunds', fil: 'Hindi Pa Nakukuhang Refund' },
     subtitle: { en: 'Check the list now', fil: 'Tingnan ang listahan ngayon' },
+    imageSrc: 'assets/images/banner-unclaimed-refunds.png',
+    imageAlt: { en: 'Unclaimed refunds? Check the list now banner', fil: 'Banner ng Unclaimed Refunds' },
+    imageWidth: 530,
+    imageHeight: 200,
+    officialUrl: 'https://www.philhealth.gov.ph/unclaimedrefunds/',
     quickView: {
       id: 'qv-refunds',
       title: { en: 'Unclaimed Benefit Refunds & Direct Member Claims', fil: 'Hindi Pa Nakukuhang Benefit Refunds' },
@@ -490,12 +794,91 @@ export const homeShortcutPills: HomeShortcutPill[] = [
           heading: { en: 'How to Check & Claim', fil: 'Paano Suriin at Kunin' },
           items: [
             { en: 'Prepare your PIN, full name, and confinement dates.', fil: 'Ihanda ang iyong PIN, buong pangalan, at petsa ng pagkakaospital.' },
-            { en: 'Call (02) 866-225-88 or visit the official Unclaimed Refunds advisory on philhealth.gov.ph.', fil: 'Tumawag sa (02) 866-225-88 o tingnan ang opisyal na listahan sa philhealth.gov.ph.' },
+            { en: 'Call (02) 866-225-88 or visit the official Unclaimed Refunds list on philhealth.gov.ph.', fil: 'Tumawag sa (02) 866-225-88 o tingnan ang opisyal na listahan sa philhealth.gov.ph.' },
           ],
         },
       ],
-      officialUrl: 'https://www.philhealth.gov.ph/',
-      officialLabel: { en: 'Check Official Refunds Advisory', fil: 'Tingnan ang Opisyal na Listahan' },
+      officialUrl: 'https://www.philhealth.gov.ph/unclaimedrefunds/',
+      officialLabel: { en: 'Check Official Refunds List', fil: 'Tingnan ang Opisyal na Listahan' },
     },
+  },
+  {
+    id: 'pill-gad',
+    title: { en: 'Gender and Development', fil: 'Gender and Development' },
+    subtitle: { en: 'Inclusive Health Governance', fil: 'Pantay na Serbisyong Pangkalusugan' },
+    imageSrc: 'assets/images/banner-gad.png',
+    imageAlt: { en: 'Gender and Development (GAD) banner', fil: 'Banner ng Gender and Development (GAD)' },
+    imageWidth: 530,
+    imageHeight: 200,
+    officialUrl: 'https://www.philhealth.gov.ph/gad/',
+    quickView: {
+      id: 'qv-gad',
+      title: { en: 'Gender and Development (GAD)', fil: 'Gender and Development (GAD)' },
+      summary: {
+        en: 'PhilHealth advances gender-responsive health financing and equitable access to maternal, reproductive, and family health services.',
+        fil: 'Isinusulong ng PhilHealth ang pantay at sensitibo sa kasariang serbisyong pangkalusugan para sa lahat.',
+      },
+      sections: [
+        {
+          heading: { en: 'Official GAD Resources', fil: 'Opisyal na Impormasyon sa GAD' },
+          items: [
+            { en: 'View GAD plans, budgets, and accomplishment reports on philhealth.gov.ph/gad/.', fil: 'Tingnan ang mga plano at ulat ng GAD sa philhealth.gov.ph/gad/.' },
+          ],
+        },
+      ],
+      officialUrl: 'https://www.philhealth.gov.ph/gad/',
+      officialLabel: { en: 'Open GAD on philhealth.gov.ph', fil: 'Buksan ang GAD sa philhealth.gov.ph' },
+    },
+  },
+];
+
+export const homeOfficialSeals: HomeSealItem[] = [
+  {
+    id: 'seal-foi',
+    title: { en: 'Freedom of Information', fil: 'Freedom of Information' },
+    imageSrc: 'assets/seals/seal-foi.png',
+    imageAlt: {
+      en: 'Freedom of Information Philippines official seal',
+      fil: 'Opisyal na selyo ng Freedom of Information Philippines',
+    },
+    imageWidth: 1080,
+    imageHeight: 1075,
+    officialUrl: 'https://www.foi.gov.ph/agencies/ph/',
+  },
+  {
+    id: 'seal-transparency',
+    title: { en: 'Philippine Transparency Seal', fil: 'Philippine Transparency Seal' },
+    imageSrc: 'assets/seals/seal-transparency.png',
+    imageAlt: {
+      en: 'Philippine Transparency Seal',
+      fil: 'Opisyal na Philippine Transparency Seal',
+    },
+    imageWidth: 1080,
+    imageHeight: 1080,
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/transparency/',
+  },
+  {
+    id: 'seal-corporate-governance',
+    title: { en: 'Corporate Governance Scorecard', fil: 'Corporate Governance Scorecard' },
+    imageSrc: 'assets/seals/seal-corporate-governance.png',
+    imageAlt: {
+      en: 'Corporate Governance Scorecard official seal',
+      fil: 'Opisyal na selyo ng Corporate Governance Scorecard',
+    },
+    imageWidth: 1080,
+    imageHeight: 1080,
+    officialUrl: 'https://www.philhealth.gov.ph/about_us/transparency/GOCC_Scorecard.pdf',
+  },
+  {
+    id: 'seal-npc',
+    title: { en: 'DPO / DPS Registered (NPC Seal)', fil: 'DPO / DPS Registered (NPC Seal)' },
+    imageSrc: 'assets/seals/seal-npc.png',
+    imageAlt: {
+      en: 'National Privacy Commission DPO/DPS Registered Seal of PhilHealth',
+      fil: 'National Privacy Commission DPO/DPS Registered Seal ng PhilHealth',
+    },
+    imageWidth: 577,
+    imageHeight: 1080,
+    officialUrl: 'https://www.philhealth.gov.ph/images/NPCSeal.jpg',
   },
 ];

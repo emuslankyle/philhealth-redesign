@@ -31,7 +31,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang === 'fil' ? 'tl' : 'en';
+    document.documentElement.lang = lang === 'fil' ? 'fil' : 'en';
   }, [lang]);
 
   const t = useCallback((text: LocalizedText) => text[lang], [lang]);

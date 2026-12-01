@@ -1,23 +1,44 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
+import { PartnersSubNav } from '../components/layout/PartnersSubNav';
 import { ActionRowButton } from '../components/ui/ActionRowButton';
+import { BankIcon, BriefcaseIcon, HospitalIcon, MonitorIcon } from '../components/ui/Icons';
 import { useLanguage } from '../context/LanguageContext';
-import { useSupport } from '../context/SupportContext';
 import { partnerGroups } from '../data/partners';
+import type { PartnerGroup } from '../data/types';
+
+function PartnerGroupIcon({ iconKey }: { iconKey: PartnerGroup['iconKey'] }) {
+  const cls = 'h-8 w-8 text-[var(--color-brand-primary)]';
+  switch (iconKey) {
+    case 'hcp':
+      return <HospitalIcon className={cls} />;
+    case 'employers':
+      return <BriefcaseIcon className={cls} />;
+    case 'service-providers':
+      return <MonitorIcon className={cls} />;
+    case 'collecting':
+      return <BankIcon className={cls} />;
+  }
+}
 
 export function PartnersPage() {
   const { lang, t } = useLanguage();
-  const { openQuickView } = useSupport();
 
   return (
     <div>
       <PageHeroBanner
+        breadcrumbs={[
+          { label: { en: 'Home', fil: 'Tahanan' }, to: '/' },
+          { label: { en: 'Partners', fil: 'Katuwang' } },
+        ]}
         title={lang === 'fil' ? 'Mga Katuwang ng PhilHealth' : 'PhilHealth Partners'}
         subtitle={
           lang === 'fil'
-            ? 'Piliin ang Collecting Partners upang makita ang mga opisyal na logo ng mga lokal at overseas na bangko.'
-            : 'Select Collecting Partners to view recognizable official logos of accredited local and overseas payment banks.'
+            ? 'Kilalanin ang mga Healthcare Provider, Employer, Health IT Service Provider, at lahat ng 28 Collecting Partner ng PhilHealth.'
+            : 'Explore PhilHealth partnerships with Healthcare Providers, Employers, Health IT Service Providers, and our 28 Collecting Partners.'
         }
       />
+
+      <PartnersSubNav />
 
       <div className="mx-auto max-w-[1200px] px-4 py-10 sm:px-6 lg:px-8">
         <section aria-label="Partner Groups" className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -27,20 +48,21 @@ export function PartnersPage() {
               className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
               <div className="action-card__body space-y-3 p-6 sm:p-7">
-                <h2 className="text-xl font-extrabold text-[var(--color-ink-primary)]">{t(group.title)}</h2>
-                <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[14px] bg-[var(--color-brand-surface)]">
+                    <PartnerGroupIcon iconKey={group.iconKey} />
+                  </div>
+                  <h2 className="text-xl font-extrabold text-[var(--color-ink-primary)]">
+                    {t(group.title)}
+                  </h2>
+                </div>
+                <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
                   {t(group.summary)}
                 </p>
               </div>
-              {group.routeTo ? (
-                <ActionRowButton to={group.routeTo} tone="primary">
-                  {t(group.actionLabel)}
-                </ActionRowButton>
-              ) : group.quickView ? (
-                <ActionRowButton onClick={() => openQuickView(group.quickView!)} tone="secondary">
-                  {t(group.actionLabel)}
-                </ActionRowButton>
-              ) : null}
+              <ActionRowButton to={group.routeTo} tone="primary">
+                {t(group.actionLabel)}
+              </ActionRowButton>
             </article>
           ))}
         </section>
