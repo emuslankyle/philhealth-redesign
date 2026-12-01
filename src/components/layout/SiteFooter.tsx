@@ -2,7 +2,12 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { contactDetails } from '../../data/aboutUs';
 import { navTabs, navTranslations, uiText } from '../../data/i18n';
-import { ActionRowButton } from '../ui/ActionRowButton';
+import {
+  FacebookLogoIcon,
+  InstagramLogoIcon,
+  TikTokLogoIcon,
+  XLogoIcon,
+} from '../ui/Icons';
 
 function toTelHref(localNumber: string): string {
   const digits = localNumber.replace(/\D/g, '');
@@ -13,10 +18,30 @@ export function SiteFooter() {
   const { lang, t } = useLanguage();
 
   const socialLinks = [
-    { label: 'Instagram', href: 'https://www.instagram.com/philhealthofficial/' },
-    { label: 'Facebook', href: 'https://www.facebook.com/PhilHealthofficial/' },
-    { label: 'X', href: 'https://x.com/teamphilhealth' },
-    { label: 'TikTok', href: 'https://www.tiktok.com/@philhealthofficial' },
+    {
+      label: 'Instagram',
+      ariaLabel: lang === 'fil' ? 'PhilHealth sa Instagram (magbubukas sa bagong tab)' : 'PhilHealth on Instagram (opens in new tab)',
+      href: 'https://www.instagram.com/philhealthofficial/',
+      Icon: InstagramLogoIcon,
+    },
+    {
+      label: 'Facebook',
+      ariaLabel: lang === 'fil' ? 'PhilHealth sa Facebook (magbubukas sa bagong tab)' : 'PhilHealth on Facebook (opens in new tab)',
+      href: 'https://www.facebook.com/PhilHealthofficial/',
+      Icon: FacebookLogoIcon,
+    },
+    {
+      label: 'X',
+      ariaLabel: lang === 'fil' ? 'PhilHealth sa X (magbubukas sa bagong tab)' : 'PhilHealth on X (opens in new tab)',
+      href: 'https://x.com/teamphilhealth',
+      Icon: XLogoIcon,
+    },
+    {
+      label: 'TikTok',
+      ariaLabel: lang === 'fil' ? 'PhilHealth sa TikTok (magbubukas sa bagong tab)' : 'PhilHealth on TikTok (opens in new tab)',
+      href: 'https://www.tiktok.com/@philhealthofficial',
+      Icon: TikTokLogoIcon,
+    },
   ];
 
   return (
@@ -56,12 +81,23 @@ export function SiteFooter() {
             <ul className="space-y-1 text-sm">
               {navTabs.map((tab) => (
                 <li key={tab.id}>
-                  <Link
-                    to={tab.path}
-                    className="inline-flex min-h-[44px] items-center font-semibold text-[var(--color-brand-primary)] hover:underline"
-                  >
-                    {navTranslations[lang][tab.id]}
-                  </Link>
+                  {tab.externalUrl ? (
+                    <a
+                      href={tab.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center font-semibold text-[var(--color-brand-primary)] hover:underline"
+                    >
+                      {navTranslations[lang][tab.id]}
+                    </a>
+                  ) : (
+                    <Link
+                      to={tab.path}
+                      className="inline-flex min-h-[44px] items-center font-semibold text-[var(--color-brand-primary)] hover:underline"
+                    >
+                      {navTranslations[lang][tab.id]}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -113,17 +149,19 @@ export function SiteFooter() {
               <p className="mb-2 text-sm font-bold text-[var(--color-ink-primary)]">
                 {t(uiText.footerSocialHeading)}
               </p>
-              <div className="card-elevated grid grid-cols-2 overflow-hidden rounded-[16px]">
-                {socialLinks.map((soc) => (
-                  <ActionRowButton
-                    key={soc.label}
-                    href={soc.href}
-                    external
-                    tone="secondary"
-                    className="[&:nth-child(-n+2)]:border-t-0 [&:nth-child(2n)]:border-l [&:nth-child(2n)]:border-l-[var(--color-border-subtle)]"
+              <div className="flex flex-wrap items-center gap-3">
+                {socialLinks.map(({ label, ariaLabel, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={ariaLabel}
+                    title={label}
+                    className="group inline-flex h-[44px] w-[44px] items-center justify-center rounded-full transition-transform duration-150 hover:scale-110"
                   >
-                    {soc.label}
-                  </ActionRowButton>
+                    <Icon className="h-7 w-7" />
+                  </a>
                 ))}
               </div>
             </div>

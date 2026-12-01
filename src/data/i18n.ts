@@ -34,26 +34,30 @@ export const navTranslations: Record<Language, Record<NavTabId, string>> = {
   },
 };
 
-const navTabOrder: Array<{ id: NavTabId; path: string }> = [
+const navTabOrder: Array<{ id: NavTabId; path: string; externalUrl?: string }> = [
   { id: 'about', path: '/about' },
   { id: 'benefits', path: '/benefits' },
   { id: 'members', path: '/members' },
   { id: 'partners', path: '/partners' },
   { id: 'online-services', path: '/online-services' },
   { id: 'downloads', path: '/downloads' },
-  { id: 'transparency', path: '/transparency' },
+  { id: 'transparency', path: '/transparency', externalUrl: 'https://philhealth.open.gov.ph/' },
 ];
 
-export const navTabs: Array<{ id: NavTabId; path: string; label: LocalizedText }> = navTabOrder.map(
-  (item) => ({
-    id: item.id,
-    path: item.path,
-    label: {
-      en: navTranslations.en[item.id],
-      fil: navTranslations.fil[item.id],
-    },
-  }),
-);
+export const navTabs: Array<{
+  id: NavTabId;
+  path: string;
+  externalUrl?: string;
+  label: LocalizedText;
+}> = navTabOrder.map((item) => ({
+  id: item.id,
+  path: item.path,
+  externalUrl: item.externalUrl,
+  label: {
+    en: navTranslations.en[item.id],
+    fil: navTranslations.fil[item.id],
+  },
+}));
 
 export const uiText = {
   skipToContent: { en: 'Skip to main content', fil: 'Lumaktaw sa pangunahing nilalaman' },

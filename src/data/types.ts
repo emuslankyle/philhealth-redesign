@@ -88,6 +88,10 @@ export interface HomeSealItem {
 export interface BenefitPackage {
   id: string;
   iconKey: 'outpatient' | 'inpatient' | 'z-benefits' | 'sdg' | 'mental-health' | 'yakap';
+  imageSrc: string;
+  imageAlt: LocalizedText;
+  imageWidth: number;
+  imageHeight: number;
   title: LocalizedText;
   summary: LocalizedText;
   quickView: QuickViewContent;
@@ -108,6 +112,10 @@ export interface MemberCategory {
     | 'pwd'
     | 'solo-parent'
     | 'children';
+  imageSrc: string;
+  imageAlt: LocalizedText;
+  imageWidth: number;
+  imageHeight: number;
   title: LocalizedText;
   subtitle?: LocalizedText;
   summary: LocalizedText;

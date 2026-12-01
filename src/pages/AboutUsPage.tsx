@@ -1,5 +1,6 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { ActionRowButton, ActionRowStack } from '../components/ui/ActionRowButton';
+import { ExternalLinkIcon } from '../components/ui/Icons';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import {
@@ -64,30 +65,41 @@ export function AboutUsPage() {
               {t(aboutHistory.mariaContinuation)}
             </p>
 
-            {/* 3 Official Affiliation Seals (Native untouched) */}
+            {/* 3 Clickable Official Affiliation Seals */}
             <div className="pt-2">
               <h3 className="mb-3 text-sm font-bold text-[var(--color-ink-primary)]">
                 {lang === 'fil' ? 'Mga Kaanib na Samahan:' : 'Affiliation:'}
               </h3>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {affiliationSeals.map((seal) => (
-                  <div
+                  <a
                     key={seal.id}
-                    className="flex items-center gap-3 rounded-[14px] bg-[var(--color-canvas)] px-3.5 py-2.5 shadow-xs"
+                    href={seal.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={
+                      lang === 'fil'
+                        ? `${seal.shortName}: ${t(seal.fullName)} (magbubukas sa bagong tab)`
+                        : `${seal.shortName}: ${t(seal.fullName)} (opens in new tab)`
+                    }
+                    className="group pressable flex min-h-[44px] items-center gap-3 rounded-[14px] bg-[var(--color-canvas)] px-3.5 py-2.5 shadow-xs ring-1 ring-[var(--color-border-subtle)] transition-all hover:bg-[var(--color-brand-surface)] hover:shadow-sm hover:ring-[var(--color-brand-primary)]/40"
                   >
                     <img
                       src={seal.logoPath}
-                      alt={`${seal.shortName} - ${t(seal.fullName)}`}
+                      alt=""
                       width={seal.width}
                       height={seal.height}
                       loading="lazy"
                       className="h-[50px] w-[50px] shrink-0 rounded-[8px] bg-white object-contain"
                     />
-                    <div className="min-w-0">
-                      <p className="text-sm font-extrabold text-[var(--color-ink-primary)]">{seal.shortName}</p>
+                    <div className="min-w-0 flex-1">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[var(--color-ink-primary)] group-hover:text-[var(--color-brand-primary)]">
+                        <span>{seal.shortName}</span>
+                        <ExternalLinkIcon className="h-3.5 w-3.5 shrink-0 text-[var(--color-brand-primary)]" />
+                      </span>
                       <p className="text-xs leading-snug text-[var(--color-ink-secondary)]">{t(seal.fullName)}</p>
                     </div>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

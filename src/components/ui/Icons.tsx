@@ -265,3 +265,65 @@ export function DownloadIcon({ className = 'w-4 h-4' }: IconProps) {
     </svg>
   );
 }
+
+export function InstagramLogoIcon({ className = 'w-6 h-6' }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <defs>
+        <linearGradient id="ig-brand-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FD5949" />
+          <stop offset="45%" stopColor="#D6249F" />
+          <stop offset="100%" stopColor="#285AEB" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#ig-brand-grad)" />
+      <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#FFFFFF" strokeWidth="1.7" />
+      <circle cx="12" cy="12" r="3.1" fill="none" stroke="#FFFFFF" strokeWidth="1.7" />
+      <circle cx="16.2" cy="7.8" r="1.05" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+export function FacebookLogoIcon({ className = 'w-6 h-6' }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.5" fill="#1877F2" />
+      <path
+        d="M15.1 12.6 15.6 9.8H13V8c0-.8.4-1.5 1.6-1.5h1.2V4.1s-1.1-.2-2.1-.2c-2.2 0-3.6 1.3-3.6 3.7v2.2H7.6v2.8h2.5v6.9c.5.1 1 .1 1.5.1s1 0 1.5-.1v-6.9h2z"
+        fill="#FFFFFF"
+      />
+    </svg>
+  );
+}
+
+export function XLogoIcon({ className = 'w-6 h-6' }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+        fill="#0B1F17"
+      />
+    </svg>
+  );
+}
+
+export function TikTokLogoIcon({ className = 'w-6 h-6' }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M15.8 2c.5 2.2 2 3.8 4.2 4.1v3.1c-1.5 0-3-.4-4.2-1.2v5.7a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 2 2.6V2h3Z"
+        fill="#25F4EE"
+        transform="translate(-0.9, -0.7)"
+      />
+      <path
+        d="M15.8 2c.5 2.2 2 3.8 4.2 4.1v3.1c-1.5 0-3-.4-4.2-1.2v5.7a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 2 2.6V2h3Z"
+        fill="#FE2C55"
+        transform="translate(0.7, 0.6)"
+      />
+      <path
+        d="M15.8 2c.5 2.2 2 3.8 4.2 4.1v3.1c-1.5 0-3-.4-4.2-1.2v5.7a5.8 5.8 0 1 1-5-5.7v3.1a2.7 2.7 0 1 0 2 2.6V2h3Z"
+        fill="#0B1F17"
+      />
+    </svg>
+  );
+}

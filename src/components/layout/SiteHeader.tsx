@@ -137,28 +137,39 @@ export function SiteHeader() {
             <ul className="grid w-[756px] shrink-0 grid-cols-7 2xl:w-[812px]">
               {navTabs.map((tab) => (
                 <li key={tab.id} className="min-w-0">
-                  <NavLink
-                    to={tab.path}
-                    className={({ isActive }) =>
-                      `focus-on-dark relative flex h-[44px] w-full items-center justify-center rounded-full px-1 text-center text-[13px] font-semibold whitespace-nowrap transition-colors 2xl:text-[13.5px] ${
-                        isActive
-                          ? 'text-[var(--color-accent-gold)]'
-                          : 'text-white/90 hover:bg-white/10 hover:text-white'
-                      }`
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        <span className="whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
-                        {isActive ? (
-                          <span
-                            aria-hidden="true"
-                            className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[var(--color-accent-gold)]"
-                          />
-                        ) : null}
-                      </>
-                    )}
-                  </NavLink>
+                  {tab.externalUrl ? (
+                    <a
+                      href={tab.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="focus-on-dark relative flex h-[44px] w-full items-center justify-center rounded-full px-1 text-center text-[13px] font-semibold whitespace-nowrap text-white/90 transition-colors hover:bg-white/10 hover:text-white 2xl:text-[13.5px]"
+                    >
+                      <span className="whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                    </a>
+                  ) : (
+                    <NavLink
+                      to={tab.path}
+                      className={({ isActive }) =>
+                        `focus-on-dark relative flex h-[44px] w-full items-center justify-center rounded-full px-1 text-center text-[13px] font-semibold whitespace-nowrap transition-colors 2xl:text-[13.5px] ${
+                          isActive
+                            ? 'text-[var(--color-accent-gold)]'
+                            : 'text-white/90 hover:bg-white/10 hover:text-white'
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span className="whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                          {isActive ? (
+                            <span
+                              aria-hidden="true"
+                              className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-[var(--color-accent-gold)]"
+                            />
+                          ) : null}
+                        </>
+                      )}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>

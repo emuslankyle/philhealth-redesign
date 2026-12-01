@@ -105,19 +105,31 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
           <ul className="space-y-2">
             {navTabs.map((tab) => (
               <li key={tab.id}>
-                <NavLink
-                  to={tab.path}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    `flex h-[48px] w-full items-center rounded-[14px] px-4 text-base font-bold whitespace-nowrap transition-all ${
-                      isActive
-                        ? 'btn-emerald text-white'
-                        : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-brand-surface)]'
-                    }`
-                  }
-                >
-                  <span className="truncate whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
-                </NavLink>
+                {tab.externalUrl ? (
+                  <a
+                    href={tab.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    className="flex h-[48px] w-full items-center rounded-[14px] px-4 text-base font-bold whitespace-nowrap text-[var(--color-ink-primary)] transition-all hover:bg-[var(--color-brand-surface)]"
+                  >
+                    <span className="truncate whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                  </a>
+                ) : (
+                  <NavLink
+                    to={tab.path}
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                      `flex h-[48px] w-full items-center rounded-[14px] px-4 text-base font-bold whitespace-nowrap transition-all ${
+                        isActive
+                          ? 'btn-emerald text-white'
+                          : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-brand-surface)]'
+                      }`
+                    }
+                  >
+                    <span className="truncate whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                  </NavLink>
+                )}
               </li>
             ))}
           </ul>

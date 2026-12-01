@@ -4,6 +4,10 @@ export const benefitPackages: BenefitPackage[] = [
   {
     id: 'outpatient',
     iconKey: 'outpatient',
+    imageSrc: 'assets/benefits/outpatient.png',
+    imageAlt: { en: 'Outpatient Benefit Packages official PhilHealth illustration', fil: 'Opisyal na larawan ng Outpatient Benefit Packages' },
+    imageWidth: 634,
+    imageHeight: 436,
     title: {
       en: 'Outpatient Benefit Packages',
       fil: 'Mga Pakete ng Benepisyong Outpatient',
@@ -68,6 +72,10 @@ export const benefitPackages: BenefitPackage[] = [
   {
     id: 'inpatient',
     iconKey: 'inpatient',
+    imageSrc: 'assets/benefits/inpatient.png',
+    imageAlt: { en: 'Inpatient Benefit Packages official PhilHealth illustration', fil: 'Opisyal na larawan ng Inpatient Benefit Packages' },
+    imageWidth: 634,
+    imageHeight: 436,
     title: {
       en: 'Inpatient Benefit Packages',
       fil: 'Mga Pakete ng Benepisyong Inpatient',
@@ -132,6 +140,10 @@ export const benefitPackages: BenefitPackage[] = [
   {
     id: 'z-benefits',
     iconKey: 'z-benefits',
+    imageSrc: 'assets/benefits/z-benefits.png',
+    imageAlt: { en: 'Z Benefits Packages for Catastrophic Illnesses official PhilHealth illustration', fil: 'Opisyal na larawan ng Z Benefits Packages' },
+    imageWidth: 634,
+    imageHeight: 436,
     title: {
       en: 'Z Benefits Packages for Catastrophic Illnesses',
       fil: 'Z Benefits Packages para sa Malulubhang Karamdaman',
@@ -196,6 +208,10 @@ export const benefitPackages: BenefitPackage[] = [
   {
     id: 'sdg-benefits',
     iconKey: 'sdg',
+    imageSrc: 'assets/benefits/sdg.png',
+    imageAlt: { en: 'Sustainable Development Goal-Related Benefits official PhilHealth illustration', fil: 'Opisyal na larawan ng SDG-Related Benefits' },
+    imageWidth: 634,
+    imageHeight: 436,
     title: {
       en: 'Sustainable Development Goal-Related Benefits',
       fil: 'Mga Benepisyong Kaugnay ng Sustainable Development Goals',
@@ -260,6 +276,10 @@ export const benefitPackages: BenefitPackage[] = [
   {
     id: 'mental-health',
     iconKey: 'mental-health',
+    imageSrc: 'assets/benefits/mental-health.png',
+    imageAlt: { en: 'Outpatient Mental Health Services official PhilHealth illustration', fil: 'Opisyal na larawan ng Outpatient Mental Health Services' },
+    imageWidth: 634,
+    imageHeight: 436,
     title: {
       en: 'Outpatient Mental Health Services',
       fil: 'Mga Serbisyong Outpatient para sa Kalusugang Pangkaisipan',
@@ -324,6 +344,10 @@ export const benefitPackages: BenefitPackage[] = [
   {
     id: 'yakap',
     iconKey: 'yakap',
+    imageSrc: 'assets/benefits/yakap.png',
+    imageAlt: { en: 'Yaman ng Kalusugan Program (YAKAP) official PhilHealth illustration', fil: 'Opisyal na larawan ng PhilHealth YAKAP' },
+    imageWidth: 634,
+    imageHeight: 436,
     title: {
       en: 'Yaman ng Kalusugan Program (YAKAP)',
       fil: 'Yaman ng Kalusugan Program (YAKAP)',
