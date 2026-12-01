@@ -2,7 +2,7 @@ import { useEffect, useRef, type RefObject } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useFontScale } from '../../context/FontScaleContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { navTabs, uiText } from '../../data/i18n';
+import { navTabs, navTranslations, uiText } from '../../data/i18n';
 import type { FontScale } from '../../data/types';
 import { CloseIcon } from '../ui/Icons';
 
@@ -13,7 +13,7 @@ interface MobileMenuDrawerProps {
 }
 
 export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenuDrawerProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { scale, setScale } = useFontScale();
   const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -85,15 +85,17 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
         role="dialog"
         aria-modal="true"
         aria-label={t(uiText.menuButton)}
-        className="drawer-enter-right scroll-contain flex h-dvh w-full max-w-xs flex-col overflow-y-auto bg-[var(--color-surface)] p-5 pb-24 text-[var(--color-ink-primary)] shadow-[var(--shadow-modal)]"
+        className="drawer-enter-right scroll-contain flex h-dvh w-[300px] max-w-[85vw] flex-col overflow-y-auto bg-[var(--color-surface)] p-5 pb-24 text-[var(--color-ink-primary)] shadow-[var(--shadow-modal)]"
       >
-        <div className="flex items-center justify-between pb-3">
-          <span className="text-lg font-extrabold text-[var(--color-brand-pine)]">{t(uiText.menuButton)}</span>
+        <div className="flex h-[48px] shrink-0 items-center justify-between pb-2">
+          <span className="text-lg font-extrabold whitespace-nowrap text-[var(--color-brand-pine)]">
+            {t(uiText.menuButton)}
+          </span>
           <button
             type="button"
             onClick={onClose}
             aria-label={t(uiText.closeMenu)}
-            className="btn-surface inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full"
+            className="btn-surface inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full"
           >
             <CloseIcon />
           </button>
@@ -107,31 +109,33 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
                   to={tab.path}
                   onClick={onClose}
                   className={({ isActive }) =>
-                    `flex min-h-[48px] items-center rounded-[14px] px-4 py-2.5 text-base font-bold transition-all ${
+                    `flex h-[48px] w-full items-center rounded-[14px] px-4 text-base font-bold whitespace-nowrap transition-all ${
                       isActive
                         ? 'btn-emerald text-white'
                         : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-brand-surface)]'
                     }`
                   }
                 >
-                  {t(tab.label)}
+                  <span className="truncate whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="mt-6 pt-4">
-          <div className="flex items-center justify-between rounded-[16px] bg-[var(--color-canvas)] p-3">
-            <span className="text-sm font-bold text-[var(--color-ink-primary)]">{t(uiText.fontSizeLabel)}</span>
-            <div className="inline-flex gap-1">
+        <div className="mt-6 shrink-0 pt-4">
+          <div className="flex items-center justify-between gap-2 rounded-[16px] bg-[var(--color-canvas)] p-3">
+            <span className="text-sm font-bold whitespace-nowrap text-[var(--color-ink-primary)]">
+              {t(uiText.fontSizeLabel)}
+            </span>
+            <div className="inline-flex shrink-0 gap-1">
               {fontOptions.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setScale(opt.id)}
                   aria-pressed={scale === opt.id}
-                  className={`min-h-[44px] min-w-[44px] rounded-[10px] px-2 text-sm font-extrabold ${
+                  className={`h-[44px] w-[44px] shrink-0 rounded-[10px] text-sm font-extrabold ${
                     scale === opt.id ? 'btn-gold focus-on-gold' : 'btn-surface'
                   }`}
                 >

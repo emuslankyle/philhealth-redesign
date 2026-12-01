@@ -1,14 +1,19 @@
 import { Link } from 'react-router-dom';
-import { ChevronRightIcon } from '../components/ui/Icons';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { InfoCarousel } from '../components/ui/InfoCarousel';
 import { StartWizard } from '../components/ui/StartWizard';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
+import { uiText } from '../data/i18n';
 import { homeHero, homeInfoCards, homeShortcutPills } from '../data/home';
 
 export function HomePage() {
   const { lang, t } = useLanguage();
   const { openQuickView } = useSupport();
+
+  function scrollToWizard() {
+    document.getElementById('wizard-heading')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 
   return (
     <div>
@@ -25,15 +30,11 @@ export function HomePage() {
               {t(homeHero.subtitle)}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <button
-                type="button"
-                onClick={() => openQuickView(homeHero.quickView)}
-                className="btn-gold focus-on-gold inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 text-base font-extrabold"
-              >
-                <span>{lang === 'fil' ? 'Tuklasin ang YAKAP' : 'Explore YAKAP'}</span>
-                <ChevronRightIcon className="h-5 w-5" />
-              </button>
+            {/* Standalone Flat Action Row CTA (Hairline divider, full-width of column, zero capsule) */}
+            <div className="space-y-3 pt-1">
+              <ActionRowButton onClick={() => openQuickView(homeHero.quickView)} tone="on-dark">
+                {lang === 'fil' ? 'Tuklasin ang YAKAP' : 'Explore YAKAP'}
+              </ActionRowButton>
 
               <div className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white/95">
                 <Link
@@ -54,12 +55,13 @@ export function HomePage() {
                 <span aria-hidden="true" className="text-white/50">
                   •
                 </span>
-                <a
-                  href="#wizard-heading"
-                  className="focus-on-dark inline-flex min-h-[44px] items-center px-2 hover:text-[var(--color-accent-gold)] hover:underline"
+                <button
+                  type="button"
+                  onClick={scrollToWizard}
+                  className="focus-on-dark inline-flex min-h-[44px] items-center bg-transparent px-2 text-sm font-semibold text-white/95 hover:text-[var(--color-accent-gold)] hover:underline"
                 >
                   {lang === 'fil' ? 'Saan Magsisimula' : 'Where to Start'}
-                </a>
+                </button>
               </div>
             </div>
           </div>
@@ -80,7 +82,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Spacious Borderless Light Canvas Below the Fold */}
+      {/* Spacious Light Canvas Below the Fold */}
       <div className="mx-auto max-w-[1200px] space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <InfoCarousel />
 
@@ -91,9 +93,9 @@ export function HomePage() {
           {homeInfoCards.map((card) => (
             <article
               key={card.id}
-              className="card-elevated card-elevated-interactive flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
+              className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
-              <div className="space-y-3">
+              <div className="action-card__body space-y-3 p-6 sm:p-7">
                 <h2 className="text-xl font-extrabold leading-snug text-[var(--color-ink-primary)]">
                   {t(card.title)}
                 </h2>
@@ -101,36 +103,32 @@ export function HomePage() {
                   {t(card.summary)}
                 </p>
               </div>
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={() => openQuickView(card.quickView)}
-                  className="btn-emerald inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-bold"
-                >
-                  <span>{t(card.actionLabel)}</span>
-                  <ChevronRightIcon className="h-4 w-4" />
-                </button>
-              </div>
+              <ActionRowButton onClick={() => openQuickView(card.quickView)} tone="primary">
+                {t(card.actionLabel)}
+              </ActionRowButton>
             </article>
           ))}
         </section>
 
-        {/* 3 Direct Program Shortcuts (Tactile Pill Cards) */}
-        <section aria-label="Direct Program Shortcuts" className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {homeShortcutPills.map((pill) => (
-            <button
-              key={pill.id}
-              type="button"
-              onClick={() => openQuickView(pill.quickView)}
-              className="btn-surface flex min-h-[68px] flex-col items-center justify-center rounded-full px-6 py-3 text-center"
+        {/* 3 Direct Program Shortcuts (Cards with unified bottom Quick View action rows) */}
+        <section aria-label="Direct Program Shortcuts" className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {homeShortcutPills.map((item) => (
+            <article
+              key={item.id}
+              className="card-elevated card-elevated-interactive action-card rounded-[22px]"
             >
-              <span className="text-base font-extrabold text-[var(--color-ink-primary)]">{t(pill.title)}</span>
-              {pill.subtitle ? (
-                <span className="text-xs font-bold text-[var(--color-brand-primary)]">
-                  {t(pill.subtitle)}
-                </span>
-              ) : null}
-            </button>
+              <div className="action-card__body flex flex-col justify-center space-y-1.5 p-6 text-center">
+                <h2 className="text-lg font-extrabold text-[var(--color-ink-primary)]">{t(item.title)}</h2>
+                {item.subtitle ? (
+                  <p className="text-sm font-semibold text-[var(--color-ink-secondary)]">
+                    {t(item.subtitle)}
+                  </p>
+                ) : null}
+              </div>
+              <ActionRowButton onClick={() => openQuickView(item.quickView)} tone="primary">
+                {t(uiText.quickView)}
+              </ActionRowButton>
+            </article>
           ))}
         </section>
       </div>

@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ChevronLeftIcon } from '../components/ui/Icons';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
+import { uiText } from '../data/i18n';
 import { collectingBanks } from '../data/partners';
 
 export function CollectingPartnersPage() {
@@ -18,22 +18,20 @@ export function CollectingPartnersPage() {
         title={lang === 'fil' ? 'Mga Collecting Partner (Opisyal na Bangko)' : 'Collecting Partners'}
         subtitle={
           lang === 'fil'
-            ? 'Pindutin ang logo ng bangko upang makita ang eksaktong hakbang sa pagbabayad ng kontribusyon.'
-            : 'Select any official bank logo below to view step-by-step PhilHealth payment instructions.'
+            ? 'Pindutin ang "Tingnan ang Detalye" sa anumang bangko upang makita ang eksaktong hakbang sa pagbabayad ng kontribusyon.'
+            : 'Select Quick View on any accredited bank below to view step-by-step PhilHealth payment instructions.'
         }
         topAction={
-          <Link
-            to="/partners"
-            className="btn-dark-glass focus-on-dark inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm font-bold"
-          >
-            <ChevronLeftIcon className="h-4 w-4" />
-            <span>{lang === 'fil' ? 'Bumalik sa Mga Katuwang' : 'Back to Partners'}</span>
-          </Link>
+          <div className="max-w-xs">
+            <ActionRowButton to="/partners" tone="on-dark-muted">
+              {lang === 'fil' ? 'Bumalik sa Mga Katuwang' : 'Back to Partners'}
+            </ActionRowButton>
+          </div>
         }
       />
 
       <div className="mx-auto max-w-[1200px] space-y-12 px-4 py-10 sm:px-6 lg:px-8">
-        {/* LOCAL COLLECTIONS */}
+        {/* LOCAL COLLECTIONS (Square Bank Logo Cards) */}
         <section aria-labelledby="local-collections-heading" className="space-y-4">
           <div>
             <h2 id="local-collections-heading" className="text-xl font-extrabold text-[var(--color-ink-primary)] sm:text-2xl">
@@ -46,30 +44,33 @@ export function CollectingPartnersPage() {
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {localBanks.map((bank) => (
-              <button
+              <article
                 key={bank.id}
-                type="button"
-                onClick={() => openQuickView(bank.quickView)}
-                className="card-elevated card-elevated-interactive flex min-h-[200px] flex-col items-center justify-between rounded-[22px] p-6 text-center"
+                className="card-elevated card-elevated-interactive action-card min-h-[248px] rounded-[22px]"
               >
-                <div className="flex h-24 w-full items-center justify-center rounded-[14px] bg-white p-2">
-                  <img
-                    src={bank.logoPath}
-                    alt={bank.name}
-                    width={bank.logoWidth}
-                    height={bank.logoHeight}
-                    className="h-20 w-20 object-contain"
-                  />
+                <div className="action-card__body flex flex-col items-center justify-center p-5 text-center">
+                  <div className="flex h-24 w-full items-center justify-center rounded-[14px] bg-white p-2">
+                    <img
+                      src={bank.logoPath}
+                      alt={bank.name}
+                      width={bank.logoWidth}
+                      height={bank.logoHeight}
+                      className="h-20 w-20 object-contain"
+                    />
+                  </div>
+                  <div className="mt-3 space-y-1">
+                    <h3 className="text-base font-extrabold text-[var(--color-ink-primary)]">
+                      {bank.name}
+                    </h3>
+                    <p className="text-xs font-bold text-[var(--color-brand-primary)]">
+                      {t(bank.shortNote)}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-3 space-y-1">
-                  <span className="block text-base font-extrabold text-[var(--color-ink-primary)]">
-                    {bank.name}
-                  </span>
-                  <span className="block text-xs font-bold text-[var(--color-brand-primary)]">
-                    {t(bank.shortNote)}
-                  </span>
-                </div>
-              </button>
+                <ActionRowButton onClick={() => openQuickView(bank.quickView)} tone="primary">
+                  {t(uiText.quickView)}
+                </ActionRowButton>
+              </article>
             ))}
           </div>
         </section>
@@ -89,30 +90,33 @@ export function CollectingPartnersPage() {
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
             {overseasBanks.map((bank) => (
-              <button
+              <article
                 key={bank.id}
-                type="button"
-                onClick={() => openQuickView(bank.quickView)}
-                className="card-elevated card-elevated-interactive flex min-h-[200px] flex-col items-center justify-between rounded-[22px] p-6 text-center"
+                className="card-elevated card-elevated-interactive action-card min-h-[248px] rounded-[22px]"
               >
-                <div className="flex h-24 w-full items-center justify-center rounded-[14px] bg-white p-2">
-                  <img
-                    src={bank.logoPath}
-                    alt={bank.name}
-                    width={bank.logoWidth}
-                    height={bank.logoHeight}
-                    className="h-20 w-20 object-contain"
-                  />
+                <div className="action-card__body flex flex-col items-center justify-center p-5 text-center">
+                  <div className="flex h-24 w-full items-center justify-center rounded-[14px] bg-white p-2">
+                    <img
+                      src={bank.logoPath}
+                      alt={bank.name}
+                      width={bank.logoWidth}
+                      height={bank.logoHeight}
+                      className="h-20 w-20 object-contain"
+                    />
+                  </div>
+                  <div className="mt-3 space-y-1">
+                    <h3 className="text-base font-extrabold text-[var(--color-ink-primary)]">
+                      {bank.name}
+                    </h3>
+                    <p className="text-xs font-bold text-[var(--color-brand-primary)]">
+                      {t(bank.shortNote)}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-3 space-y-1">
-                  <span className="block text-base font-extrabold text-[var(--color-ink-primary)]">
-                    {bank.name}
-                  </span>
-                  <span className="block text-xs font-bold text-[var(--color-brand-primary)]">
-                    {t(bank.shortNote)}
-                  </span>
-                </div>
-              </button>
+                <ActionRowButton onClick={() => openQuickView(bank.quickView)} tone="primary">
+                  {t(uiText.quickView)}
+                </ActionRowButton>
+              </article>
             ))}
           </div>
         </section>

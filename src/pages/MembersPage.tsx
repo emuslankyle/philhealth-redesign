@@ -1,5 +1,5 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ChevronRightIcon } from '../components/ui/Icons';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import { uiText } from '../data/i18n';
@@ -33,9 +33,9 @@ export function MembersPage() {
             {direct.map((cat) => (
               <article
                 key={cat.id}
-                className="card-elevated card-elevated-interactive flex flex-col justify-between overflow-hidden rounded-[22px] p-6"
+                className="card-elevated card-elevated-interactive action-card rounded-[22px]"
               >
-                <div className="space-y-2.5">
+                <div className="action-card__body space-y-2.5 p-6">
                   <h3 className="text-base font-extrabold leading-snug text-[var(--color-ink-primary)]">
                     {t(cat.title)}
                   </h3>
@@ -43,22 +43,15 @@ export function MembersPage() {
                     {t(cat.summary)}
                   </p>
                 </div>
-                <div className="mt-6">
-                  <button
-                    type="button"
-                    onClick={() => openQuickView(cat.quickView)}
-                    className="btn-surface inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold"
-                  >
-                    <span>{t(uiText.quickView)}</span>
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </button>
-                </div>
+                <ActionRowButton onClick={() => openQuickView(cat.quickView)} tone="secondary">
+                  {t(uiText.quickView)}
+                </ActionRowButton>
               </article>
             ))}
           </div>
         </section>
 
-        {/* Indirect Contributors (6 cards, Senior Citizens spotlighted with soft warm shadow & gold button) */}
+        {/* Indirect Contributors (6 cards, Senior Citizens spotlighted with soft warm surface & accent bottom row) */}
         <section aria-labelledby="indirect-heading" className="space-y-5">
           <h2 id="indirect-heading" className="text-xl font-extrabold text-[var(--color-ink-primary)] sm:text-2xl">
             {lang === 'fil' ? 'Mga Indirect Contributor' : 'Indirect Contributors'}
@@ -67,13 +60,13 @@ export function MembersPage() {
             {indirect.map((cat) => (
               <article
                 key={cat.id}
-                className={`card-elevated card-elevated-interactive flex flex-col justify-between overflow-hidden rounded-[22px] p-6 ${
+                className={`card-elevated card-elevated-interactive action-card rounded-[22px] ${
                   cat.highlighted ? 'bg-[#FFFDF2] shadow-[0_10px_32px_rgba(248,226,27,0.22),0_2px_6px_rgba(0,41,28,0.08)]' : ''
                 }`}
               >
-                <div className="space-y-2.5">
+                <div className="action-card__body space-y-2.5 p-6">
                   {cat.highlighted && cat.highlightBadge ? (
-                    <span className="inline-block rounded-full bg-[var(--color-accent-gold)] px-3 py-1 text-xs font-extrabold text-[var(--color-ink-primary)] shadow-xs">
+                    <span className="inline-block rounded-[8px] bg-[var(--color-accent-gold)] px-3 py-1 text-xs font-extrabold text-[var(--color-ink-primary)] shadow-xs">
                       {t(cat.highlightBadge)}
                     </span>
                   ) : null}
@@ -84,18 +77,12 @@ export function MembersPage() {
                     {t(cat.summary)}
                   </p>
                 </div>
-                <div className="mt-6">
-                  <button
-                    type="button"
-                    onClick={() => openQuickView(cat.quickView)}
-                    className={`inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-extrabold ${
-                      cat.highlighted ? 'btn-gold focus-on-gold' : 'btn-surface'
-                    }`}
-                  >
-                    <span>{t(uiText.quickView)}</span>
-                    <ChevronRightIcon className="h-4 w-4" />
-                  </button>
-                </div>
+                <ActionRowButton
+                  onClick={() => openQuickView(cat.quickView)}
+                  tone={cat.highlighted ? 'accent' : 'secondary'}
+                >
+                  {t(uiText.quickView)}
+                </ActionRowButton>
               </article>
             ))}
           </div>

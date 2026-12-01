@@ -2,7 +2,8 @@ import { useEffect, useId, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSupport } from '../../context/SupportContext';
 import { uiText } from '../../data/i18n';
-import { CloseIcon, ExternalLinkIcon } from './Icons';
+import { ActionRowButton, ActionRowGroup } from './ActionRowButton';
+import { CloseIcon } from './Icons';
 
 export function QuickViewModal() {
   const { activeQuickView, closeQuickView } = useSupport();
@@ -74,10 +75,10 @@ export function QuickViewModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="modal-enter flex max-h-[88dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[24px] bg-[var(--color-surface)] shadow-[var(--shadow-modal)]"
+        className="modal-enter action-card max-h-[88dvh] w-full max-w-2xl rounded-[24px] bg-[var(--color-surface)] shadow-[var(--shadow-modal)]"
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 bg-[var(--color-nav-pine)] px-5 py-4 text-white sm:px-6">
+        <div className="flex shrink-0 items-start justify-between gap-4 bg-[var(--color-nav-pine)] px-5 py-4 text-white sm:px-6">
           <div>
             {activeQuickView.subtitle ? (
               <p className="mb-1 text-sm font-semibold text-[var(--color-accent-gold)]">
@@ -92,14 +93,14 @@ export function QuickViewModal() {
             type="button"
             onClick={closeQuickView}
             aria-label={t(uiText.closeModal)}
-            className="btn-dark-glass focus-on-dark inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full"
+            className="btn-dark-glass focus-on-dark inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full"
           >
             <CloseIcon />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="scroll-contain flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
+        <div className="scroll-contain action-card__body space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
           <p className="text-base leading-relaxed text-[var(--color-ink-primary)]">
             {t(activeQuickView.summary)}
           </p>
@@ -127,27 +128,21 @@ export function QuickViewModal() {
           ))}
         </div>
 
-        {/* Action Footer */}
-        <div className="flex flex-wrap items-center justify-end gap-3 bg-[var(--color-canvas)] px-5 py-4 sm:px-6">
-          {activeQuickView.officialUrl ? (
-            <a
-              href={activeQuickView.officialUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-emerald inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-base font-bold"
-            >
-              <span>{t(activeQuickView.officialLabel ?? uiText.openOfficialSite)}</span>
-              <ExternalLinkIcon />
-            </a>
-          ) : null}
-          <button
-            type="button"
-            onClick={closeQuickView}
-            className="btn-surface inline-flex min-h-[44px] items-center justify-center rounded-full px-6 py-2.5 text-base font-bold"
-          >
+        {/* Flush Bottom Action Row (Full width for 1 action, 50/50 split with vertical hairline for 2 actions) */}
+        {activeQuickView.officialUrl ? (
+          <ActionRowGroup>
+            <ActionRowButton onClick={closeQuickView} tone="secondary">
+              {t(uiText.closeModal)}
+            </ActionRowButton>
+            <ActionRowButton href={activeQuickView.officialUrl} external tone="primary">
+              {t(activeQuickView.officialLabel ?? uiText.openOfficialSite)}
+            </ActionRowButton>
+          </ActionRowGroup>
+        ) : (
+          <ActionRowButton onClick={closeQuickView} tone="secondary">
             {t(uiText.closeModal)}
-          </button>
-        </div>
+          </ActionRowButton>
+        )}
       </div>
     </div>
   );

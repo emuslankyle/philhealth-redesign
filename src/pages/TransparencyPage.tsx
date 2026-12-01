@@ -1,5 +1,5 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ExternalLinkIcon } from '../components/ui/Icons';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { StatusNotice } from '../components/ui/StatusNotice';
 import { useLanguage } from '../context/LanguageContext';
 import { transparencyIntro, transparencyItems } from '../data/transparency';
@@ -30,25 +30,17 @@ export function TransparencyPage() {
           {transparencyItems.map((item) => (
             <article
               key={item.id}
-              className="card-elevated card-elevated-interactive flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
+              className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
-              <div className="space-y-2">
+              <div className="action-card__body space-y-2 p-6 sm:p-7">
                 <h2 className="text-lg font-extrabold text-[var(--color-ink-primary)]">{t(item.title)}</h2>
                 <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
                   {t(item.summary)}
                 </p>
               </div>
-              <div className="mt-6">
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-emerald inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2 text-sm font-bold"
-                >
-                  <span>{lang === 'fil' ? 'Buksan sa philhealth.gov.ph' : 'Open on philhealth.gov.ph'}</span>
-                  <ExternalLinkIcon />
-                </a>
-              </div>
+              <ActionRowButton href={item.url} external tone="primary">
+                {lang === 'fil' ? 'Buksan sa philhealth.gov.ph' : 'Open on philhealth.gov.ph'}
+              </ActionRowButton>
             </article>
           ))}
         </section>

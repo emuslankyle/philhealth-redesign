@@ -16,10 +16,10 @@ export interface ChatReply {
 }
 
 export const starterPrompts: LocalizedText[] = [
-  { en: 'How do Senior Citizens 60+ register?', fil: 'Paano magparehistro ang Senior Citizen 60+?' },
+  { en: 'Senior Citizen 60+ registration', fil: 'Pagparehistro ng Senior 60+' },
   { en: 'What does YAKAP cover?', fil: 'Ano ang sakop ng YAKAP?' },
-  { en: 'Where can I pay at a bank?', fil: 'Saang bangko puwedeng magbayad?' },
-  { en: 'Which form do I need (PMRF / CF-1)?', fil: 'Anong form ang kailangan (PMRF / CF-1)?' },
+  { en: 'Bank & OFW payment channels', fil: 'Mga bangko para magbayad' },
+  { en: 'Forms guide (PMRF / CF-1)', fil: 'Gabay sa form (PMRF / CF-1)' },
   { en: 'Hospital & dialysis benefits', fil: 'Benepisyo sa ospital at dialysis' },
 ];
 

@@ -1,5 +1,5 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ChevronRightIcon } from '../components/ui/Icons';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import { benefitPackages } from '../data/benefits';
@@ -25,9 +25,9 @@ export function BenefitsPage() {
           {benefitPackages.map((pkg) => (
             <article
               key={pkg.id}
-              className="card-elevated card-elevated-interactive flex flex-col justify-between overflow-hidden rounded-[24px] p-6 sm:p-7"
+              className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
-              <div className="space-y-3">
+              <div className="action-card__body space-y-3 p-6 sm:p-7">
                 <h2 className="text-lg font-extrabold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
                   {t(pkg.title)}
                 </h2>
@@ -35,16 +35,9 @@ export function BenefitsPage() {
                   {t(pkg.summary)}
                 </p>
               </div>
-              <div className="mt-6">
-                <button
-                  type="button"
-                  onClick={() => openQuickView(pkg.quickView)}
-                  className="btn-emerald inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-base font-bold"
-                >
-                  <span>{t(uiText.quickView)}</span>
-                  <ChevronRightIcon className="h-5 w-5" />
-                </button>
-              </div>
+              <ActionRowButton onClick={() => openQuickView(pkg.quickView)} tone="primary">
+                {t(uiText.quickView)}
+              </ActionRowButton>
             </article>
           ))}
         </section>

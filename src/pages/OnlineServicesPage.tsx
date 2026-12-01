@@ -1,6 +1,6 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import {
-  ChevronRightIcon,
   DocumentIcon,
   MobileDeviceIcon,
   MonitorIcon,
@@ -62,9 +62,9 @@ export function OnlineServicesPage() {
                 {items.map((svc) => (
                   <article
                     key={svc.id}
-                    className="card-elevated card-elevated-interactive flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
+                    className="card-elevated card-elevated-interactive action-card rounded-[24px]"
                   >
-                    <div className="space-y-3">
+                    <div className="action-card__body space-y-3 p-6 sm:p-7">
                       <div className="flex items-center gap-4">
                         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[16px] bg-[var(--color-brand-surface)] shadow-xs">
                           <ServiceIcon iconKey={svc.iconKey} />
@@ -78,16 +78,9 @@ export function OnlineServicesPage() {
                       </p>
                     </div>
 
-                    <div className="mt-6">
-                      <button
-                        type="button"
-                        onClick={() => openQuickView(svc.quickView)}
-                        className="btn-emerald inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold"
-                      >
-                        <span>{t(uiText.openPortalGuide)}</span>
-                        <ChevronRightIcon className="h-4 w-4" />
-                      </button>
-                    </div>
+                    <ActionRowButton onClick={() => openQuickView(svc.quickView)} tone="primary">
+                      {t(uiText.openPortalGuide)}
+                    </ActionRowButton>
                   </article>
                 ))}
               </div>

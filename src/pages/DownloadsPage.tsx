@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ChevronRightIcon, ExternalLinkIcon } from '../components/ui/Icons';
+import { ActionRowButton, ActionRowGroup } from '../components/ui/ActionRowButton';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import { downloadForms } from '../data/downloads';
@@ -35,35 +35,55 @@ export function DownloadsPage() {
       />
 
       <div className="mx-auto max-w-[1200px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-        {/* Filter Bar */}
-        <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter forms by category">
+        {/* Clean Underline Tab Headers (Tab headers keep their distinct design) */}
+        <div
+          className="flex flex-wrap gap-1 border-b border-[var(--color-border-subtle)]"
+          role="tablist"
+          aria-label="Filter forms by category"
+        >
           {filters.map((f) => {
             const active = filter === f.id;
             return (
               <button
                 key={f.id}
                 type="button"
+                role="tab"
+                id={`tab-${f.id}`}
+                aria-selected={active}
+                aria-controls="downloads-tabpanel"
                 onClick={() => setFilter(f.id)}
-                aria-pressed={active}
-                className={`min-h-[44px] rounded-full px-5 py-2 text-sm font-bold ${
-                  active ? 'btn-gold focus-on-gold' : 'btn-surface'
+                className={`relative min-h-[48px] px-5 py-2.5 text-sm font-bold whitespace-nowrap transition-colors ${
+                  active
+                    ? 'text-[var(--color-brand-primary)]'
+                    : 'text-[var(--color-ink-secondary)] hover:text-[var(--color-ink-primary)]'
                 }`}
               >
-                {t(f.label)}
+                <span>{t(f.label)}</span>
+                {active ? (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--color-brand-primary)]"
+                  />
+                ) : null}
               </button>
             );
           })}
         </div>
 
-        {/* Forms Grid */}
-        <section aria-label="Official Forms" className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* Tab Panel Forms Grid (2-half split action row at bottom of each card) */}
+        <section
+          id="downloads-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`tab-${filter}`}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        >
           {visibleForms.map((form) => (
             <article
               key={form.id}
-              className="card-elevated card-elevated-interactive flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
+              className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
-              <div className="space-y-2.5">
-                <span className="inline-block rounded-full bg-[var(--color-brand-surface)] px-3 py-1 text-xs font-extrabold text-[var(--color-brand-pine)]">
+              <div className="action-card__body space-y-2.5 p-6 sm:p-7">
+                <span className="inline-block rounded-[8px] bg-[var(--color-brand-surface)] px-3 py-1 text-xs font-extrabold text-[var(--color-brand-pine)]">
                   {form.code}
                 </span>
                 <h2 className="text-lg font-extrabold leading-snug text-[var(--color-ink-primary)] sm:text-xl">
@@ -74,26 +94,14 @@ export function DownloadsPage() {
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => openQuickView(form.quickView)}
-                  className="btn-emerald inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-5 py-2 text-sm font-bold"
-                >
-                  <span>{t(uiText.quickView)}</span>
-                  <ChevronRightIcon className="h-4 w-4" />
-                </button>
-
-                <a
-                  href={form.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-surface inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-5 py-2 text-sm font-bold"
-                >
-                  <span>{lang === 'fil' ? 'Opisyal na PDF' : 'Official PDF'}</span>
-                  <ExternalLinkIcon />
-                </a>
-              </div>
+              <ActionRowGroup>
+                <ActionRowButton onClick={() => openQuickView(form.quickView)} tone="primary">
+                  {t(uiText.quickView)}
+                </ActionRowButton>
+                <ActionRowButton href={form.pdfUrl} external tone="secondary">
+                  {lang === 'fil' ? 'Opisyal na PDF' : 'Official PDF'}
+                </ActionRowButton>
+              </ActionRowGroup>
             </article>
           ))}
         </section>

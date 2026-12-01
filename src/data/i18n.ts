@@ -1,14 +1,59 @@
-import type { LocalizedText } from './types';
+import type { Language, LocalizedText } from './types';
 
-export const navTabs: Array<{ id: string; path: string; label: LocalizedText }> = [
-  { id: 'about', path: '/about', label: { en: 'About Us', fil: 'Tungkol sa Amin' } },
-  { id: 'benefits', path: '/benefits', label: { en: 'Benefits', fil: 'Mga Benepisyo' } },
-  { id: 'members', path: '/members', label: { en: 'Members', fil: 'Mga Miyembro' } },
-  { id: 'partners', path: '/partners', label: { en: 'Partners', fil: 'Mga Katuwang' } },
-  { id: 'online-services', path: '/online-services', label: { en: 'Online Services', fil: 'Serbisyong Online' } },
-  { id: 'downloads', path: '/downloads', label: { en: 'Downloads', fil: 'Mga Dokumento' } },
-  { id: 'transparency', path: '/transparency', label: { en: 'Transparency', fil: 'Transparensiya' } },
+export type NavTabId =
+  | 'about'
+  | 'benefits'
+  | 'members'
+  | 'partners'
+  | 'online-services'
+  | 'downloads'
+  | 'transparency';
+
+/**
+ * Single centralized navigation dictionary so English and Filipino labels
+ * can be compared and tuned side-by-side without changing navbar width.
+ */
+export const navTranslations: Record<Language, Record<NavTabId, string>> = {
+  en: {
+    about: 'About Us',
+    benefits: 'Benefits',
+    members: 'Members',
+    partners: 'Partners',
+    'online-services': 'Online Services',
+    downloads: 'Downloads',
+    transparency: 'Transparency',
+  },
+  fil: {
+    about: 'Ukol sa Amin',
+    benefits: 'Benepisyo',
+    members: 'Miyembro',
+    partners: 'Katuwang',
+    'online-services': 'E-Serbisyo',
+    downloads: 'Mga Form',
+    transparency: 'Transparensiya',
+  },
+};
+
+const navTabOrder: Array<{ id: NavTabId; path: string }> = [
+  { id: 'about', path: '/about' },
+  { id: 'benefits', path: '/benefits' },
+  { id: 'members', path: '/members' },
+  { id: 'partners', path: '/partners' },
+  { id: 'online-services', path: '/online-services' },
+  { id: 'downloads', path: '/downloads' },
+  { id: 'transparency', path: '/transparency' },
 ];
+
+export const navTabs: Array<{ id: NavTabId; path: string; label: LocalizedText }> = navTabOrder.map(
+  (item) => ({
+    id: item.id,
+    path: item.path,
+    label: {
+      en: navTranslations.en[item.id],
+      fil: navTranslations.fil[item.id],
+    },
+  }),
+);
 
 export const uiText = {
   skipToContent: { en: 'Skip to main content', fil: 'Lumaktaw sa pangunahing nilalaman' },
@@ -16,13 +61,17 @@ export const uiText = {
     en: 'REPUBLIC OF THE PHILIPPINES | Philippine Health Insurance Corporation',
     fil: 'REPUBLIKA NG PILIPINAS | Philippine Health Insurance Corporation',
   },
+  langEnglishLabel: 'English',
+  langEnglishAccessible: 'English (US)',
+  langFilipinoLabel: 'Filipino',
+  langFilipinoAccessible: 'Filipino',
   fontSizeLabel: { en: 'Text Size:', fil: 'Laki ng Teksto:' },
   fontCompactLabel: { en: 'Smaller text', fil: 'Mas maliit na teksto' },
   fontDefaultLabel: { en: 'Standard senior text', fil: 'Karaniwang teksto' },
   fontLargeLabel: { en: 'Larger text for easier reading', fil: 'Mas malaking teksto' },
   homeLogoAria: { en: 'PhilHealth Home Page', fil: 'Pangunahing Pahina ng PhilHealth' },
   searchLabel: { en: 'Search PhilHealth services, benefits, forms, or banks', fil: 'Maghanap ng serbisyo, benepisyo, pormularyo, o bangko' },
-  searchPlaceholder: { en: 'Search', fil: 'Maghanap...' },
+  searchPlaceholder: { en: 'Search', fil: 'Hanapin' },
   searchClear: { en: 'Clear search', fil: 'Burahin ang paghahanap' },
   searchEmptyPrompt: {
     en: 'Try YAKAP, Senior Citizen, PMRF, or LandBank.',
@@ -35,13 +84,18 @@ export const uiText = {
   menuButton: { en: 'Menu', fil: 'Menu' },
   closeMenu: { en: 'Close menu', fil: 'Isara ang menu' },
   quickView: { en: 'Quick View', fil: 'Tingnan ang Detalye' },
+  selectOption: { en: 'Select Option', fil: 'Piliin Ito' },
   closeModal: { en: 'Close', fil: 'Isara' },
   openOfficialSite: { en: 'Open on philhealth.gov.ph', fil: 'Buksan sa philhealth.gov.ph' },
   openPortalGuide: { en: 'Open Portal Guide', fil: 'Buksan ang Gabay' },
-  askHenryPillTitle: { en: 'Chat with Henry', fil: 'Magtanong kay Henry' },
-  askHenryPillSubtitle: { en: 'Ask Henry 24/7 Assistant', fil: 'Ask Henry 24/7 Katulong' },
-  askHenryMinimize: { en: 'Minimize support bar', fil: 'Itago muna ang tulong' },
-  askHenryRestore: { en: 'Chat with Henry', fil: 'Magtanong kay Henry' },
+  askHenryOpenAria: {
+    en: 'Open Ask Henry 24/7 PhilHealth Chatbot',
+    fil: 'Buksan ang Ask Henry 24/7 PhilHealth Chatbot',
+  },
+  askHenryCloseAria: {
+    en: 'Close Ask Henry 24/7 PhilHealth Chatbot',
+    fil: 'Isara ang Ask Henry 24/7 PhilHealth Chatbot',
+  },
   askHenryDrawerTitle: { en: 'Ask Henry', fil: 'Ask Henry' },
   askHenryDrawerSubtitle: { en: '24/7 PhilHealth Virtual Assistant', fil: '24/7 Gabay sa PhilHealth' },
   chatTabLabel: { en: 'Chat', fil: 'Chat' },
@@ -53,7 +107,7 @@ export const uiText = {
   chatSendLabel: { en: 'Send message', fil: 'Ipadala ang mensahe' },
   callHotlineNow: { en: 'Call 24/7 Hotline: (02) 866-225-88', fil: 'Tumawag sa 24/7 Hotline: (02) 866-225-88' },
   mobileHotlinesTitle: { en: '24/7 Mobile Hotlines (Call and Text)', fil: '24/7 Mobile Hotlines (Tawag at Text)' },
-  copyNumber: { en: 'Copy', fil: 'Kopyahin' },
+  copyNumber: { en: 'Copy Number', fil: 'Kopyahin' },
   copiedNumber: { en: 'Copied', fil: 'Nakopya' },
   callbackTitle: { en: 'Request a Callback (8:00 AM to 8:00 PM Daily)', fil: 'Humiling ng Callback (8:00 AM hanggang 8:00 PM Araw-araw)' },
   callbackNote: {

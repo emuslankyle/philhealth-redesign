@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { contactDetails } from '../../data/aboutUs';
-import { navTabs, uiText } from '../../data/i18n';
+import { navTabs, navTranslations, uiText } from '../../data/i18n';
+import { ActionRowButton } from '../ui/ActionRowButton';
 
 export function SiteFooter() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   const socialLinks = [
     { label: 'Instagram', href: 'https://www.instagram.com/philhealthofficial/' },
@@ -43,14 +44,14 @@ export function SiteFooter() {
                     to={tab.path}
                     className="inline-flex min-h-[44px] items-center font-semibold text-[var(--color-brand-primary)] hover:underline"
                   >
-                    {t(tab.label)}
+                    {navTranslations[lang][tab.id]}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* 24/7 Action Center & Social Media */}
+          {/* 24/7 Action Center & Official Social Media */}
           <div className="space-y-4 md:col-span-4">
             <h2 className="text-base font-bold text-[var(--color-ink-primary)]">
               {t(uiText.footerContactHeading)}
@@ -74,17 +75,17 @@ export function SiteFooter() {
               <p className="mb-2 text-sm font-bold text-[var(--color-ink-primary)]">
                 {t(uiText.footerSocialHeading)}
               </p>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="card-elevated grid grid-cols-2 overflow-hidden rounded-[16px]">
                 {socialLinks.map((soc) => (
-                  <a
+                  <ActionRowButton
                     key={soc.label}
                     href={soc.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-surface inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-bold"
+                    external
+                    tone="secondary"
+                    className="[&:nth-child(-n+2)]:border-t-0 [&:nth-child(2n)]:border-l [&:nth-child(2n)]:border-l-[var(--color-border-subtle)]"
                   >
                     {soc.label}
-                  </a>
+                  </ActionRowButton>
                 ))}
               </div>
             </div>
@@ -92,8 +93,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Sleek Deep Pine Bottom Strip (Zero harsh colored border lines) */}
-      <div className="bg-[var(--color-nav-pine)] pb-20 text-white md:pb-4">
+      {/* Sleek Deep Pine Bottom Strip */}
+      <div className="bg-[var(--color-nav-pine)] pb-24 text-white md:pb-5">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-3 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <div className="inline-flex items-center gap-2 rounded-[10px] bg-white px-2.5 py-1 shadow-sm">
             <img

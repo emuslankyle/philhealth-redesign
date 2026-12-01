@@ -104,7 +104,9 @@ export function GlobalSearch({ idPrefix = 'desktop' }: { idPrefix?: string }) {
           onKeyDown={handleKeyDown}
           placeholder={t(uiText.searchPlaceholder)}
           enterKeyHint="search"
-          className="min-h-[38px] min-w-0 flex-1 rounded-full bg-white py-1.5 pl-4 pr-9 text-base font-semibold text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-primary)]/75 focus:outline-none"
+          className={`min-h-[38px] min-w-0 flex-1 rounded-full bg-white py-1.5 pl-4 text-base font-semibold text-[var(--color-ink-primary)] placeholder:text-[var(--color-ink-primary)]/75 focus:outline-none ${
+            query.length > 0 ? 'pr-9' : 'pr-3'
+          }`}
         />
 
         {query.length > 0 ? (

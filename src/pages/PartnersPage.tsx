@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ChevronRightIcon } from '../components/ui/Icons';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import { partnerGroups } from '../data/partners';
@@ -25,34 +24,23 @@ export function PartnersPage() {
           {partnerGroups.map((group) => (
             <article
               key={group.id}
-              className="card-elevated card-elevated-interactive flex flex-col justify-between rounded-[24px] p-6 sm:p-7"
+              className="card-elevated card-elevated-interactive action-card rounded-[24px]"
             >
-              <div className="space-y-3">
+              <div className="action-card__body space-y-3 p-6 sm:p-7">
                 <h2 className="text-xl font-extrabold text-[var(--color-ink-primary)]">{t(group.title)}</h2>
                 <p className="text-base leading-relaxed text-[var(--color-ink-secondary)]">
                   {t(group.summary)}
                 </p>
               </div>
-              <div className="mt-6">
-                {group.routeTo ? (
-                  <Link
-                    to={group.routeTo}
-                    className="btn-emerald inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 text-base font-bold"
-                  >
-                    <span>{t(group.actionLabel)}</span>
-                    <ChevronRightIcon className="h-5 w-5" />
-                  </Link>
-                ) : group.quickView ? (
-                  <button
-                    type="button"
-                    onClick={() => openQuickView(group.quickView!)}
-                    className="btn-surface inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 py-2.5 text-base font-bold"
-                  >
-                    <span>{t(group.actionLabel)}</span>
-                    <ChevronRightIcon className="h-5 w-5" />
-                  </button>
-                ) : null}
-              </div>
+              {group.routeTo ? (
+                <ActionRowButton to={group.routeTo} tone="primary">
+                  {t(group.actionLabel)}
+                </ActionRowButton>
+              ) : group.quickView ? (
+                <ActionRowButton onClick={() => openQuickView(group.quickView!)} tone="secondary">
+                  {t(group.actionLabel)}
+                </ActionRowButton>
+              ) : null}
             </article>
           ))}
         </section>

@@ -388,6 +388,8 @@ export const homeInfoCards: HomeInfoCard[] = [
           ],
         },
       ],
+      officialUrl: 'https://www.philhealth.gov.ph/members/',
+      officialLabel: { en: 'View Members Guide on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
     },
   },
   {

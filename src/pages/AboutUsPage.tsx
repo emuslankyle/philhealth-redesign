@@ -1,5 +1,5 @@
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
-import { ChevronRightIcon } from '../components/ui/Icons';
+import { ActionRowButton, ActionRowStack } from '../components/ui/ActionRowButton';
 import { useLanguage } from '../context/LanguageContext';
 import { useSupport } from '../context/SupportContext';
 import {
@@ -12,6 +12,11 @@ import {
   publicationCards,
 } from '../data/aboutUs';
 import { uiText } from '../data/i18n';
+
+function toTelHref(localNumber: string): string {
+  const digits = localNumber.replace(/\D/g, '');
+  return digits.startsWith('0') ? `tel:+63${digits.slice(1)}` : `tel:+63${digits}`;
+}
 
 export function AboutUsPage() {
   const { lang, t } = useLanguage();
@@ -78,23 +83,25 @@ export function AboutUsPage() {
           </div>
         </section>
 
-        {/* 7 Clickable Agency Info Pills */}
-        <section aria-label="Agency Information" className="flex flex-wrap justify-center gap-3">
-          {agencyInfoPills.map((pill) => (
-            <button
-              key={pill.id}
-              type="button"
-              onClick={() => openQuickView(pill.quickView)}
-              className="btn-surface inline-flex min-h-[48px] items-center rounded-full px-5 py-2.5 text-sm font-bold"
-            >
-              {t(pill.title)}
-            </button>
-          ))}
+        {/* 7 Agency Info Sections (Unified Flat Action Rows in Multi-Column Card) */}
+        <section aria-label="Agency Information" className="card-elevated overflow-hidden rounded-[24px]">
+          <div className="px-6 py-4">
+            <h2 className="text-lg font-extrabold text-[var(--color-ink-primary)]">
+              {lang === 'fil' ? 'Impormasyon ng Ahensya' : 'Agency Information'}
+            </h2>
+          </div>
+          <ActionRowStack>
+            {agencyInfoPills.map((pill) => (
+              <ActionRowButton key={pill.id} onClick={() => openQuickView(pill.quickView)} tone="secondary">
+                {t(pill.title)}
+              </ActionRowButton>
+            ))}
+          </ActionRowStack>
         </section>
 
         {/* Hotlines + Pasig Address + Email/Social */}
-        <section className="card-elevated grid grid-cols-1 gap-6 rounded-[24px] p-6 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
+        <section className="card-elevated grid grid-cols-1 overflow-hidden rounded-[24px] lg:grid-cols-12">
+          <div className="space-y-4 p-6 lg:col-span-7">
             <div>
               <h2 className="tabular-nums text-xl font-extrabold text-[var(--color-ink-primary)]">
                 {lang === 'fil' ? 'Bagong Hotline:' : 'New Hotline:'}{' '}
@@ -111,8 +118,28 @@ export function AboutUsPage() {
               <p className="font-bold">
                 {lang === 'fil' ? 'Mobile Hotlines Tawag at Text (24/7)' : 'Mobile Hotlines Call and text (24/7)'}
               </p>
-              <p className="tabular-nums">Smart: {contactDetails.smartNumbers.join('; ')}</p>
-              <p className="tabular-nums">Globe: {contactDetails.globeNumbers.join('; ')}</p>
+              <p className="tabular-nums">
+                Smart:{' '}
+                {contactDetails.smartNumbers.map((num, idx) => (
+                  <span key={num}>
+                    {idx > 0 ? '; ' : ''}
+                    <a href={toTelHref(num)} className="text-[var(--color-brand-primary)] underline">
+                      {num}
+                    </a>
+                  </span>
+                ))}
+              </p>
+              <p className="tabular-nums">
+                Globe:{' '}
+                {contactDetails.globeNumbers.map((num, idx) => (
+                  <span key={num}>
+                    {idx > 0 ? '; ' : ''}
+                    <a href={toTelHref(num)} className="text-[var(--color-brand-primary)] underline">
+                      {num}
+                    </a>
+                  </span>
+                ))}
+              </p>
             </div>
 
             <p className="text-sm leading-relaxed text-[var(--color-ink-secondary)]">
@@ -122,84 +149,69 @@ export function AboutUsPage() {
             <p className="text-base font-bold text-[var(--color-ink-primary)]">{contactDetails.address}</p>
           </div>
 
-          <div className="flex flex-col justify-center gap-3 lg:col-span-5">
-            <a
-              href={`mailto:${contactDetails.email}`}
-              className="btn-surface flex min-h-[48px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold text-[var(--color-brand-primary)]"
-            >
-              {contactDetails.email}
-            </a>
-            <a
-              href="https://www.facebook.com/PhilHealthofficial/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-surface flex min-h-[48px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold"
-            >
-              Facebook: {contactDetails.facebookHandle}
-            </a>
-            <a
-              href="https://x.com/teamphilhealth"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-surface flex min-h-[48px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold"
-            >
-              X: {contactDetails.xHandle}
-            </a>
+          <div className="flex flex-col justify-end border-t border-[var(--color-border-subtle)] lg:col-span-5 lg:border-l lg:border-t-0">
+            <ActionRowStack flush>
+              <ActionRowButton href={`mailto:${contactDetails.email}`} external={false} tone="primary">
+                {contactDetails.email}
+              </ActionRowButton>
+              <ActionRowButton href="https://www.facebook.com/PhilHealthofficial/" external tone="secondary">
+                {`Facebook: ${contactDetails.facebookHandle}`}
+              </ActionRowButton>
+              <ActionRowButton href="https://x.com/teamphilhealth" external tone="secondary">
+                {`X: ${contactDetails.xHandle}`}
+              </ActionRowButton>
+            </ActionRowStack>
           </div>
         </section>
 
-        {/* 3 Publication Cards + 3 Governance Pills */}
+        {/* 3 Publication Cards + 3 Governance Rows */}
         <section className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-8">
             {publicationCards.map((pub) => (
-              <button
+              <article
                 key={pub.id}
-                type="button"
-                onClick={() => openQuickView(pub.quickView)}
-                className="card-elevated card-elevated-interactive flex min-h-[140px] flex-col items-start justify-between rounded-[22px] p-5 text-left"
+                className="card-elevated card-elevated-interactive action-card min-h-[160px] rounded-[22px]"
               >
-                <span className="text-base font-extrabold text-[var(--color-ink-primary)]">{t(pub.title)}</span>
-                <span className="btn-emerald inline-flex min-h-[38px] items-center gap-1 rounded-full px-4 py-1.5 text-xs font-bold">
-                  <span>{t(uiText.quickView)}</span>
-                  <ChevronRightIcon className="h-4 w-4" />
-                </span>
-              </button>
+                <div className="action-card__body flex items-center p-5">
+                  <h3 className="text-base font-extrabold text-[var(--color-ink-primary)]">{t(pub.title)}</h3>
+                </div>
+                <ActionRowButton onClick={() => openQuickView(pub.quickView)} tone="primary">
+                  {t(uiText.quickView)}
+                </ActionRowButton>
+              </article>
             ))}
           </div>
 
-          <div className="flex flex-col justify-center gap-3 lg:col-span-4">
-            {governancePills.map((pill) => (
-              <button
-                key={pill.id}
-                type="button"
-                onClick={() => openQuickView(pill.quickView)}
-                className="btn-surface flex min-h-[48px] items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold"
-              >
-                {t(pill.title)}
-              </button>
-            ))}
+          <div className="card-elevated overflow-hidden rounded-[22px] lg:col-span-4">
+            <ActionRowStack flush className="h-full justify-between">
+              {governancePills.map((pill) => (
+                <ActionRowButton key={pill.id} onClick={() => openQuickView(pill.quickView)} tone="secondary">
+                  {t(pill.title)}
+                </ActionRowButton>
+              ))}
+            </ActionRowStack>
           </div>
         </section>
 
         {/* Enabling Laws List */}
-        <section className="card-elevated rounded-[24px] p-6">
-          <h2 className="mb-4 text-xl font-extrabold text-[var(--color-ink-primary)]">
-            {lang === 'fil' ? 'Mga Batas at Alituntunin sa Pagpapatupad' : 'Enabling Laws & Implementing Rules'}
-          </h2>
-          <ul className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-            {enablingLaws.map((law) => (
-              <li key={law.id}>
-                <button
-                  type="button"
-                  onClick={() => openQuickView(law.quickView)}
-                  className="flex min-h-[44px] w-full items-start gap-2 rounded-[12px] px-3 py-2 text-left text-sm font-semibold text-[var(--color-brand-primary)] underline hover:bg-[var(--color-brand-surface)]"
-                >
-                  <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-brand-primary)]" />
-                  <span>{t(law.title)}</span>
-                </button>
-              </li>
+        <section className="card-elevated overflow-hidden rounded-[24px]">
+          <div className="px-6 py-5">
+            <h2 className="text-xl font-extrabold text-[var(--color-ink-primary)]">
+              {lang === 'fil' ? 'Mga Batas at Alituntunin sa Pagpapatupad' : 'Enabling Laws & Implementing Rules'}
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            {enablingLaws.map((law, idx) => (
+              <ActionRowButton
+                key={law.id}
+                onClick={() => openQuickView(law.quickView)}
+                tone="primary"
+                className={idx % 2 === 1 ? 'md:border-l md:border-l-[var(--color-border-subtle)]' : ''}
+              >
+                {t(law.title)}
+              </ActionRowButton>
             ))}
-          </ul>
+          </div>
         </section>
       </div>
     </div>
