@@ -201,7 +201,7 @@
   width: 100%;
   min-height: 48px;
   margin-top: auto;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem 1rem;
   border: none;
   border-top: 1px solid var(--action-divider);
   border-radius: 0;
@@ -210,10 +210,10 @@
   font-family: var(--font-display);
   font-size: clamp(0.8125rem, 0.78rem + 0.25cqi, 0.9375rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
   text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
   transition:
     background-color var(--duration-hover) var(--ease-out),
     color var(--duration-hover) var(--ease-out),
@@ -257,9 +257,8 @@
 
 .action-row__label {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .action-row__chevron {
@@ -315,6 +314,36 @@
 
 .action-row-stack--flush > .action-row:first-child {
   border-top: none;
+}
+
+@container (max-width: 440px) {
+  .action-row-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action-row-group > .action-row:nth-child(2n) {
+    border-left: none;
+    border-top: 1px solid var(--action-divider);
+  }
+
+  .action-row-group--flush > .action-row:nth-child(2) {
+    border-top: 1px solid var(--action-divider);
+  }
+}
+
+@media (max-width: 520px) {
+  .action-row-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .action-row-group > .action-row:nth-child(2n) {
+    border-left: none;
+    border-top: 1px solid var(--action-divider);
+  }
+
+  .action-row-group--flush > .action-row:nth-child(2) {
+    border-top: 1px solid var(--action-divider);
+  }
 }
 
 @container (max-width: 260px) {
@@ -439,6 +468,28 @@
   }
 }
 
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .modal-enter {
   animation: modalEnter var(--duration-modal-enter) var(--ease-out) forwards;
 }
@@ -450,6 +501,49 @@
 
 .drawer-enter-right {
   animation: drawerEnterRight var(--duration-modal-enter) var(--ease-out) forwards;
+}
+
+.carousel-slide-next {
+  animation: slideInFromRight 280ms var(--ease-out) both;
+}
+
+.carousel-slide-prev {
+  animation: slideInFromLeft 280ms var(--ease-out) both;
+}
+
+.carousel-arrow-btn {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease,
+    color var(--duration-hover) ease;
+}
+
+.carousel-arrow-btn__icon {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel-arrow-btn:hover:not(:disabled) {
+    background-color: var(--color-brand-surface);
+    box-shadow: var(--shadow-btn-surface);
+  }
+
+  .carousel-arrow-btn--prev:hover:not(:disabled) .carousel-arrow-btn__icon {
+    transform: translateX(-3px);
+  }
+
+  .carousel-arrow-btn--next:hover:not(:disabled) .carousel-arrow-btn__icon {
+    transform: translateX(3px);
+  }
+}
+
+.carousel-arrow-btn--prev:active:not(:disabled) {
+  transform: translateX(-2px) scale(0.92);
+}
+
+.carousel-arrow-btn--next:active:not(:disabled) {
+  transform: translateX(2px) scale(0.92);
 }
 
 .scroll-contain {
@@ -468,7 +562,9 @@
   .card-elevated,
   .pressable,
   .action-row,
-  .action-row__chevron {
+  .action-row__chevron,
+  .carousel-arrow-btn,
+  .carousel-arrow-btn__icon {
     transition: none;
   }
 
@@ -482,13 +578,19 @@
   .btn-surface:active,
   .btn-dark-glass:active,
   .pressable:active,
-  .action-row:hover .action-row__chevron {
+  .action-row:hover .action-row__chevron,
+  .carousel-arrow-btn--prev:hover:not(:disabled) .carousel-arrow-btn__icon,
+  .carousel-arrow-btn--next:hover:not(:disabled) .carousel-arrow-btn__icon,
+  .carousel-arrow-btn--prev:active:not(:disabled),
+  .carousel-arrow-btn--next:active:not(:disabled) {
     transform: none;
   }
 
   .modal-enter,
   .chatbox-enter,
-  .drawer-enter-right {
+  .drawer-enter-right,
+  .carousel-slide-next,
+  .carousel-slide-prev {
     animation: none;
   }
 }

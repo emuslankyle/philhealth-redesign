@@ -49,8 +49,8 @@ const routeTitles: Record<string, { en: string; fil: string }> = {
     fil: 'Mga Collecting Partner | PhilHealth Online Portal',
   },
   '/partners/collecting/all': {
-    en: 'All 28 Collecting Partners | PhilHealth Online Portal',
-    fil: 'Lahat ng 28 Collecting Partners | PhilHealth Online Portal',
+    en: 'All Collecting Partners | PhilHealth Online Portal',
+    fil: 'Lahat ng Collecting Partners | PhilHealth Online Portal',
   },
   '/online-services': {
     en: 'Online Services | PhilHealth Online Portal',

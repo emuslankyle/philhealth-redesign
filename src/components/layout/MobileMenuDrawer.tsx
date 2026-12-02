@@ -85,10 +85,10 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
         role="dialog"
         aria-modal="true"
         aria-label={t(uiText.menuButton)}
-        className="drawer-enter-right scroll-contain flex h-dvh w-[300px] max-w-[85vw] flex-col overflow-y-auto bg-[var(--color-surface)] p-5 pb-24 text-[var(--color-ink-primary)] shadow-[var(--shadow-modal)]"
+        className="drawer-enter-right scroll-contain flex h-dvh w-[300px] max-w-[85vw] flex-col overflow-x-hidden overflow-y-auto bg-[var(--color-surface)] p-5 pb-24 text-[var(--color-ink-primary)] shadow-[var(--shadow-modal)]"
       >
-        <div className="flex h-[48px] shrink-0 items-center justify-between pb-2">
-          <span className="text-lg font-extrabold whitespace-nowrap text-[var(--color-brand-pine)]">
+        <div className="flex min-h-[48px] shrink-0 items-center justify-between gap-2 pb-2">
+          <span className="text-lg font-extrabold text-[var(--color-brand-pine)]">
             {t(uiText.menuButton)}
           </span>
           <button
@@ -111,23 +111,23 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={onClose}
-                    className="flex h-[48px] w-full items-center rounded-[14px] px-4 text-base font-bold whitespace-nowrap text-[var(--color-ink-primary)] transition-all hover:bg-[var(--color-brand-surface)]"
+                    className="flex min-h-[48px] w-full items-center rounded-[14px] px-4 py-2 text-base font-bold leading-snug text-[var(--color-ink-primary)] transition-all hover:bg-[var(--color-brand-surface)]"
                   >
-                    <span className="truncate whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                    <span className="break-words">{navTranslations[lang][tab.id]}</span>
                   </a>
                 ) : (
                   <NavLink
                     to={tab.path}
                     onClick={onClose}
                     className={({ isActive }) =>
-                      `flex h-[48px] w-full items-center rounded-[14px] px-4 text-base font-bold whitespace-nowrap transition-all ${
+                      `flex min-h-[48px] w-full items-center rounded-[14px] px-4 py-2 text-base font-bold leading-snug transition-all ${
                         isActive
                           ? 'btn-emerald text-white'
                           : 'text-[var(--color-ink-primary)] hover:bg-[var(--color-brand-surface)]'
                       }`
                     }
                   >
-                    <span className="truncate whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                    <span className="break-words">{navTranslations[lang][tab.id]}</span>
                   </NavLink>
                 )}
               </li>
@@ -136,18 +136,18 @@ export function MobileMenuDrawer({ isOpen, onClose, returnFocusRef }: MobileMenu
         </nav>
 
         <div className="mt-6 shrink-0 pt-4">
-          <div className="flex items-center justify-between gap-2 rounded-[16px] bg-[var(--color-canvas)] p-3">
-            <span className="text-sm font-bold whitespace-nowrap text-[var(--color-ink-primary)]">
+          <div className="flex flex-col gap-2.5 rounded-[16px] bg-[var(--color-canvas)] p-3.5">
+            <span className="text-sm font-bold text-[var(--color-ink-primary)]">
               {t(uiText.fontSizeLabel)}
             </span>
-            <div className="inline-flex shrink-0 gap-1">
+            <div className="grid grid-cols-3 gap-2">
               {fontOptions.map((opt) => (
                 <button
                   key={opt.id}
                   type="button"
                   onClick={() => setScale(opt.id)}
                   aria-pressed={scale === opt.id}
-                  className={`h-[44px] w-[44px] shrink-0 rounded-[10px] text-sm font-extrabold ${
+                  className={`min-h-[44px] w-full rounded-[10px] text-sm font-extrabold ${
                     scale === opt.id ? 'btn-gold focus-on-gold' : 'btn-surface'
                   }`}
                 >

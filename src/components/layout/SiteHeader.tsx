@@ -113,8 +113,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 bg-[var(--color-nav-pine)]/95 text-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md">
       <div className="mx-auto max-w-[1360px] px-4 py-2.5 sm:px-6 lg:px-8">
-        {/* Fixed-Height Single-Row Navbar (Zero layout shift between EN & FIL) */}
-        <div className="flex h-[48px] items-center justify-between gap-2 xl:gap-3">
+        {/* Adaptive Single-Row Navbar (Scales cleanly across A- / A / A+ and EN / FIL) */}
+        <div className="flex min-h-[48px] items-center justify-between gap-2 xl:gap-3">
           {/* Top-Left: ONLY Untouched Two-Figure PhilHealth Emblem */}
           <Link
             to="/"
@@ -132,9 +132,9 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          {/* Desktop 7-Tab Navigation: Fixed equal-width grid sized for the longest EN/FIL label */}
-          <nav aria-label="Primary Navigation" className="hidden xl:block">
-            <ul className="grid w-[756px] shrink-0 grid-cols-7 2xl:w-[812px]">
+          {/* Desktop 7-Tab Navigation: Equal-width grid scaling smoothly with root font size */}
+          <nav aria-label="Primary Navigation" className="hidden min-w-0 flex-1 xl:block">
+            <ul className="mx-auto grid w-full max-w-[840px] grid-cols-7 items-center">
               {navTabs.map((tab) => (
                 <li key={tab.id} className="min-w-0">
                   {tab.externalUrl ? (
@@ -142,15 +142,15 @@ export function SiteHeader() {
                       href={tab.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="focus-on-dark relative flex h-[44px] w-full items-center justify-center rounded-full px-1 text-center text-[13px] font-semibold whitespace-nowrap text-white/90 transition-colors hover:bg-white/10 hover:text-white 2xl:text-[13.5px]"
+                      className="focus-on-dark relative flex min-h-[44px] w-full items-center justify-center rounded-full px-1 py-1.5 text-center text-[0.70rem] font-semibold leading-tight text-white/90 transition-colors hover:bg-white/10 hover:text-white 2xl:text-[0.78rem]"
                     >
-                      <span className="whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                      <span>{navTranslations[lang][tab.id]}</span>
                     </a>
                   ) : (
                     <NavLink
                       to={tab.path}
                       className={({ isActive }) =>
-                        `focus-on-dark relative flex h-[44px] w-full items-center justify-center rounded-full px-1 text-center text-[13px] font-semibold whitespace-nowrap transition-colors 2xl:text-[13.5px] ${
+                        `focus-on-dark relative flex min-h-[44px] w-full items-center justify-center rounded-full px-1 py-1.5 text-center text-[0.70rem] font-semibold leading-tight transition-colors 2xl:text-[0.78rem] ${
                           isActive
                             ? 'text-[var(--color-accent-gold)]'
                             : 'text-white/90 hover:bg-white/10 hover:text-white'
@@ -159,7 +159,7 @@ export function SiteHeader() {
                     >
                       {({ isActive }) => (
                         <>
-                          <span className="whitespace-nowrap">{navTranslations[lang][tab.id]}</span>
+                          <span>{navTranslations[lang][tab.id]}</span>
                           {isActive ? (
                             <span
                               aria-hidden="true"
@@ -175,16 +175,16 @@ export function SiteHeader() {
             </ul>
           </nav>
 
-          {/* Right Controls: Fixed-Width Flag Language Switch + Aa Font Popover + Emerald Search Pill */}
+          {/* Right Controls: Flag Language Switch + Aa Font Popover + Emerald Search Pill */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-            {/* Fixed-Width Gold Flag Language Switch (US Flag for EN, PH Flag for FIL) */}
+            {/* Gold Flag Language Switch (US Flag for EN, PH Flag for FIL) */}
             <button
               type="button"
               role="switch"
               aria-checked={isFilipino}
               aria-label={`Language: ${currentAccessibleLang}. Activate to switch to ${targetAccessibleLang}.`}
               onClick={() => setLang(nextLang)}
-              className="btn-gold focus-on-gold inline-flex h-[44px] w-[136px] shrink-0 items-center justify-between gap-2 rounded-full px-2.5 py-1 text-[13px] font-extrabold whitespace-nowrap"
+              className="btn-gold focus-on-gold inline-flex min-h-[44px] min-w-[136px] shrink-0 items-center justify-between gap-2 rounded-full px-2.5 py-1 text-[0.75rem] font-extrabold whitespace-nowrap"
             >
               <span
                 className={`inline-flex h-7 w-11 shrink-0 items-center rounded-full p-0.5 shadow-inner transition-colors duration-200 ${
@@ -200,7 +200,7 @@ export function SiteHeader() {
                 </span>
               </span>
 
-              <span className="w-[62px] shrink-0 text-center whitespace-nowrap">
+              <span className="min-w-[66px] shrink-0 px-1 text-center whitespace-nowrap">
                 {isFilipino ? uiText.langFilipinoLabel : uiText.langEnglishLabel}
                 <span className="sr-only"> ({currentAccessibleLang})</span>
               </span>
@@ -250,7 +250,7 @@ export function SiteHeader() {
               <GlobalSearch idPrefix="desktop" />
             </div>
 
-            {/* Tablet / Mobile Fixed-Width Menu Button */}
+            {/* Tablet / Mobile Adaptive Menu Button */}
             <button
               ref={menuButtonRef}
               type="button"
@@ -258,7 +258,7 @@ export function SiteHeader() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={t(uiText.menuButton)}
-              className="btn-dark-glass focus-on-dark inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center gap-2 rounded-full text-sm font-bold whitespace-nowrap sm:w-[96px] sm:px-3 xl:hidden"
+              className="btn-dark-glass focus-on-dark inline-flex min-h-[44px] w-[44px] shrink-0 items-center justify-center gap-2 rounded-full text-sm font-bold whitespace-nowrap sm:w-auto sm:min-w-[96px] sm:px-3.5 xl:hidden"
             >
               <MenuIcon className="h-5 w-5 shrink-0" />
               <span className="hidden whitespace-nowrap sm:inline">{t(uiText.menuButton)}</span>

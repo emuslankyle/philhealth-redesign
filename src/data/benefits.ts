@@ -65,8 +65,6 @@ export const benefitPackages: BenefitPackage[] = [
         en: '*Note: Selected conditions have different case rates when treated at Primary Care facilities (PhilHealth Circular 0037, s-2024).',
         fil: '*Paalala: May iba’t ibang case rates ang mga piling kondisyon kapag ginamot sa Primary Care facilities (PhilHealth Circular 0037, s-2024).',
       },
-      officialUrl: 'https://www.philhealth.gov.ph/benefits/',
-      officialLabel: { en: 'View Official Benefits on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
     },
   },
   {
@@ -133,8 +131,6 @@ export const benefitPackages: BenefitPackage[] = [
         en: '*Different case rate amounts apply for selected medical conditions when treated in Primary Care facilities (PhilHealth Circular 0037, s-2024).',
         fil: '*May ibang halaga ng case rate para sa mga piling kondisyong medikal kapag ginamot sa Primary Care facilities (PhilHealth Circular 0037, s-2024).',
       },
-      officialUrl: 'https://www.philhealth.gov.ph/benefits/',
-      officialLabel: { en: 'View Official Benefits on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
     },
   },
   {
@@ -201,8 +197,6 @@ export const benefitPackages: BenefitPackage[] = [
         en: '*Covers specific catastrophic conditions (e.g., select cancers, open-heart surgeries, kidney transplantation, peritoneal dialysis, severe leptospirosis, orthopedic implants/ZMORPH, and premature/disabled children packages) at designated referral hospitals.',
         fil: '*Sakop ang mga piling malulubhang kondisyon (hal. piling kanser, open-heart surgery, kidney transplantation, peritoneal dialysis, malubhang leptospirosis, orthopedic implants/ZMORPH, at pakete para sa premature o may kapansanang bata) sa mga itinakdang referral hospital.',
       },
-      officialUrl: 'https://www.philhealth.gov.ph/benefits/',
-      officialLabel: { en: 'View Official Benefits on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
     },
   },
   {
@@ -269,8 +263,6 @@ export const benefitPackages: BenefitPackage[] = [
         en: '*Covers key public health priorities: Tuberculosis (TB-DOTS, ₱7,800), Outpatient HIV/AIDS (₱58,500/year), Malaria, and Animal Bite Treatment (₱5,850), alongside maternal, newborn, and family planning care.',
         fil: '*Sakop ang mga prayoridad sa kalusugan: Tuberculosis (TB-DOTS, ₱7,800), Outpatient HIV/AIDS (₱58,500/taon), Malaria, at Animal Bite Treatment (₱5,850), kasama ang pangangalaga sa ina, bagong panganak, at family planning.',
       },
-      officialUrl: 'https://www.philhealth.gov.ph/benefits/',
-      officialLabel: { en: 'View Official Benefits on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
     },
   },
   {
@@ -337,8 +329,6 @@ export const benefitPackages: BenefitPackage[] = [
         en: 'Established under PhilHealth Circular No. 2023-0018 (Outpatient Benefits Package for Mental Health).',
         fil: 'Itinatag sa ilalim ng PhilHealth Circular No. 2023-0018 (Outpatient Benefits Package for Mental Health).',
       },
-      officialUrl: 'https://www.philhealth.gov.ph/benefits/',
-      officialLabel: { en: 'View Official Benefits on philhealth.gov.ph', fil: 'Tingnan sa philhealth.gov.ph' },
     },
   },
   {
@@ -405,8 +395,6 @@ export const benefitPackages: BenefitPackage[] = [
         en: '*Open to all registered PhilHealth members and their qualified dependents across all ages (PhilHealth Circular 2025-0017).',
         fil: '*Bukas sa lahat ng rehistradong miyembro ng PhilHealth at kanilang mga kwalipikadong dependent sa lahat ng edad (PhilHealth Circular 2025-0017).',
       },
-      officialUrl: 'https://www.philhealth.gov.ph/yakap/',
-      officialLabel: { en: 'Explore YAKAP on philhealth.gov.ph', fil: 'Buksan ang YAKAP sa philhealth.gov.ph' },
     },
   },
 ];

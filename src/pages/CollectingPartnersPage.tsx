@@ -1,88 +1,148 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type TouchEvent,
+} from 'react';
+import { Link } from 'react-router-dom';
 import { PageHeroBanner } from '../components/layout/PageHeroBanner';
 import { PartnersSubNav } from '../components/layout/PartnersSubNav';
-import { ActionRowButton, ActionRowGroup } from '../components/ui/ActionRowButton';
+import { ActionRowButton } from '../components/ui/ActionRowButton';
 import { ChevronLeftIcon, ChevronRightIcon } from '../components/ui/Icons';
-import { PartnerLogoTile } from '../components/ui/PartnerLogoTile';
-import { StatusNotice } from '../components/ui/StatusNotice';
+import { CollectingPartnerCard } from '../components/ui/PartnerLogoTile';
+import { useFontScale } from '../context/FontScaleContext';
 import { useLanguage } from '../context/LanguageContext';
-import { useSupport } from '../context/SupportContext';
 import { uiText } from '../data/i18n';
-import { buildPartnerQuickView, collectingPartners } from '../data/partners';
+import { localCollectingPartners, overseasCollectingPartners } from '../data/partners';
+import type { FontScale } from '../data/types';
 
-type ChannelFilter = 'all' | 'over-the-counter' | 'online';
+type LocalChannelFilter = 'all' | 'over-the-counter' | 'online';
+type SlideDirection = 'next' | 'prev';
 
-function getCardsPerPage(): number {
-  if (typeof window === 'undefined') return 4;
-  if (window.matchMedia('(min-width: 1024px)').matches) return 4;
-  if (window.matchMedia('(min-width: 640px)').matches) return 2;
+function getCardsPerPage(scale: FontScale): number {
+  if (typeof window === 'undefined') return scale === 'large' ? 5 : 6;
+  if (window.matchMedia('(min-width: 1280px)').matches) return scale === 'large' ? 5 : 6;
+  if (window.matchMedia('(min-width: 1024px)').matches) return scale === 'large' ? 4 : 5;
+  if (window.matchMedia('(min-width: 768px)').matches) return 3;
+  if (window.matchMedia('(min-width: 480px)').matches) return 2;
   return 1;
 }
 
+const gridColsClassMap: Record<number, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'grid-cols-3',
+  4: 'grid-cols-4',
+  5: 'grid-cols-5',
+  6: 'grid-cols-6',
+};
+
 export function CollectingPartnersPage() {
   const { lang, t } = useLanguage();
-  const { openQuickView } = useSupport();
-
-  const [channel, setChannel] = useState<ChannelFilter>('all');
-  const [cardsPerPage, setCardsPerPage] = useState<number>(getCardsPerPage);
+  const { scale } = useFontScale();
+  const [channel, setChannel] = useState<LocalChannelFilter>('all');
+  const [cardsPerPage, setCardsPerPage] = useState<number>(() => getCardsPerPage(scale));
   const [pageIndex, setPageIndex] = useState(0);
+  const [direction, setDirection] = useState<SlideDirection>('next');
+  const [animTick, setAnimTick] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     function updatePerPage() {
-      setCardsPerPage(getCardsPerPage());
+      setCardsPerPage(getCardsPerPage(scale));
     }
-    const mqDesktop = window.matchMedia('(min-width: 1024px)');
-    const mqTablet = window.matchMedia('(min-width: 640px)');
-    mqDesktop.addEventListener('change', updatePerPage);
-    mqTablet.addEventListener('change', updatePerPage);
+    updatePerPage();
+    const queries = [
+      window.matchMedia('(min-width: 1280px)'),
+      window.matchMedia('(min-width: 1024px)'),
+      window.matchMedia('(min-width: 768px)'),
+      window.matchMedia('(min-width: 480px)'),
+    ];
+    queries.forEach((mq) => mq.addEventListener('change', updatePerPage));
     return () => {
-      mqDesktop.removeEventListener('change', updatePerPage);
-      mqTablet.removeEventListener('change', updatePerPage);
+      queries.forEach((mq) => mq.removeEventListener('change', updatePerPage));
     };
-  }, []);
+  }, [scale]);
 
-  const otcCount = collectingPartners.filter((p) => p.channel === 'over-the-counter').length;
-  const onlineCount = collectingPartners.filter((p) => p.channel === 'online').length;
+  const otcCount = localCollectingPartners.filter((p) => p.channel === 'over-the-counter').length;
+  const onlineCount = localCollectingPartners.filter((p) => p.channel === 'online').length;
 
-  const filteredPartners = useMemo(() => {
-    if (channel === 'all') return collectingPartners;
-    return collectingPartners.filter((p) => p.channel === channel);
+  const filteredLocal = useMemo(() => {
+    if (channel === 'all') return localCollectingPartners;
+    return localCollectingPartners.filter((p) => p.channel === channel);
   }, [channel]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredPartners.length / cardsPerPage));
+  const totalPages = Math.max(1, Math.ceil(filteredLocal.length / cardsPerPage));
   const safePageIndex = Math.min(pageIndex, totalPages - 1);
   const startIdx = safePageIndex * cardsPerPage;
-  const visiblePartners = filteredPartners.slice(startIdx, startIdx + cardsPerPage);
-  const endNum = startIdx + visiblePartners.length;
+  const visibleLocal = filteredLocal.slice(startIdx, startIdx + cardsPerPage);
+  const endNum = startIdx + visibleLocal.length;
 
   const prevPage = useCallback(() => {
-    setPageIndex((p) => (p <= 0 ? totalPages - 1 : p - 1));
+    setDirection('prev');
+    setAnimTick((n) => n + 1);
+    setPageIndex((p) => {
+      const clamped = Math.min(p, totalPages - 1);
+      return clamped <= 0 ? totalPages - 1 : clamped - 1;
+    });
   }, [totalPages]);
 
   const nextPage = useCallback(() => {
-    setPageIndex((p) => (p >= totalPages - 1 ? 0 : p + 1));
+    setDirection('next');
+    setAnimTick((n) => n + 1);
+    setPageIndex((p) => {
+      const clamped = Math.min(p, totalPages - 1);
+      return clamped >= totalPages - 1 ? 0 : clamped + 1;
+    });
   }, [totalPages]);
 
-  function onSelectChannel(nextChannel: ChannelFilter) {
+  function onSelectChannel(nextChannel: LocalChannelFilter) {
     setChannel(nextChannel);
     setPageIndex(0);
+    setDirection('next');
+    setAnimTick((n) => n + 1);
+  }
+
+  function onSelectDot(idx: number) {
+    if (idx === safePageIndex) return;
+    setDirection(idx > safePageIndex ? 'next' : 'prev');
+    setAnimTick((n) => n + 1);
+    setPageIndex(idx);
   }
 
   function onTouchStart(e: TouchEvent<HTMLElement>) {
     touchStartX.current = e.touches[0]?.clientX ?? null;
   }
 
+  function onTouchMove(e: TouchEvent<HTMLElement>) {
+    if (touchStartX.current === null || totalPages <= 1) return;
+    const currentX = e.touches[0]?.clientX ?? touchStartX.current;
+    const delta = currentX - touchStartX.current;
+    const clamped = Math.max(-72, Math.min(72, delta * 0.45));
+    setDragOffset(clamped);
+  }
+
   function onTouchEnd(e: TouchEvent<HTMLElement>) {
     if (touchStartX.current === null) return;
     const delta = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
     touchStartX.current = null;
-    if (Math.abs(delta) < 40) return;
+    setDragOffset(0);
+    if (totalPages <= 1 || Math.abs(delta) < 40) return;
     if (delta > 0) prevPage();
     else nextPage();
   }
 
+  function onTouchCancel() {
+    touchStartX.current = null;
+    setDragOffset(0);
+  }
+
   function onCarouselKeyDown(e: KeyboardEvent<HTMLElement>) {
+    if (totalPages <= 1) return;
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
       prevPage();
@@ -92,10 +152,23 @@ export function CollectingPartnersPage() {
     }
   }
 
-  const filterTabs: Array<{ id: ChannelFilter; label: string }> = [
+  const channelSubtitle =
+    channel === 'over-the-counter'
+      ? lang === 'fil'
+        ? 'Pagbabayad over-the-counter'
+        : 'Over-the-counter collection system'
+      : channel === 'online'
+        ? lang === 'fil'
+          ? 'Online at Mobile na pagbabayad'
+          : 'Online & Mobile collection'
+        : lang === 'fil'
+          ? 'Over-the-counter at Online / Mobile'
+          : 'Over-the-counter & Online / Mobile';
+
+  const filterTabs: Array<{ id: LocalChannelFilter; label: string }> = [
     {
       id: 'all',
-      label: lang === 'fil' ? `Lahat (${collectingPartners.length})` : `All (${collectingPartners.length})`,
+      label: lang === 'fil' ? `Lahat (${localCollectingPartners.length})` : `All (${localCollectingPartners.length})`,
     },
     {
       id: 'over-the-counter',
@@ -103,9 +176,12 @@ export function CollectingPartnersPage() {
     },
     {
       id: 'online',
-      label: `Online / electronic (${onlineCount})`,
+      label: `Online / Mobile (${onlineCount})`,
     },
   ];
+
+  const slideAnimClass =
+    animTick > 0 ? (direction === 'next' ? 'carousel-slide-next' : 'carousel-slide-prev') : '';
 
   return (
     <div>
@@ -125,57 +201,57 @@ export function CollectingPartnersPage() {
         title={lang === 'fil' ? 'Mga Collecting Partner' : 'Collecting Partners'}
         subtitle={
           lang === 'fil'
-            ? 'Mga akreditadong bangko at payment center para sa madaling pagbabayad ng kontribusyon ng PhilHealth.'
-            : 'Accredited bank and non-bank institutions for over-the-counter and online PhilHealth premium remittance.'
+            ? 'Pumili ng bangko o payment partner upang buksan ang opisyal na listahan ng sangay (PDF).'
+            : 'Select a partner bank or payment center to open its official PhilHealth branch list (PDF).'
         }
       />
 
       <PartnersSubNav />
 
-      <div className="mx-auto max-w-[1200px] space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-        {/* Horizontal Collecting Partners Carousel Section */}
+      <div className="mx-auto max-w-[1280px] space-y-12 px-4 py-10 sm:px-6 lg:px-8">
+        {/* Section 1: LOCAL COLLECTION (Horizontal Paginated Carousel) */}
         <section
-          aria-labelledby="collecting-preview-heading"
+          aria-labelledby="local-collections-heading"
           aria-roledescription="carousel"
           onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
+          onTouchCancel={onTouchCancel}
           onKeyDown={onCarouselKeyDown}
           className="space-y-5"
         >
-          {/* Section Header: Title + Live Range on Left, Prominent "See all (28)" on Top-Right */}
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <span className="sr-only" aria-live="polite">
+            {lang === 'fil'
+              ? `Ipinapakita ang ${startIdx + 1} hanggang ${endNum} sa ${filteredLocal.length} lokal na partner (Pahina ${safePageIndex + 1} ng ${totalPages}).`
+              : `Showing ${startIdx + 1} to ${endNum} of ${filteredLocal.length} local collecting partners (Page ${safePageIndex + 1} of ${totalPages}).`}
+          </span>
+
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2
-                id="collecting-preview-heading"
-                className="text-2xl font-extrabold text-[var(--color-ink-primary)]"
+                id="local-collections-heading"
+                className="text-2xl font-extrabold tracking-tight text-[var(--color-ink-primary)] sm:text-3xl"
               >
-                Collecting Partners
+                {lang === 'fil' ? 'Lokal na Pagbabayad' : 'Local Collection'}
               </h2>
-              <p
-                className="tabular-nums mt-1 text-sm font-medium text-[var(--color-ink-secondary)]"
-                aria-live="polite"
-              >
-                {lang === 'fil'
-                  ? `Ipinapakita ang ${startIdx + 1}-${endNum} sa ${filteredPartners.length} opisyal na collecting partners (Pahina ${safePageIndex + 1} ng ${totalPages}).`
-                  : `Showing ${startIdx + 1}-${endNum} of ${filteredPartners.length} accredited collecting partners (Page ${safePageIndex + 1} of ${totalPages}).`}
+              <p className="mt-1 text-sm font-medium text-[var(--color-ink-secondary)]">
+                {channelSubtitle}
               </p>
             </div>
 
-            <div className="card-elevated min-w-[200px] overflow-hidden rounded-[16px]">
-              <ActionRowButton
-                to="/partners/collecting/all"
-                tone="primary"
-                className="border-t-0"
-              >
-                {`${t(uiText.seeAll)} (${collectingPartners.length})`}
-              </ActionRowButton>
-            </div>
+            <Link
+              to="/partners/collecting/all"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-[12px] px-3 text-sm font-bold text-[var(--color-brand-primary)] transition-colors hover:bg-[var(--color-brand-surface)] hover:underline"
+            >
+              <span>{`${t(uiText.seeAll)} (${localCollectingPartners.length})`}</span>
+              <ChevronRightIcon className="h-4 w-4" />
+            </Link>
           </div>
 
-          {/* Clean Underline Channel Filter Tabs */}
+          {/* Channel Filter Tabs */}
           <div
             role="tablist"
-            aria-label={lang === 'fil' ? 'Paraan ng pagbabayad' : 'Filter by collection channel'}
+            aria-label={lang === 'fil' ? 'Paraan ng pagbabayad' : 'Filter local collection channel'}
             className="flex flex-wrap gap-1 border-b border-[var(--color-border-subtle)]"
           >
             {filterTabs.map((tab) => {
@@ -205,85 +281,77 @@ export function CollectingPartnersPage() {
             })}
           </div>
 
-          {/* Mobile Previous / Counter / Next Bar (< 640px) */}
-          <div className="flex items-center justify-between gap-2 sm:hidden">
+          {/* Mobile Back / Page Counter / Next Bar (< 640px) */}
+          {totalPages > 1 ? (
+            <div className="flex items-center justify-between gap-2 sm:hidden">
+              <button
+                type="button"
+                onClick={prevPage}
+                aria-label={lang === 'fil' ? 'Nakaraang mga partner' : 'Previous partners'}
+                className="btn-surface carousel-arrow-btn carousel-arrow-btn--prev inline-flex h-[48px] w-[48px] items-center justify-center rounded-full"
+              >
+                <ChevronLeftIcon className="carousel-arrow-btn__icon h-6 w-6" />
+              </button>
+              <span className="tabular-nums text-sm font-bold text-[var(--color-ink-secondary)]">
+                {`${safePageIndex + 1} / ${totalPages}`}
+              </span>
+              <button
+                type="button"
+                onClick={nextPage}
+                aria-label={lang === 'fil' ? 'Susunod na mga partner' : 'Next partners'}
+                className="btn-surface carousel-arrow-btn carousel-arrow-btn--next inline-flex h-[48px] w-[48px] items-center justify-center rounded-full"
+              >
+                <ChevronRightIcon className="carousel-arrow-btn__icon h-6 w-6" />
+              </button>
+            </div>
+          ) : null}
+
+          {/* Horizontal Paginated Bank Logo Carousel */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={prevPage}
+              disabled={totalPages <= 1}
               aria-label={lang === 'fil' ? 'Nakaraang mga partner' : 'Previous partners'}
-              className="btn-surface inline-flex h-[48px] w-[48px] items-center justify-center rounded-full"
+              className="carousel-arrow-btn carousel-arrow-btn--prev hidden h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full text-[var(--color-ink-primary)] disabled:opacity-30 sm:inline-flex"
             >
-              <ChevronLeftIcon className="h-6 w-6" />
-            </button>
-            <span className="tabular-nums text-sm font-bold text-[var(--color-ink-secondary)]">
-              {safePageIndex + 1} / {totalPages}
-            </span>
-            <button
-              type="button"
-              onClick={nextPage}
-              aria-label={lang === 'fil' ? 'Susunod na mga partner' : 'Next partners'}
-              className="btn-surface inline-flex h-[48px] w-[48px] items-center justify-center rounded-full"
-            >
-              <ChevronRightIcon className="h-6 w-6" />
-            </button>
-          </div>
-
-          {/* Horizontal Carousel Row: Flanking < | 4-Card Desktop / 2-Card Tablet / 1-Card Mobile | > */}
-          <div className="flex items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={prevPage}
-              aria-label={lang === 'fil' ? 'Nakaraang mga partner' : 'Previous partners'}
-              className="btn-surface hidden h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full sm:inline-flex"
-            >
-              <ChevronLeftIcon className="h-6 w-6" />
+              <ChevronLeftIcon className="carousel-arrow-btn__icon h-7 w-7" />
             </button>
 
-            <ul className="grid min-w-0 flex-1 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {visiblePartners.map((partner) => (
-                <li key={partner.id} className="min-w-0">
-                  <article className="card-elevated card-elevated-interactive action-card h-full rounded-[22px]">
-                    <div className="action-card__body space-y-3 p-5">
-                      <PartnerLogoTile partner={partner} sizeClass="h-24 w-full" eager />
-                      <div className="space-y-1.5">
-                        <span className="inline-block rounded-[8px] bg-[var(--color-brand-surface)] px-2.5 py-1 text-xs font-bold text-[var(--color-brand-pine)]">
-                          {partner.channel === 'over-the-counter'
-                            ? 'Over-the-counter'
-                            : 'Online / electronic'}
-                        </span>
-                        <h3 className="text-base font-extrabold leading-snug text-[var(--color-ink-primary)]">
-                          {partner.displayName}
-                        </h3>
-                      </div>
-                    </div>
-
-                    <ActionRowButton
-                      onClick={() => openQuickView(buildPartnerQuickView(partner))}
-                      tone="primary"
-                    >
-                      {t(uiText.quickView)}
-                    </ActionRowButton>
-                  </article>
-                </li>
-              ))}
-            </ul>
+            <div className="min-w-0 flex-1 overflow-hidden px-1 py-2">
+              <ul
+                key={`${channel}-${safePageIndex}-${animTick}`}
+                style={{
+                  transform: dragOffset ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
+                  transition: dragOffset === 0 ? 'transform 200ms var(--ease-out)' : 'none',
+                }}
+                className={`grid gap-4 ${gridColsClassMap[cardsPerPage] ?? 'grid-cols-6'} ${slideAnimClass}`}
+              >
+                {visibleLocal.map((partner) => (
+                  <li key={partner.id} className="min-w-0">
+                    <CollectingPartnerCard partner={partner} eager />
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             <button
               type="button"
               onClick={nextPage}
+              disabled={totalPages <= 1}
               aria-label={lang === 'fil' ? 'Susunod na mga partner' : 'Next partners'}
-              className="btn-surface hidden h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full sm:inline-flex"
+              className="carousel-arrow-btn carousel-arrow-btn--next hidden h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full text-[var(--color-ink-primary)] disabled:opacity-30 sm:inline-flex"
             >
-              <ChevronRightIcon className="h-6 w-6" />
+              <ChevronRightIcon className="carousel-arrow-btn__icon h-7 w-7" />
             </button>
           </div>
 
-          {/* Page Indicator Dots */}
+          {/* Page Dot Indicators */}
           {totalPages > 1 ? (
             <div
-              className="flex flex-wrap items-center justify-center gap-1"
+              className={`${totalPages > 8 ? 'hidden sm:flex' : 'flex'} flex-wrap items-center justify-center gap-1`}
               role="group"
-              aria-label={lang === 'fil' ? 'Mga pahina ng partner' : 'Collecting partner pages'}
+              aria-label={lang === 'fil' ? 'Mga pahina ng lokal na partner' : 'Local collecting partner pages'}
             >
               {Array.from({ length: totalPages }, (_, idx) => {
                 const active = idx === safePageIndex;
@@ -291,16 +359,16 @@ export function CollectingPartnersPage() {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setPageIndex(idx)}
+                    onClick={() => onSelectDot(idx)}
                     aria-label={
                       lang === 'fil' ? `Pahina ${idx + 1} ng ${totalPages}` : `Page ${idx + 1} of ${totalPages}`
                     }
                     aria-pressed={active}
-                    className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[10px] hover:bg-[var(--color-surface)]"
+                    className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[10px] hover:bg-[var(--color-brand-surface)]"
                   >
                     <span
                       aria-hidden="true"
-                      className={`h-2.5 rounded-full transition-all ${
+                      className={`h-2.5 rounded-full transition-all duration-200 ${
                         active ? 'w-8 bg-[var(--color-brand-primary)]' : 'w-2.5 bg-[#B8CBC1]'
                       }`}
                     />
@@ -311,33 +379,48 @@ export function CollectingPartnersPage() {
           ) : null}
         </section>
 
-        {/* Verified Asterisk Legend */}
-        <StatusNotice
-          variant="info"
-          title={lang === 'fil' ? 'Kahulugan ng Asterisk (*)' : 'Pre-Validation System Legend (*)'}
-          message={
-            lang === 'fil'
-              ? '* Gumagamit ng pre-validation system. Gumawa muna ng Statement of Premium Account (SPA) at ipakita ito sa collecting agent bago magbayad.'
-              : '* Uses the pre-validation system. Generate your SPA first and present it to the collecting agent.'
-          }
-        />
-
-        {/* Tactile Flush Action Card for All 28 / SPA Generator / Official Site */}
-        <section className="card-elevated overflow-hidden rounded-[22px]">
-          <ActionRowGroup flush>
-            <ActionRowButton to="/partners/collecting/all" tone="primary">
+        {/* Section 2: OVERSEAS COLLECTION (Centered 3-Card Row) */}
+        <section aria-labelledby="overseas-collections-heading" className="space-y-6 pt-2">
+          <div>
+            <h2
+              id="overseas-collections-heading"
+              className="text-2xl font-extrabold tracking-tight text-[var(--color-ink-primary)] sm:text-3xl"
+            >
+              {lang === 'fil' ? 'Pagbabayad Mula sa Abroad' : 'Overseas Collection'}
+            </h2>
+            <p className="mt-1 text-sm font-medium text-[var(--color-ink-secondary)]">
               {lang === 'fil'
-                ? `Tingnan Lahat ng ${collectingPartners.length} Partners`
-                : `See All ${collectingPartners.length} Partners`}
-            </ActionRowButton>
-            <ActionRowButton href="https://spagen.philhealth.gov.ph/" external tone="secondary">
-              {lang === 'fil' ? 'Buksan ang SPA Generator' : 'Open SPA Generator'}
-            </ActionRowButton>
-          </ActionRowGroup>
-          <ActionRowButton href="https://www.philhealth.gov.ph/partners/collecting/" external tone="secondary">
-            {lang === 'fil' ? 'Opisyal na Listahan sa philhealth.gov.ph' : 'Official List on philhealth.gov.ph'}
-          </ActionRowButton>
+                ? 'Mga akreditadong katuwang para sa Overseas Collections'
+                : 'Accredited overseas collection partners'}
+            </p>
+          </div>
+
+          <ul className="mx-auto grid max-w-4xl grid-cols-1 gap-5 sm:grid-cols-3">
+            {overseasCollectingPartners.map((partner) => (
+              <li key={partner.id} className="min-w-0">
+                <CollectingPartnerCard partner={partner} eager />
+              </li>
+            ))}
+          </ul>
         </section>
+
+        {/* Minimal Pre-validation Legend */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] pt-5 text-sm text-[var(--color-ink-secondary)]">
+          <p className="font-medium">
+            <strong>*</strong>{' '}
+            {lang === 'fil'
+              ? 'Sumusunod sa Pre-validation System (gumawa muna ng SPA bago magbayad).'
+              : 'Compliant to Pre-validation System (generate an SPA first before paying).'}
+          </p>
+          <a
+            href="https://spagen.philhealth.gov.ph/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center font-bold text-[var(--color-brand-primary)] hover:underline"
+          >
+            {lang === 'fil' ? 'Buksan ang SPA Generator' : 'Open SPA Generator'}
+          </a>
+        </div>
       </div>
     </div>
   );

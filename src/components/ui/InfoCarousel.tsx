@@ -1,42 +1,59 @@
-import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
+import { useCallback, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useSupport } from '../../context/SupportContext';
 import { carouselSlides } from '../../data/home';
-import { ActionRowButton } from './ActionRowButton';
-import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from './Icons';
+import { uiText } from '../../data/i18n';
+import { ChevronLeftIcon, ChevronRightIcon } from './Icons';
+
+type SlideDirection = 'next' | 'prev';
 
 export function InfoCarousel() {
   const { lang, t } = useLanguage();
   const { openQuickView } = useSupport();
-  const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isPausedByHover, setIsPausedByHover] = useState(false);
+  const total = carouselSlides.length;
+  // Default to index 1 (31st Anniversary) so left & right adjacent slides peek cleanly on initial view
+  const [index, setIndex] = useState(total > 1 ? 1 : 0);
+  const [direction, setDirection] = useState<SlideDirection>('next');
+  const [animTick, setAnimTick] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
   const touchStartX = useRef<number | null>(null);
 
-  const slide = carouselSlides[index];
-  const total = carouselSlides.length;
+  const prevIndex = (index - 1 + total) % total;
+  const nextIndex = (index + 1) % total;
 
-  const prevSlide = useCallback(() => {
+  const prevSlide = carouselSlides[prevIndex];
+  const slide = carouselSlides[index];
+  const nextSlideItem = carouselSlides[nextIndex];
+
+  const goPrev = useCallback(() => {
+    setDirection('prev');
+    setAnimTick((n) => n + 1);
     setIndex((i) => (i === 0 ? total - 1 : i - 1));
   }, [total]);
 
-  const nextSlide = useCallback(() => {
+  const goNext = useCallback(() => {
+    setDirection('next');
+    setAnimTick((n) => n + 1);
     setIndex((i) => (i === total - 1 ? 0 : i + 1));
   }, [total]);
 
-  useEffect(() => {
-    if (!isPlaying || isPausedByHover) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setIndex((i) => (i === total - 1 ? 0 : i + 1));
-    }, 6000);
-    return () => window.clearInterval(timer);
-  }, [isPlaying, isPausedByHover, total]);
+  function onSelectDot(idx: number) {
+    if (idx === index) return;
+    setDirection(idx > index ? 'next' : 'prev');
+    setAnimTick((n) => n + 1);
+    setIndex(idx);
+  }
 
   function onTouchStart(e: TouchEvent<HTMLElement>) {
     touchStartX.current = e.touches[0]?.clientX ?? null;
+  }
+
+  function onTouchMove(e: TouchEvent<HTMLElement>) {
+    if (touchStartX.current === null) return;
+    const currentX = e.touches[0]?.clientX ?? touchStartX.current;
+    const delta = currentX - touchStartX.current;
+    const clamped = Math.max(-72, Math.min(72, delta * 0.45));
+    setDragOffset(clamped);
   }
 
   function onTouchEnd(e: TouchEvent<HTMLElement>) {
@@ -44,162 +61,188 @@ export function InfoCarousel() {
     const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
     const delta = endX - touchStartX.current;
     touchStartX.current = null;
+    setDragOffset(0);
     if (Math.abs(delta) < 40) return;
-    if (delta > 0) prevSlide();
-    else nextSlide();
+    if (delta > 0) goPrev();
+    else goNext();
   }
+
+  function onTouchCancel() {
+    touchStartX.current = null;
+    setDragOffset(0);
+  }
+
+  function onCarouselKeyDown(e: KeyboardEvent<HTMLElement>) {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    }
+  }
+
+  function handleCenterClick() {
+    if (slide.quickView) {
+      openQuickView(slide.quickView);
+    }
+  }
+
+  const slideAnimClass =
+    animTick > 0 ? (direction === 'next' ? 'carousel-slide-next' : 'carousel-slide-prev') : '';
 
   return (
     <section
       aria-roledescription="carousel"
       aria-label={lang === 'fil' ? 'Mga Tampok na Abiso at Programa' : 'Featured PhilHealth Announcements'}
-      onMouseEnter={() => setIsPausedByHover(true)}
-      onMouseLeave={() => setIsPausedByHover(false)}
-      onFocusCapture={() => setIsPausedByHover(true)}
-      onBlurCapture={() => setIsPausedByHover(false)}
       onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
-      className="card-elevated action-card rounded-[24px]"
+      onTouchCancel={onTouchCancel}
+      onKeyDown={onCarouselKeyDown}
+      className="space-y-4 py-2"
     >
-      <div className="action-card__body p-5 sm:p-8 sm:pb-6">
-        {/* Top Bar: Emerald Surface Badge + Slide Counter + Pause/Play */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center rounded-[8px] bg-[var(--color-brand-surface)] px-3 py-1 text-xs font-bold text-[var(--color-brand-pine)]">
-            {t(slide.badge)}
-          </span>
+      <span className="sr-only" aria-live="polite">
+        {`${index + 1} / ${total}: ${t(slide.title)}`}
+      </span>
 
-          <div className="flex items-center gap-2.5">
-            <span
-              className="tabular-nums text-xs font-bold text-[var(--color-ink-secondary)]"
-              aria-live="polite"
-            >
-              {index + 1} / {total}
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsPlaying((v) => !v)}
-              aria-pressed={isPlaying}
-              aria-label={
-                isPlaying
-                  ? lang === 'fil'
-                    ? 'Ihinto ang awtomatikong pagpalit ng slide'
-                    : 'Pause slide rotation'
-                  : lang === 'fil'
-                    ? 'I-play ang awtomatikong pagpalit ng slide'
-                    : 'Play slide rotation'
-              }
-              className="btn-surface inline-flex min-h-[44px] items-center gap-1.5 rounded-[12px] px-3 text-xs font-bold text-[var(--color-ink-primary)]"
-            >
-              {isPlaying ? <PauseIcon /> : <PlayIcon />}
-              <span>{isPlaying ? (lang === 'fil' ? 'Ihinto' : 'Pause') : 'Play'}</span>
-            </button>
-          </div>
-        </div>
+      {/* 3-Up Coverflow Stage (Canva Design) */}
+      <div className="flex items-center justify-center gap-2 sm:gap-4">
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label={lang === 'fil' ? 'Nakaraang slide' : 'Previous slide'}
+          className="carousel-arrow-btn carousel-arrow-btn--prev inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full text-[var(--color-ink-primary)]"
+        >
+          <ChevronLeftIcon className="carousel-arrow-btn__icon h-7 w-7" />
+        </button>
 
-        {/* Slide Content: Tactile Arrow Controls + Official Banner + Editorial Copy */}
-        <div className="flex items-center gap-3 sm:gap-5">
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label={lang === 'fil' ? 'Nakaraang slide' : 'Previous slide'}
-            className="btn-surface hidden h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full sm:inline-flex"
+        {/* Animated Carousel Viewport */}
+        <div className="min-w-0 flex-1 overflow-hidden px-1 py-4">
+          <div
+            key={`${index}-${animTick}`}
+            style={{
+              transform: dragOffset ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
+              transition: dragOffset === 0 ? 'transform 200ms var(--ease-out)' : 'none',
+            }}
+            className={slideAnimClass}
           >
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
+            {/* Desktop & Tablet 3-Up Stage */}
+            <div className="hidden items-center justify-center gap-4 md:flex lg:gap-6">
+              {/* Left Peek Slide */}
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label={`${lang === 'fil' ? 'Nakaraang slide:' : 'Previous slide:'} ${t(prevSlide.title)}`}
+                className="pressable w-[25%] shrink-0 overflow-hidden rounded-[8px] bg-white opacity-80 shadow-[0_12px_28px_rgba(0,41,28,0.14)] transition-all hover:opacity-100"
+              >
+                {prevSlide.imageSrc ? (
+                  <img
+                    src={prevSlide.imageSrc}
+                    alt={prevSlide.imageAlt ? t(prevSlide.imageAlt) : t(prevSlide.title)}
+                    width={prevSlide.imageWidth ?? 821}
+                    height={prevSlide.imageHeight ?? 449}
+                    className="h-auto w-full object-contain"
+                  />
+                ) : null}
+              </button>
 
-          <div className="grid min-w-0 flex-1 grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            {slide.imageSrc ? (
-              <div className="overflow-hidden rounded-[16px] bg-[var(--color-canvas)] p-2 shadow-xs lg:col-span-6">
-                <img
-                  src={slide.imageSrc}
-                  alt={slide.imageAlt ? t(slide.imageAlt) : t(slide.title)}
-                  width={slide.imageWidth ?? 821}
-                  height={slide.imageHeight ?? 449}
-                  className="h-auto w-full rounded-[12px] object-contain"
-                />
-              </div>
-            ) : null}
+              {/* Center Active Slide — Picture acts as button to open Quick View */}
+              <button
+                type="button"
+                onClick={handleCenterClick}
+                aria-label={`${t(slide.title)} — ${t(uiText.quickView)}`}
+                className="pressable z-10 w-[48%] shrink-0 overflow-hidden rounded-[10px] bg-white shadow-[0_20px_48px_rgba(0,41,28,0.22)] transition-transform hover:-translate-y-0.5"
+              >
+                {slide.imageSrc ? (
+                  <img
+                    src={slide.imageSrc}
+                    alt={slide.imageAlt ? t(slide.imageAlt) : t(slide.title)}
+                    width={slide.imageWidth ?? 821}
+                    height={slide.imageHeight ?? 449}
+                    className="h-auto w-full object-contain"
+                  />
+                ) : null}
+              </button>
 
-            <div className={`space-y-3 py-1 ${slide.imageSrc ? 'lg:col-span-6' : 'lg:col-span-12'}`}>
-              <h2 className="text-xl font-extrabold leading-snug text-[var(--color-ink-primary)] sm:text-2xl">
-                {t(slide.title)}
-              </h2>
+              {/* Right Peek Slide */}
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label={`${lang === 'fil' ? 'Susunod na slide:' : 'Next slide:'} ${t(nextSlideItem.title)}`}
+                className="pressable w-[25%] shrink-0 overflow-hidden rounded-[8px] bg-white opacity-80 shadow-[0_12px_28px_rgba(0,41,28,0.14)] transition-all hover:opacity-100"
+              >
+                {nextSlideItem.imageSrc ? (
+                  <img
+                    src={nextSlideItem.imageSrc}
+                    alt={nextSlideItem.imageAlt ? t(nextSlideItem.imageAlt) : t(nextSlideItem.title)}
+                    width={nextSlideItem.imageWidth ?? 821}
+                    height={nextSlideItem.imageHeight ?? 449}
+                    className="h-auto w-full object-contain"
+                  />
+                ) : null}
+              </button>
+            </div>
 
-              <p className="max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary)]">
-                {t(slide.summary)}
-              </p>
-
-              {/* Mobile Arrow Controls */}
-              <div className="flex items-center gap-2 pt-1 sm:hidden">
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  aria-label={lang === 'fil' ? 'Nakaraang slide' : 'Previous slide'}
-                  className="btn-surface inline-flex h-[48px] w-[48px] items-center justify-center rounded-full"
-                >
-                  <ChevronLeftIcon className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  aria-label={lang === 'fil' ? 'Susunod na slide' : 'Next slide'}
-                  className="btn-surface inline-flex h-[48px] w-[48px] items-center justify-center rounded-full"
-                >
-                  <ChevronRightIcon className="h-6 w-6" />
-                </button>
-              </div>
+            {/* Mobile Single Active Banner — Picture acts as button to open Quick View */}
+            <div className="md:hidden">
+              <button
+                type="button"
+                onClick={handleCenterClick}
+                aria-label={`${t(slide.title)} — ${t(uiText.quickView)}`}
+                className="pressable block w-full overflow-hidden rounded-[12px] bg-white shadow-[0_16px_36px_rgba(0,41,28,0.2)]"
+              >
+                {slide.imageSrc ? (
+                  <img
+                    src={slide.imageSrc}
+                    alt={slide.imageAlt ? t(slide.imageAlt) : t(slide.title)}
+                    width={slide.imageWidth ?? 821}
+                    height={slide.imageHeight ?? 449}
+                    className="h-auto w-full object-contain"
+                  />
+                ) : null}
+              </button>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label={lang === 'fil' ? 'Susunod na slide' : 'Next slide'}
-            className="btn-surface hidden h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full sm:inline-flex"
-          >
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
         </div>
 
-        {/* Dot Indicators */}
-        <div
-          className="mt-4 flex items-center justify-center gap-1.5"
-          role="group"
-          aria-label={lang === 'fil' ? 'Mga slide' : 'Slide indicators'}
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label={lang === 'fil' ? 'Susunod na slide' : 'Next slide'}
+          className="carousel-arrow-btn carousel-arrow-btn--next inline-flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full text-[var(--color-ink-primary)]"
         >
-          {carouselSlides.map((s, idx) => {
-            const active = idx === index;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setIndex(idx)}
-                aria-label={`Slide ${idx + 1}: ${t(s.title)}`}
-                aria-pressed={active}
-                className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[10px] hover:bg-[var(--color-canvas)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`h-2.5 rounded-full transition-all ${
-                    active ? 'w-8 bg-[var(--color-brand-primary)]' : 'w-2.5 bg-[#B8CBC1]'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
+          <ChevronRightIcon className="carousel-arrow-btn__icon h-7 w-7" />
+        </button>
       </div>
 
-      {/* Wide Rectangle Flush Bottom Action Row */}
-      {slide.quickView ? (
-        <ActionRowButton onClick={() => openQuickView(slide.quickView!)} tone="primary">
-          {t(slide.actionLabel)}
-        </ActionRowButton>
-      ) : slide.routeTo ? (
-        <ActionRowButton to={slide.routeTo} tone="primary">
-          {t(slide.actionLabel)}
-        </ActionRowButton>
-      ) : null}
+      {/* Dot Indicators */}
+      <div
+        className="flex items-center justify-center gap-1.5"
+        role="group"
+        aria-label={lang === 'fil' ? 'Mga slide' : 'Slide indicators'}
+      >
+        {carouselSlides.map((s, idx) => {
+          const active = idx === index;
+          return (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => onSelectDot(idx)}
+              aria-label={`Slide ${idx + 1}: ${t(s.title)}`}
+              aria-pressed={active}
+              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[10px] hover:bg-[var(--color-brand-surface)]"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2.5 rounded-full transition-all duration-200 ${
+                  active ? 'w-8 bg-[var(--color-brand-primary)]' : 'w-2.5 bg-[#B8CBC1]'
+                }`}
+              />
+            </button>
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -33,8 +33,8 @@ export function PartnersPage() {
         title={lang === 'fil' ? 'Mga Katuwang ng PhilHealth' : 'PhilHealth Partners'}
         subtitle={
           lang === 'fil'
-            ? 'Kilalanin ang mga Healthcare Provider, Employer, Health IT Service Provider, at lahat ng 28 Collecting Partner ng PhilHealth.'
-            : 'Explore PhilHealth partnerships with Healthcare Providers, Employers, Health IT Service Providers, and our 28 Collecting Partners.'
+            ? 'Kilalanin ang mga Healthcare Provider, Employer, Health IT Service Provider, at mga Lokal at Overseas Collecting Partner ng PhilHealth.'
+            : 'Explore PhilHealth partnerships with Healthcare Providers, Employers, Health IT Service Providers, and Local & Overseas Collecting Partners.'
         }
       />
 

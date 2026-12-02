@@ -28,8 +28,8 @@ export const searchIndex: SearchEntry[] = [
     id: `partner-bank-${partner.id}`,
     title: { en: partner.displayName, fil: partner.displayName },
     category: { en: 'Collecting Partners', fil: 'Mga Collecting Partner' },
-    keywords: `${partner.name} ${partner.displayName} ${partner.channel} ${partner.note ?? ''} bank pay contribution over-the-counter online`,
-    route: '/partners/collecting/all',
+    keywords: `${partner.name} ${partner.displayName} ${partner.region} ${partner.channel} ${partner.note ?? ''} bank pay contribution over-the-counter online overseas`,
+    route: '/partners/collecting',
     quickView: buildPartnerQuickView(partner),
   })),
   ...partnerGroups.map((group) => ({

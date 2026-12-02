@@ -138,7 +138,8 @@ export interface CollectingPartnerRecord {
   id: string;
   name: string;
   displayName: string;
-  channel: 'over-the-counter' | 'online';
+  region: 'local' | 'overseas';
+  channel: 'over-the-counter' | 'online' | 'overseas';
   preValidation: boolean;
   note: string | null;
   logo: string | null;

@@ -4,6 +4,12 @@ import type { CollectingPartnerRecord, LocalizedText, PartnerGroup, QuickViewCon
 export const collectingPartners: CollectingPartnerRecord[] =
   collectingPartnersJson as CollectingPartnerRecord[];
 
+export const localCollectingPartners: CollectingPartnerRecord[] =
+  collectingPartners.filter((partner) => partner.region === 'local');
+
+export const overseasCollectingPartners: CollectingPartnerRecord[] =
+  collectingPartners.filter((partner) => partner.region === 'overseas');
+
 export const partnerGroups: PartnerGroup[] = [
   {
     id: 'healthcare-providers',
@@ -43,8 +49,8 @@ export const partnerGroups: PartnerGroup[] = [
     iconKey: 'collecting',
     title: { en: 'Collecting Partners', fil: 'Mga Collecting Partner' },
     summary: {
-      en: 'We have tapped the services and networks of bank and non-bank institutions to make premium remittance more convenient for our members and employers. View all 28 accredited partners and payment channels.',
-      fil: 'Nakipag-ugnayan kami sa mga bangko at payment partner upang mapadali ang pagbabayad ng kontribusyon ng mga miyembro at employer.',
+      en: 'We have tapped the services and networks of bank and non-bank institutions to make premium remittance more convenient for our members and employers. View all Local and Overseas collecting partners and payment channels.',
+      fil: 'Nakipag-ugnayan kami sa mga bangko at payment partner sa loob at labas ng bansa upang mapadali ang pagbabayad ng kontribusyon ng mga miyembro at employer.',
     },
     actionLabel: { en: 'See details', fil: 'Tingnan ang detalye' },
     routeTo: '/partners/collecting',
@@ -293,9 +299,20 @@ export const serviceProvidersData = {
 
 export function buildPartnerQuickView(partner: CollectingPartnerRecord): QuickViewContent {
   const channelLabelEn =
-    partner.channel === 'over-the-counter' ? 'Over-the-counter collection' : 'Online / electronic collection';
+    partner.channel === 'overseas'
+      ? 'Overseas collection'
+      : partner.channel === 'over-the-counter'
+        ? 'Over-the-counter collection'
+        : 'Online / electronic collection';
   const channelLabelFil =
-    partner.channel === 'over-the-counter' ? 'Pagbabayad over-the-counter' : 'Online / elektronikong pagbabayad';
+    partner.channel === 'overseas'
+      ? 'Pagbabayad mula sa abroad'
+      : partner.channel === 'over-the-counter'
+        ? 'Pagbabayad over-the-counter'
+        : 'Online / elektronikong pagbabayad';
+
+  const resolvedUrl = partner.branchListUrl ?? partner.officialUrl;
+  const isPdf = resolvedUrl.toLowerCase().endsWith('.pdf');
 
   return {
     id: `qv-partner-${partner.id}`,
@@ -332,10 +349,15 @@ export function buildPartnerQuickView(partner: CollectingPartnerRecord): QuickVi
         : []),
     ],
     sections: [],
-    officialUrl: partner.branchListUrl ?? partner.officialUrl,
-    officialLabel: {
-      en: 'View Official Partner Directory on philhealth.gov.ph',
-      fil: 'Tingnan sa philhealth.gov.ph',
-    },
+    officialUrl: resolvedUrl,
+    officialLabel: isPdf
+      ? {
+          en: 'Open Official Branch List (PDF)',
+          fil: 'Buksan ang Opisyal na Listahan (PDF)',
+        }
+      : {
+          en: 'View Official Partner Directory on philhealth.gov.ph',
+          fil: 'Tingnan sa philhealth.gov.ph',
+        },
   };
 }
